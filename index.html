@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbzE46CgibZl2k4p7s15Id8EU0TfzefhFMTATfNw_cmb-NmdQyEjTBkXV7yqRb8CCnYn9Q/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbzMHOU_RPL6saX06YI1HFTEAttS-73RqkeEhQfDwHEtTR2Eyv518M0A7EDVeBBQfes4HQ/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3004,7 +3004,7 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
 
     <!-- PAGE PESSOAS OCIOSAS -->
     <section class="page" id="page-equipehoras">
-      <div class="page-header"><div><h1>Acompanhamento de Horas da Equipe</h1><p>Horas previstas × apontadas dos participantes dos projetos em que você é GP. Horas apontadas não são horas faturáveis.</p></div></div>
+      <div class="page-header"><div><h1>Acompanhamento de Horas da Equipe</h1><p>Horas previstas × apontadas dos participantes dos projetos em que você é GP e, se você é Gestor, dos integrantes da sua equipe. Horas apontadas não são horas faturáveis.</p></div></div>
       <div class="filter-bar">
         <div class="filter-field fit"><label>Atalhos</label><span class="seg-control" role="group" aria-label="Atalhos de período"><button type="button" class="seg-btn active" data-eqh-at="mes">Mês atual</button><button type="button" class="seg-btn" data-eqh-at="mesant">Mês anterior</button><button type="button" class="seg-btn" data-eqh-at="30d">Últimos 30 dias</button><button type="button" class="seg-btn" data-eqh-at="tri">Trimestre</button><button type="button" class="seg-btn" data-eqh-at="ano">Ano atual</button></span></div>
         <div class="filter-field"><label for="f-eqh-de">De</label><input type="date" id="f-eqh-de"></div>
@@ -3325,7 +3325,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v21.0';
+const APP_VERSION='v21.4';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -3491,7 +3491,7 @@ async function attemptLoadWithToken(token, viewAsEmail){
     // os dados ainda.
     CURRENT_USER_NOME=authResp.nome; CURRENT_USER_EMAIL=authResp.email;
     EFFECTIVE_PERFIL=authResp.perfil; VIEW_AS_STATE=null; TODOS_USUARIOS=[];
-    EFFECTIVE_EXCECOES=authResp.excecoes||{add:[],remove:[]}; EFFECTIVE_PAGINAS=authResp.paginas||null;
+    EFFECTIVE_EXCECOES=authResp.excecoes||{add:[],remove:[]}; EFFECTIVE_PAGINAS=authResp.paginas||null; EFFECTIVE_GESTOR=!!authResp.ehGestor;
     const viewasWrapFase1=document.getElementById('viewas-wrap');
     if(viewasWrapFase1) viewasWrapFase1.style.display = (authResp.perfil==='Administrador') ? '' : 'none';
     addLogoutControl(authResp.nome, authResp.perfil);
@@ -3917,7 +3917,7 @@ async function carregarDadosCore(token){
       showDataBadge('live');
       updateFooter(j._ultimaAtualizacaoPlanilha, j._backendVersion);
       VIEW_AS_STATE=null; TODOS_USUARIOS=j._todosUsuarios||[];
-      EFFECTIVE_PERFIL=j._perfil; EFFECTIVE_EXCECOES=j._excecoesPermissao||{add:[],remove:[]}; EFFECTIVE_PAGINAS=j._paginasPermitidas||null;
+      EFFECTIVE_PERFIL=j._perfil; EFFECTIVE_EXCECOES=j._excecoesPermissao||{add:[],remove:[]}; EFFECTIVE_PAGINAS=j._paginasPermitidas||null; EFFECTIVE_GESTOR=!!j._ehGestor;
       const viewasWrapAdmin=document.getElementById('viewas-wrap');
       if(viewasWrapAdmin) viewasWrapAdmin.style.display=(j._perfil==='Administrador')?'':'none';
       addLogoutControl(j._usuarioNome||j._usuario, j._perfil);
@@ -3948,7 +3948,7 @@ async function carregarDadosCore(token){
     VIEW_AS_STATE = j._viewingAs || null;
     TODOS_USUARIOS = j._todosUsuarios || [];
     EFFECTIVE_PERFIL = VIEW_AS_STATE ? VIEW_AS_STATE.perfil : j._perfil;
-    EFFECTIVE_EXCECOES = j._excecoesPermissao || {add:[],remove:[]}; if(j._paginasPermitidas) EFFECTIVE_PAGINAS=j._paginasPermitidas;
+    EFFECTIVE_EXCECOES = j._excecoesPermissao || {add:[],remove:[]}; if(j._paginasPermitidas) EFFECTIVE_PAGINAS=j._paginasPermitidas; EFFECTIVE_GESTOR=!!j._ehGestor;
     const viewasWrap=document.getElementById('viewas-wrap');
     if(viewasWrap) viewasWrap.style.display = (j._perfil==='Administrador') ? '' : 'none';
     addLogoutControl(j._usuarioNome||j._usuario, j._perfil);
@@ -4072,7 +4072,7 @@ async function carregarDadosCompletos(token, semBannerTopo){
     VIEW_AS_STATE = j._viewingAs || null;
     TODOS_USUARIOS = j._todosUsuarios || [];
     EFFECTIVE_PERFIL = VIEW_AS_STATE ? VIEW_AS_STATE.perfil : j._perfil;
-    EFFECTIVE_EXCECOES = j._excecoesPermissao || {add:[],remove:[]}; if(j._paginasPermitidas) EFFECTIVE_PAGINAS=j._paginasPermitidas;
+    EFFECTIVE_EXCECOES = j._excecoesPermissao || {add:[],remove:[]}; if(j._paginasPermitidas) EFFECTIVE_PAGINAS=j._paginasPermitidas; EFFECTIVE_GESTOR=!!j._ehGestor;
     const viewasWrap=document.getElementById('viewas-wrap');
     if(viewasWrap) viewasWrap.style.display = (j._perfil==='Administrador') ? '' : 'none';
     addLogoutControl(j._usuarioNome||j._usuario, j._perfil);
@@ -4158,7 +4158,7 @@ async function attemptLoadWithTokenClassico(token, viewAsEmail){
     VIEW_AS_STATE = j._viewingAs || null;
     TODOS_USUARIOS = j._todosUsuarios || [];
     EFFECTIVE_PERFIL = VIEW_AS_STATE ? VIEW_AS_STATE.perfil : j._perfil;
-    EFFECTIVE_EXCECOES = j._excecoesPermissao || {add:[],remove:[]}; if(j._paginasPermitidas) EFFECTIVE_PAGINAS=j._paginasPermitidas;
+    EFFECTIVE_EXCECOES = j._excecoesPermissao || {add:[],remove:[]}; if(j._paginasPermitidas) EFFECTIVE_PAGINAS=j._paginasPermitidas; EFFECTIVE_GESTOR=!!j._ehGestor;
 
     const viewasWrap=document.getElementById('viewas-wrap');
     if(viewasWrap) viewasWrap.style.display = (j._perfil==='Administrador') ? '' : 'none';
@@ -5056,6 +5056,7 @@ let EFFECTIVE_PERFIL='Sem Perfil Definido'; // atualizado após o login (perfil 
 let EFFECTIVE_EXCECOES={add:[],remove:[]};
 // v18.6: lista de páginas calculada pelo SERVIDOR (perfil + exceções). Quando presente, é a fonte de verdade; PERM_MENU vira só reserva.
 let EFFECTIVE_PAGINAS=null;
+let EFFECTIVE_GESTOR=false; // v21.3: perfil Gestor ou função Gestor (vem do servidor)
 // Páginas que podem ser gerenciadas via exceção na tela de Administração de
 // Permissões — todo mundo em PAGE_LABELS, exceto "projdetail" (drill-down
 // automático, não é uma página de menu de verdade) e "permissoes" (a
@@ -8210,7 +8211,8 @@ function renderListaPessoasAdmin(termoBusca){
     {key:'cargo',label:'Cargo',tipo:'texto',get:p=>p.cargo},
     {key:'area',label:'Área',tipo:'texto',get:p=>p.area},
     {key:'perfil',label:'Perfil de Acesso',tipo:'texto',get:p=>p.perfil},
-    {key:'ultimoacesso',label:'Último Acesso',tipo:'data',get:p=>p.ultimo_acesso}
+    {key:'ultimoacesso',label:'Último Acesso',tipo:'data',get:p=>p.ultimo_acesso},
+    {label:'Ações',thStyle:'text-align:right'} // v21.2: sem key = coluna não ordenável
   ];
   const stPA=SORT_STATE['pessoasadmin']||{col:null,dir:0};
   const filtradosOrd=stPA.col?ordenarLinhas_(filtrados,colunasPessoasAdmin.find(c=>c.key===stPA.col),stPA.dir):filtrados;
@@ -8220,14 +8222,15 @@ function renderListaPessoasAdmin(termoBusca){
     '<input type="text" id="pa-busca" placeholder="Buscar por nome, e-mail, cargo, área ou perfil…" value="'+(termoBusca||'').replace(/"/g,'&quot;')+'" class="ctl-form" style="width:100%;margin-bottom:14px">'+
     '<div class="table-wrap" style="max-height:560px"><table>'+theadOrdenavel_('pessoasadmin',colunasPessoasAdmin)+'<tbody>';
   if(filtradosOrd.length===0){
-    h+='<tr><td colspan="7" style="text-align:center;color:var(--text-faint);padding:30px">Nenhuma pessoa encontrada'+(termo?' com esse termo de busca':'')+'.</td></tr>';
+    h+='<tr><td colspan="8" style="text-align:center;color:var(--text-faint);padding:30px">Nenhuma pessoa encontrada'+(termo?' com esse termo de busca':'')+'.</td></tr>';
   }else{
     filtradosOrd.forEach(p=>{
       const statusInativo=peNormalizarHeader(p.status)==='inativo';
       h+='<tr style="cursor:pointer" class="pa-lista-row" data-pa-pessoa="'+p.nome.replace(/"/g,'&quot;')+'">'+
         '<td><strong>'+p.nome+'</strong></td><td>'+(p.nome_completo||'—')+'</td><td>'+(p.email||'—')+'</td><td>'+(p.cargo||'—')+'</td><td>'+(p.area||'—')+'</td>'+
         '<td>'+(p.perfil?'<span class="status-pill">'+p.perfil+'</span>':'<span style="color:var(--text-faint)">Sem Perfil Definido</span>')+'</td>'+
-        '<td>'+feEsc_(dataTxt_(p.ultimo_acesso,true))+'</td></tr>';
+        '<td>'+feEsc_(dataTxt_(p.ultimo_acesso,true))+'</td>'+
+        '<td style="text-align:right;white-space:nowrap">'+paBtnDesempenhoHtml_(p.nome,'pa-btn-desemp','📊 Desempenho')+'</td></tr>';
     });
   }
   h+='</tbody></table></div></div>';
@@ -8243,7 +8246,11 @@ function renderListaPessoasAdmin(termoBusca){
   buscaEl.focus();
   buscaEl.setSelectionRange(buscaEl.value.length,buscaEl.value.length);
   document.querySelectorAll('.pa-lista-row').forEach(row=>{
-    row.addEventListener('click',()=>carregarPessoaParaEdicao(row.dataset.paPessoa));
+    row.addEventListener('click',(ev)=>{
+      const b=ev.target.closest('[data-pa-desemp]');
+      if(b){ ev.stopPropagation(); if(!b.disabled) paAbrirDesempenho_(b.dataset.paDesemp); return; } // o botão não abre o cadastro
+      carregarPessoaParaEdicao(row.dataset.paPessoa);
+    });
   });
 }
 
@@ -8505,8 +8512,23 @@ function paConstruirInputHtml(c,i){
   if(c.tipo==='checkbox') return '<input type="checkbox" data-pa-idx="'+i+'" class="pa-campo" '+(c.valor?'checked':'')+' style="width:18px;height:18px">';
   return '<input type="text" data-pa-idx="'+i+'" class="pa-campo" value="'+valorEscapado+'">';
 }
+// v21.2 — atalho Pessoas e Perfis → Desempenho por Pessoa (mesma elegibilidade das opções do Desempenho: pessoa ativa e que participa das análises)
+function paDesempenhoOk_(nome){
+  if(!nome||PLACEHOLDER_NOMES.has(nome)) return false;
+  const cad=(PA_LISTA_CACHE||[]).find(x=>x.nome===nome); if(cad&&peNormalizarHeader(cad.status)==='inativo') return false; // status do cadastro (pode estar mais novo que D.p)
+  return PESA_().some(p=>p.a===nome&&pessoaEstaAtiva(p));
+}
+function paBtnDesempenhoHtml_(nome,cls,rot){
+  const ok=paDesempenhoOk_(nome), n=String(nome).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  return '<button type="button" class="filter-clear '+cls+'" data-pa-desemp="'+n+'"'+(ok?' title="Abrir Desempenho por Pessoa já filtrado nesta pessoa"':' disabled title="Pessoa inativa ou fora das análises: não aparece no Desempenho por Pessoa"')+'>'+rot+'</button>';
+}
+function paAbrirDesempenho_(nome){
+  if(!paDesempenhoOk_(nome)) return;
+  if(PA_DIRTY && !confirm('Há alterações não salvas neste cadastro. Sair mesmo assim?')) return;
+  PA_DIRTY=false; goToPessoaDesempenho(nome);
+}
 function renderFormularioPessoaAdmin(nomePessoa, campos){
-  let h='<button type="button" class="filter-clear" id="pa-voltar-btn" style="margin-bottom:14px">← Voltar para a lista</button>';
+  let h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px"><button type="button" class="filter-clear" id="pa-voltar-btn" style="margin:0">← Voltar para a lista</button>'+paBtnDesempenhoHtml_(nomePessoa,'pa-btn-desemp-form','📊 Ver Desempenho').replace('<button ','<button style="margin:0" ')+'</div>';
   h+=paHeroHtml_(nomePessoa,campos,false);
   // O campo "Último Acesso" (readonly) não recebe o atributo data-pa-idx, então
   // fica automaticamente de fora do payload de salvar — nunca é sobrescrito.
@@ -8514,6 +8536,7 @@ function renderFormularioPessoaAdmin(nomePessoa, campos){
   h+=paBarraAcoesHtml_('pa-btn-salvar','💾 Salvar alterações');
   document.getElementById('pa-form-view').innerHTML=h;
   document.getElementById('pa-voltar-btn').onclick=paCancelar_;
+  const bd=document.querySelector('#pa-form-view .pa-btn-desemp-form'); if(bd) bd.onclick=()=>paAbrirDesempenho_(bd.dataset.paDesemp);
   document.getElementById('pa-btn-cancelar').onclick=paCancelar_;
   document.getElementById('pa-btn-salvar').onclick=salvarEdicaoPessoaAdmin;
   paLigarFormulario_();
@@ -9116,7 +9139,7 @@ function renderCliente(){
 // v18.6: perfis cujo Desempenho por Pessoa é só do próprio usuário (seleção automática e filtro travado).
 // A garantia real é do servidor (escopo/recorte de dados); aqui é só a experiência de uso.
 const PERFIS_SO_PROPRIO_=['Projetos','Corporativo','Infra','Analytics','Data','Dev','Negócios','Produto','Qualidade','Sem Perfil Definido'];
-function pessoaSoProprio_(){ return PERFIS_SO_PROPRIO_.includes(EFFECTIVE_PERFIL); }
+function pessoaSoProprio_(){ return PERFIS_SO_PROPRIO_.includes(EFFECTIVE_PERFIL)&&!EFFECTIVE_GESTOR; } // v21.3: quem é Gestor (função) vê a equipe
 function pessoaProprioNome_(){
   const em=String((VIEW_AS_STATE&&VIEW_AS_STATE.email)||CURRENT_USER_EMAIL||'').toLowerCase();
   const p=(D&&D.p||[]).find(x=>String(x.email||'').toLowerCase()===em);
@@ -10085,12 +10108,7 @@ document.addEventListener('DOMContentLoaded', ()=>{
   document.getElementById('equipe-content').addEventListener('click', (e)=>{
     const card = e.target.closest('.eq-card');
     if(card && card.dataset.nome){
-      goToPage('pessoa');
-      const claudeChk=document.getElementById('f-pes-claude-only');
-      if(claudeChk.checked){ claudeChk.checked=false; populatePessoaOptions(); }
-      const sel=document.getElementById('f-pes');
-      sel.value=card.dataset.nome;
-      renderPessoa();
+      goToPessoaDesempenho(card.dataset.nome); // v21.1: espera a página carregar na 1ª visita (antes vinha em branco)
     }
   });
   document.getElementById('projdetail-content').addEventListener('click', (e)=>{
@@ -12931,7 +12949,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v21.0', WIKI_DATA='19/11/2026';
+const WIKI_VER='v21.4', WIKI_DATA='24/11/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13233,7 +13251,7 @@ WP('pess-equipe','1.5','Disponibilidade e equipe','Quem aparece como sem alocaç
   '<b>Sem alocação</b>: pessoa analisável sem apontamento/tarefas (Zoho) e sem projeto ativo no Portifolio. <b>Alocada sem apontamento</b>: sem Zoho mas presente em projeto Em Andamento/Sustentação do Portifolio.',
   '<code>buildDashboardData_</code> (<code>semAlocacao</code>, <code>alocSemApontamento</code>).','Portifolio, Tarefas, Tarefas_Horas_Apontadas.','—','Pessoas com Participa_Analises = Não ficam fora.','Central de Comando (Ocupação).','—','Depende da equipe estar preenchida no Portifolio.'),
  WR('PESS-011','Ociosidade e indicadores em Minha Equipe','ok','Pessoas',
-  'Cada card mostra a <b>Ociosidade</b> da pessoa no período selecionado (mesma regra de <a data-w="ALOC-008">ALOC-008</a>: capacidade em dias úteis × horas previstas em dias úteis), com as faixas Ocupação alta, Baixa, Moderada e Elevada, ou “Não calculado”. Janela: a partir de hoje, 1, 7 ou 30 dias corridos (dias úteis dentro dela), ou De–Até; o intervalo aparece no título da coluna. Com poucos dados, “Dados insuficientes”. Os cards ficam em ordem de maior ociosidade e dá para filtrar pelas faixas, pela busca (pessoa, cargo, área) e pelos KPIs clicáveis. <b>Carga Elevada</b> (KPI) = mais horas executadas na semana que a capacidade semanal cadastrada; <b>Baixa Utilização</b> (KPI) = está em SEM_ALOC ou ALOC_SEM_APONT. O antigo selo de status (Disponível/Carga Elevada/Baixa Utilização) e o percentil de horas foram removidos do card.',
+  'Cada card mostra a <b>Ociosidade</b> da pessoa no período selecionado (mesma regra de <a data-w="ALOC-008">ALOC-008</a>: capacidade em dias úteis × horas previstas em dias úteis), com as faixas Ocupação alta, Baixa, Moderada e Elevada, ou “Não calculado”. Janela: a partir de hoje, 1, 7 ou 30 dias corridos (dias úteis dentro dela), ou De–Até; o intervalo aparece no título da coluna. Com poucos dados, “Dados insuficientes”. Os cards ficam em ordem de maior ociosidade e dá para filtrar pelas faixas, pela busca (pessoa, cargo, área) e pelos KPIs clicáveis. <b>Carga Elevada</b> (KPI) = mais horas executadas na semana que a capacidade semanal cadastrada; <b>Baixa Utilização</b> (KPI) = está em SEM_ALOC ou ALOC_SEM_APONT. O antigo selo de status (Disponível/Carga Elevada/Baixa Utilização) e o percentil de horas foram removidos do card. Clicar no card abre o Desempenho por Pessoa já com a pessoa selecionada (também na primeira visita, quando a página ainda está carregando).',
   '<code>renderEquipe</code>, <code>eqDias_</code>, <code>iaOciosidade_</code>.','Pessoas_Area, PALOC, PROJ_TASKS, PHAP/PM, SEM_ALOC.','—','A janela de alocação é futura (tarefas abertas), mesmo em períodos que terminam hoje.','Minha Equipe.','Capacidade 160 h e 120 h alocadas em 30 dias: 25% (Baixa ociosidade).','—'),
  WR('PESS-012','Pessoas sem cadastro completo','pa','Pessoas',
   'Tarefas de pessoas sem linha em Pessoas_Area entram nos cálculos por e-mail, mas não têm área, nível ou gestor; nas telas aparecem como “Nome não cadastrado” quando não casam com a Assinatura.',
@@ -13250,9 +13268,9 @@ WP('pess-eqhoras','1.5','Acompanhamento de Horas da Equipe','Horas previstas × 
   'Página do GP (Projetos › Acompanhamento de Horas da Equipe). Mostra projetos, participantes, horas previstas, apontadas, diferença e % de execução, com projetos expansíveis, total por projeto e ordenação (padrão das demais tabelas). A tela só carrega depois de “Aplicar filtros” (Limpar filtros volta ao mês atual e “Todos”); atalhos de período: Mês atual, Mês anterior, Últimos 30 dias, Trimestre e Ano atual. O filtro Participante lista só quem pertence ao projeto selecionado. A coluna Tarefas tem o botão “Ver tarefas”, que abre um modal com uma lista única Data × Tarefa × Horas apontadas (total por dia e total no período), só com as horas apontadas dentro do período, do projeto e do participante filtrados; tarefas sem hora no período não aparecem. O total do modal é igual às “Horas apontadas” da linha. Não há exportação CSV.',
   '<code>initEquipeHoras</code>, <code>eqhCarregar_</code>, <code>eqhAbrirTarefas_</code> (front) · <code>acompanhamentoHorasEquipe_</code> (servidor; o detalhe usa o campo interno <code>HAPT</code>, apontadas por pessoa × projeto × data × tarefa, que nunca vai ao navegador; <code>filtros=1</code> devolve só as listas de projeto e participante, sem calcular horas).','Portifolio (coluna GP e equipe), Tarefas_Horas_Estimadas, Tarefas_Horas_Apontadas, Tarefas.',
   'Previstas = horas estimadas por pessoa e tarefa (já divididas igualmente entre os responsáveis, sem duplicar), pela data de término; apontadas = lançamentos da pessoa no projeto, pela data do apontamento. % de execução = apontadas ÷ previstas (“—” sem previstas). Período padrão: do dia 1 do mês até hoje; sem período entram também horas sem data. Apontadas não são horas faturáveis.',
-  'Só projetos em que a pessoa é GP; filtros de projeto e participante listam apenas o que está no vínculo. Administrador vê todos os projetos.','Menu Projetos.','Comparar os totais de um projeto com Detalhamento do Projeto no mesmo período.','Estados: sem permissão, sem projetos vinculados e sem dados no período. Liberação para outros perfis é por exceção; sem projetos como GP a página abre vazia.'),
+  'Desde a v21.4 todo usuário vê também os projetos em que está alocado (só ele mesmo). Projetos em que a pessoa é GP (todos os participantes) e, desde a v21.3, se tem a função Gestor (Pessoas_Funcoes; sem linhas lá, o Cargo) ou o perfil Gestor, também os projetos em que seus liderados diretos (coluna Gestor) participam — nesses só os liderados aparecem. A página é liberada automaticamente para o Gestor (exceção REMOVER ainda vale). Filtros listam apenas o que está no escopo. Administrador vê todos os projetos.','Menu Projetos.','Comparar os totais de um projeto com Detalhamento do Projeto no mesmo período.','Estados: sem permissão, sem projetos vinculados e sem dados no período. Liberação para outros perfis é por exceção; sem projetos como GP a página abre vazia.'),
  WR('PESS-021','Desempenho por Pessoa: só o próprio','ok','Pessoas e capacidade',
-  'Para Projetos e perfis de área (Corporativo, Infra, Analytics, Data, Dev, Negócios, Produto, Qualidade) a página seleciona automaticamente o próprio nome e trava o filtro.',
+  'Para Projetos e perfis de área (Corporativo, Infra, Analytics, Data, Dev, Negócios, Produto, Qualidade) a página seleciona automaticamente o próprio nome e trava o filtro. Desde a v21.3, quem tem a função Gestor (ou perfil Gestor) deixa de ser travado no próprio nome e vê a equipe direta (coluna Gestor). Desde a v21.2, Pessoas e Perfis tem os botões “Desempenho” (lista) e “Ver Desempenho” (cadastro) que abrem esta página já filtrada na pessoa (desabilitados para inativo/fora das análises).',
   '<code>pessoaSoProprio_</code>, <code>pessoaProprioNome_</code>.','D.p (já recortado pelo servidor).','A trava é conforto de uso; a proteção real é o recorte do servidor (<a data-w="PERM-010">PERM-010</a>).','—','Desempenho por Pessoa.','Entrar como usuário comum e tentar trocar a pessoa.','Percentis comparativos (P90) usam o conjunto recebido; com dados recortados podem não refletir a empresa toda (a validar).')],
 ''),
 
@@ -13582,6 +13600,10 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'24/11/2026',p:'Pessoas · Acompanhamento de Horas da Equipe',desc:'Filtros Projeto e Participante: o Administrador vê todos os projetos e participantes; os demais veem os projetos em que estão alocados (só eles mesmos nesses), além dos projetos como GP e, para Gestores, os da equipe. Rótulos dos filtros ajustados para o Administrador.',m:'Pedido do gestor.',o:'Ajuste v21.4',ver:'v21.4',v:'Testado no servidor: participante comum, GP, Gestor e Administrador.'},
+ {d:'24/11/2026',p:'Pessoas · Desempenho por Pessoa e Acompanhamento de Horas da Equipe',desc:'Quem tem a função Gestor (ou o perfil Gestor) agora vê os dados da sua equipe direta nas duas telas. Desempenho por Pessoa deixa de travar no próprio nome. Acompanhamento de Horas da Equipe passa a incluir, além dos projetos em que a pessoa é GP, os projetos em que seus liderados participam — nesses, apenas os liderados aparecem. A página é liberada automaticamente para quem é Gestor.',m:'Pedido do gestor.',o:'Ajuste v21.3',ver:'v21.3',v:'Testado no servidor: gestor por função (perfil Dev), liderados, projetos de GP, pessoa sem função e exceção REMOVER.'},
+ {d:'19/11/2026',p:'Pessoas · Pessoas e Perfis',desc:'Novo atalho para Desempenho por Pessoa: botão “📊 Desempenho” na coluna Ações da lista e “📊 Ver Desempenho” no cabeçalho do cadastro. Abre a página já com a pessoa selecionada. Fica desabilitado para pessoa inativa ou fora das análises e avisa antes de sair se houver alterações não salvas.',m:'Pedido do gestor.',o:'Melhoria v21.2',ver:'v21.2',v:'Testado: lista, cadastro, pessoa inativa/fora das análises e alterações não salvas.'},
+ {d:'19/11/2026',p:'Pessoas · Minha Equipe',desc:'Correção: ao clicar numa pessoa em Minha Equipe pela primeira vez, a página Desempenho por Pessoa abria em branco, sem a pessoa selecionada (a seleção era feita antes de a página terminar de carregar os dados). Agora o clique espera o carregamento e abre a pessoa já selecionada, como nos demais links de pessoa do sistema.',m:'Erro reportado pelo gestor.',o:'Correção v21.1',ver:'v21.1',v:'Testado: 1ª visita e 2ª visita abrem a pessoa clicada, com a página carregada'},
  {d:'19/11/2026',p:'Carga e Risco · Alocação · Ociosidade',desc:'Correção da regra de horas previstas: o tipo “hrs/day” do Zoho deixa de ser tratado como horas por dia útil. O valor lançado é o total de horas estimadas da tarefa, como no tipo “hrs”; o sufixo “/day” é ignorado. Evita multiplicar o valor pelos dias úteis da tarefa.',m:'Correção solicitada pelo gestor.',o:'Implementação v21.0',ver:'v21.0',v:'Testes de backend (39) e de leitura do valor “HH:MM/day” como total; nos dados atuais só 2 tarefas abertas tinham o sufixo com horas, nenhuma com datas'},
  {d:'19/11/2026',p:'Central de Comando · Radar de alertas',desc:'O modal do Radar de alertas ficou mais largo (até 98% da tela) e exibe as 13 colunas (Criticidade, Cliente, Projeto/Pessoa, Área, GP, Head, Ocorrência, Identificado, Dias, Próxima ação, Prazo, Situação e Tratar) sem barra de rolagem horizontal; o texto longo quebra em linhas. Em telas abaixo de 1100 px as linhas viram cartões. Dados, filtros e o botão Tratar não mudaram.',m:'Solicitação do gestor (mockup aprovado).',o:'Implementação v20.9',ver:'v20.9',v:'Testado em 1280, 1344 e 1920 px (sem rolagem horizontal, cabeçalhos e botão sem corte) e em 390 px (cartões)'},
  {d:'19/11/2026',p:'Portfólio · Sincronização Zoho',desc:'Vínculo por ID passa a ser validado pelo nome do projeto (Vínculo suspeito não grava nada); novas colunas Cliente, Projeto, Gerente e E-mail Gerente Zoho no Portifolio (o nome do Portfólio continua mandando); rotinas de reparo zsReparoSimular/zsReparoAplicar com backup, aprovação linha a linha e log. Base para o Portifolio ser a tabela única.',m:'Consolidação Portifolio × Projetos solicitada pelo gestor (de-para aprovado).',o:'Implementação v20.8',ver:'v20.8',v:'Testado com os dados reais da planilha em ambiente simulado: 70 vínculos suspeitos detectados, equipes intactas, IDs únicos'},
@@ -13797,7 +13819,7 @@ function initEquipeHoras(){
   if(EH.dados){ eqhRender_(); return; }
   return EH.listas?eqhInicial_():eqhCarregarListas_();
 }
-function eqhInicial_(){ const box=document.getElementById('eqh-content'); if(EH.listas&&EH.listas.semProjetos){ box.innerHTML=eqhVazio_('Você ainda não tem projetos vinculados como GP.','Quando um projeto do Portfólio indicar seu nome como GP, ele aparecerá aqui.'); return; } box.innerHTML=eqhVazio_('Selecione os filtros e clique em “Aplicar filtros”.','Os indicadores e a tabela só são carregados depois do clique.'); }
+function eqhInicial_(){ const box=document.getElementById('eqh-content'); if(EH.listas&&EH.listas.semProjetos){ box.innerHTML=eqhVazio_('Você ainda não tem projetos para acompanhar.','Aparecem aqui os projetos em que você é GP e, se você é Gestor, os projetos em que sua equipe participa.'); return; } box.innerHTML=eqhVazio_('Selecione os filtros e clique em “Aplicar filtros”.','Os indicadores e a tabela só são carregados depois do clique.'); }
 async function eqhCarregarListas_(){
   const box=document.getElementById('eqh-content'), seq=++EH.seqL; box.innerHTML=loadingInlineHtml('Carregando filtros…');
   const va=eqhVa_();
@@ -13810,7 +13832,7 @@ async function eqhCarregarListas_(){
 }
 function eqhPopularFiltros_(){
   const sp=document.getElementById('f-eqh-proj'), L=EH.listas||{}, vp=sp.value;
-  sp.innerHTML='<option value="">Todos os meus projetos</option>'+(L.listaProjetos||[]).map(n=>'<option value="'+paEscHtml_(n)+'">'+paEscHtml_(n)+'</option>').join('');
+  sp.innerHTML='<option value="">'+(EFFECTIVE_PERFIL==='Administrador'?'Todos os projetos':'Todos os meus projetos')+'</option>'+(L.listaProjetos||[]).map(n=>'<option value="'+paEscHtml_(n)+'">'+paEscHtml_(n)+'</option>').join('');
   if((L.listaProjetos||[]).includes(vp)) sp.value=vp;
   eqhPopularPes_();
 }
@@ -13818,7 +13840,7 @@ function eqhPopularFiltros_(){
 function eqhPopularPes_(){
   const sq=document.getElementById('f-eqh-pes'), L=EH.listas||{}, pj=document.getElementById('f-eqh-proj').value, vq=sq.value;
   const lista=pj?((L.participantesPorProjeto||{})[pj]||[]):(L.listaParticipantes||[]);
-  sq.innerHTML='<option value="">'+(pj?'Todos (do projeto '+paEscHtml_(pj)+')':'Todos (dos meus projetos)')+'</option>'+lista.map(x=>'<option value="'+paEscHtml_(x.email)+'">'+paEscHtml_(x.nome)+'</option>').join('');
+  sq.innerHTML='<option value="">'+(pj?'Todos (do projeto '+paEscHtml_(pj)+')':(EFFECTIVE_PERFIL==='Administrador'?'Todos os participantes':'Todos (dos meus projetos)'))+'</option>'+lista.map(x=>'<option value="'+paEscHtml_(x.email)+'">'+paEscHtml_(x.nome)+'</option>').join('');
   if(lista.some(x=>x.email===vq)) sq.value=vq;
 }
 async function eqhCarregar_(){
@@ -13840,7 +13862,7 @@ async function eqhCarregar_(){
 }
 function eqhRender_(){
   const r=EH.dados, box=document.getElementById('eqh-content'), kpi=document.getElementById('kpi-eqh'); if(!r) return;
-  if(r.semProjetos){ kpi.innerHTML=''; box.innerHTML=eqhVazio_('Você ainda não tem projetos vinculados como GP.','Quando um projeto do Portfólio indicar seu nome como GP, ele aparecerá aqui.'); return; }
+  if(r.semProjetos){ kpi.innerHTML=''; box.innerHTML=eqhVazio_('Você ainda não tem projetos para acompanhar.','Aparecem aqui os projetos em que você é GP e, se você é Gestor, os projetos em que sua equipe participa.'); return; }
   const s=r.resumo||{};
   const card=(v,l,ic)=>kpiHtml({label:l,value:v,icon:ic||'projetos'});
   kpi.innerHTML=card(s.projetos,'Projetos sob minha responsabilidade','projetos')+card(s.participantes,'Participantes','pessoas')+card(eqhFmtH_(s.prev),'Horas previstas','horas')+card(eqhFmtH_(s.apo),'Horas apontadas','relogio')+card(eqhDif_(s.apo,s.prev),'Diferença (apontadas − previstas)','balanca')+card(s.prev>0?eqhPct_(s.apo,s.prev).toFixed(1).replace('.',',')+'%':'—','% de execução','check');
