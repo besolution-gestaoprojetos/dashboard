@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbz2oN15inncobcuaVfZ6ZG2JqCF5ZY67dgvPkU2kcRtk5-yzAWc0okOK5sCTBs1Y4LK/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbwyXVCUUIFt_0OZsLfR4ve0fbuKMwmwOAq_9gRSUseUEhn4qZ5nUglazo9cj32MRUartA/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3325,7 +3325,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v21.5';
+const APP_VERSION='v21.6';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -4960,16 +4960,21 @@ const CAPACIDADE_DIARIA_HORAS = 8;
 // Pessoa com capacidade definida usa a própria jornada; sem cadastro, as telas seguem com a referência provisória
 // (40h/sem · 8h/dia · 160h/mês) e marcam "capacidade provisória" até o cadastro ser concluído.
 let CAP_CACHE=new WeakMap();
+// v21.6 — REGRA ÚNICA (espelha capEfetiva_ do servidor): carga diária é a mestra; semanal = diária × 5; mensal = diária × 20.
+// Part-time Hora: o acordo mensal manda e a diária é derivada (mensal ÷ 20). Sem nenhuma carga: padrão do modelo (CLT/PJ 8h, Part-time Fixo 4h).
+// Part-time Hora ou sem modelo sem carga = capacidade NÃO definida (def:false → os indicadores de capacidade não calculam).
 function capPessoa_(p){
   if(!p) return {def:false,prov:true,sem:CAPACIDADE_SEMANAL_HORAS,dia:CAPACIDADE_DIARIA_HORAS,mes:CAPACIDADE_MENSAL_HORAS,modelo:''};
   let r=CAP_CACHE.get(p); if(r) return r;
   const cs=+p.cs>0?+p.cs:0, cm=+p.cm>0?+p.cm:0, cd=+p.cd>0?+p.cd:0;
-  if(p.cap===true && (cs||cm)){
-    const sem=cs||(cm/4), dia=cd||(sem/5), mes=cm||(sem*4);
-    r={def:true,prov:false,sem,dia,mes,modelo:p.mod||''};
+  if(p.cap===true && (cs||cm||cd)){
+    const dia=cd||(cs?cs/5:cm/20);
+    r={def:true,prov:false,sem:dia*5,dia,mes:dia*20,modelo:p.mod||'',origem:p.capOrigem||''};
   } else r={def:false,prov:true,sem:CAPACIDADE_SEMANAL_HORAS,dia:CAPACIDADE_DIARIA_HORAS,mes:CAPACIDADE_MENSAL_HORAS,modelo:p.mod||''};
   CAP_CACHE.set(p,r); return r;
 }
+// v21.6 — capacidade de um intervalo = carga diária × dias úteis da pessoa (feriados nacionais + localidade); null se não definida
+function capIntervalo_(p,ini,fim){ const c=capPessoa_(p); if(!c.def) return null; return c.dia*ocDiasUteis_(ini,fim,ocFerSet_(p)); }
 function capPorEmail_(e){ e=String(e||'').toLowerCase(); const L=(typeof D!=='undefined'&&D&&D.p)||[]; return capPessoa_(L.find(x=>String(x.email||'').toLowerCase()===e)); }
 function capSelo_(c){ return c&&c.prov?' <span class="cap-prov" title="Pessoa sem modelo de contratação cadastrado: usando a referência provisória de 40h/semana · 8h/dia. Complete em Pessoas e Perfis.">capacidade provisória</span>':''; }
 const TIP_PERCENTIL_HORAS='Percentil de horas trabalhadas em relação a todo o portfólio. Ex: P90% significa que essa pessoa trabalhou mais horas que 90% de todo mundo no período. Calculado comparando o total de horas apontadas de cada pessoa.';
@@ -5855,7 +5860,7 @@ function iaPopularQtdProj_(){ iaCascata_(); }
 // ============================================================
 // PARÂMETROS A VALIDAR COM OS GESTORES — tudo que é "regra de negócio" fica aqui.
 const DA_PARAM={
-  horasSemana:40,                                // jornada padrão (8h x 5 dias)
+  horasSemana:40,                                // v21.6: só como exemplo nos textos de ajuda (a capacidade real vem da carga diária de cada pessoa)
   pressao:{disp:70,aten:90,alta:105},            // % de utilização: até 70 Disponível · até 90 Atenção · até 105 Alta pressão · acima Crítico
   escalonar:{atrasadas:3,entregas7:2},           // sobe 1 nível de pressão com N tarefas atrasadas ou N entregas em até 7 dias
   coberturaMin:50,                               // % mínimo de tarefas abertas com horas estimadas
@@ -5954,11 +5959,11 @@ function daCalc_(b,H,extra){
   const plH=plAt(H), pl7=plAt(7), pl=Math.max(plH,pl7);
   const util=pl/cap*100, free=cap-pl, why=[];
   const sem=b.rows.length===0;
-  const ocJ=iaOciosidade_(b.p,ocJanelaPeriodo_(H)), insufConf=ocJ.nc==='Dados insuficientes';
-  const insuf=!sem && (b.nTot===0 || insufConf);
+  const ocJ=iaOciosidade_(b.p,ocJanelaPeriodo_(H)), insufConf=ocJ.nc==='Dados insuficientes', capDef=capPessoa_(b.p).def; // v21.6: sem carga cadastrada não calcula
+  const insuf=!sem && (b.nTot===0 || insufConf || !capDef);
   let lvl=util<=DA_PARAM.pressao.disp?0:util<=DA_PARAM.pressao.aten?1:util<=DA_PARAM.pressao.alta?2:3;
   if(sem) why.push('Sem projetos ativos vinculados');
-  else if(insuf) why.push(b.nTot===0?'Projetos ativos sem tarefas abertas registradas':'Só '+ocJ.conf+'% das tarefas em execução do período têm horas e datas (mínimo '+DA_PARAM.coberturaMin+'%)');
+  else if(insuf) why.push(!capDef?'Sem carga horária cadastrada (Part-time Hora ou sem modelo): capacidade não definida':b.nTot===0?'Projetos ativos sem tarefas abertas registradas':'Só '+ocJ.conf+'% das tarefas em execução do período têm horas e datas (mínimo '+DA_PARAM.coberturaMin+'%)');
   else why.push(pl7>plH+0.5?'Pico nos próximos 7 dias: '+Math.round(util)+'% ('+fHM_(pl)+' de '+cap+'h/sem); média de '+H+' dias: '+Math.round(plH/cap*100)+'%':'Utilização planejada '+Math.round(util)+'% ('+fHM_(pl)+' de '+cap+'h/sem nos próximos '+H+' dias)');
   let esc=false;
   if(b.late>=DA_PARAM.escalonar.atrasadas){esc=true; why.push(b.late+' tarefas atrasadas (≥'+DA_PARAM.escalonar.atrasadas+') → sobe 1 nível');}
@@ -6491,7 +6496,7 @@ function daDetKpi_(id,c){
   if(id==='k3') return T('Projetos com tarefas atrasadas','tarefas abertas, não bloqueadas, com vencimento anterior a hoje (bloqueadas e concluídas não entram).',proj(c.comLate));
   if(id==='k4') return T('Áreas com possível déficit','áreas em que a carga acima do limite de '+DA_PARAM.utilMaxRealoc+'% por pessoa é maior que a folga das demais pessoas da própria área.','<div class="table-wrap"><table class="da-t"><thead><tr><th>Área</th><th>Acima do limite</th><th>Folga</th><th>Falta</th></tr></thead><tbody>'+(c.areasDef.map(a=>'<tr><td><b>'+daE_(a.area)+'</b></td><td>'+fHM_(a.exc)+'/sem</td><td>'+fHM_(a.livre)+'/sem</td><td><b class="da-neg">'+fHM_(a.falta)+'/sem</b></td></tr>').join('')||'<tr><td colspan="4" class="da-note">Nenhuma área com déficit.</td></tr>')+'</tbody></table></div>');
   if(id==='k5') return T('Pessoas em alta pressão','utilização planejada acima de '+DA_PARAM.pressao.aten+'% (pior janela entre 7 dias e o período), com escalonamento por atrasos/entregas próximas. Pessoas sem horas estimadas suficientes ficam de fora.',pess(c.alta,'Utilização'));
-  if(id==='k6') return T('Capacidade livre estimada','soma, por pessoa, do menor valor entre a folga sobre a capacidade semanal individual (jornada cadastrada; 40h/sem provisória sem cadastro) e o que cabe até '+DA_PARAM.utilMaxRealoc+'% de utilização, vezes '+c.H+'/7 semanas. É capacidade <b>teórica</b>: feriados e ausências ainda não entram.',pess(c.comFolga,'Folga aproveitável'));
+  if(id==='k6') return T('Capacidade livre estimada','soma, por pessoa, do menor valor entre a folga sobre a capacidade semanal individual (carga diária × 5; padrão do modelo sem cadastro; Part-time Hora e sem modelo sem carga ficam fora) e o que cabe até '+DA_PARAM.utilMaxRealoc+'% de utilização, vezes '+c.H+'/7 semanas. É capacidade <b>teórica</b>: a janela é proporcional em dias corridos e ausências não entram.',pess(c.comFolga,'Folga aproveitável'));
   if(id==='k7') return T('Projetos com déficit de equipe','projetos com requisito de equipe em que faltam profissionais disponíveis (livre útil ≥ '+DA_PARAM.horasVaga+' h/sem) para a quantidade necessária — detalhe por requisito em “Requisitos de equipe por projeto”.',c.V.temReq?proj(c.semC):'<div class="da-why">Nenhum projeto tem requisitos cadastrados — preencha em Edição do Portfólio.</div>');
   return T('Projetos que precisam de atenção','projetos ativos com ao menos um alerta confirmado ou estimado (atraso, entrega vencida, carga acima da capacidade, dependência de uma pessoa, pessoa-chave sob pressão ou falta de profissional compatível). Projetos só com informação ausente aparecem à parte, como “dados insuficientes”.',proj(c.att.concat(c.insufOnly)));
 }
@@ -6527,7 +6532,7 @@ function daVInd_(f,d){
   if(!x) x=todos[0]||lista[0]; if(!x) return '';
   DA.sel=daId_(x.p);
   const r=daAvaliar_(x,d,H), c=x.c, b=x.b;
-  const apH=daApont_(b,H), capP=c.cap*H/7;
+  const apH=daApont_(b,H), capIni=(DA.perC&&DA.perC.H===H)?DA.perC.ini:daIsoLocal_(-(H-1)), capFim=(DA.perC&&DA.perC.H===H)?DA.perC.fim:daIsoLocal_(0), capP0=capIntervalo_(b.p,capIni,capFim), capP=capP0===null?c.cap*H/7:capP0; // v21.6: jornada = carga diária × dias úteis da pessoa no mesmo período do apontado
   const wk=[1,2,3,4].map(w=>b.rows.reduce((s,rr)=>s+rr.cAte(7*w)-(w>1?rr.cAte(7*(w-1)):0),0));
   const rf=daReforco_(x,H), sd=c.util>DA_PARAM.pressao.aten?daSaida_(x):null;
   return '<div class="card"><div class="da-top"><div>'+daAv_(x.p.a)+'<b style="font-size:16px">'+daE_(x.p.a)+'</b> '+daChip_(c.lvl)+capSelo_(capPessoa_(x.p))+'<div class="da-note">'+daE_(x.p.cargo||'sem cargo')+' · '+daE_(x.p.area||'sem área')+' · Senioridade: '+daNvRotulo_(x.p)+'</div></div><div><select data-dasel="ind">'+lista.map(o=>daOpt_(daId_(o.p),o.p.a,daId_(x.p))).join('')+'</select> <button class="da-btn p" data-da="cmp|'+daId_(x.p)+'">Comparar</button> <button class="da-btn p" data-da="sim|'+daId_(x.p)+'">Simular alocação</button> <button class="da-btn p" data-da="rel|'+daId_(x.p)+'">Sugerir realocação</button></div></div></div>'
@@ -6540,7 +6545,7 @@ function daVInd_(f,d){
   +'<div class="card"><div class="card-title"><h3>Aderência à demanda</h3></div><div class="da-big">'+(r.ad.score===null?'n/d':r.ad.score+'<span class="da-note"> / 100</span>')+'</div><div class="da-why"><b>'+daE_(r.ver)+'</b>'+(r.score!=null?' · nota final '+r.score:'')+'<ul>'+daLi_(r.ad.ex)+'<li>Capacidade: '+(c.insuf?'dados insuficientes':fHM_(c.free)+' livres/sem para '+d.h+'h pedidas — '+(c.free>=d.h?'<span class="da-pos">cabe</span>':'<span class="da-neg">não cabe integralmente</span>'))+'</li>'+(c.insuf?'':'<li>Com a demanda: utilização '+Math.round(r.cDep.util)+'% (risco de alocação <b>'+(r.risco||'—')+'</b>)</li>')+'</ul>'+daFaltHtml_(r.ad.falt)+'</div></div>'
   +'<div class="card"><div class="card-title"><h3>Pressão de trabalho</h3></div><div class="da-why"><b>'+(c.lvl<0?'Dados insuficientes para avaliar':DA_LV[c.lvl])+'</b><ul>'+c.why.map(w=>'<li>'+daE_(w)+'</li>').join('')+'</ul></div>'+(b.cov!==null?'<div class="da-note" style="margin-top:6px">Cobertura de horas estimadas: '+b.cov+'% das tarefas abertas.</div>':'')+'</div>'
   +'<div class="card"><div class="card-title"><h3>Disponibilidade</h3><span class="sub">teórica ≠ planejada ≠ confirmada</span></div><div class="da-row"><span>Capacidade teórica ('+H+' dias)</span><b>'+fHM_(c.cap*H/7)+'</b></div><div class="da-row"><span>Horas planejadas restantes (tarefas abertas)</span><b>'+(c.insuf?'—':fHM_(c.pl*H/7)+'')+'</b></div><div class="da-row"><span>Horas já executadas (últimos '+H+' dias)</span><b>'+(apH===null?'—':fHM_(apH)+'')+'</b></div><div class="da-row"><span>Total histórico apontado (referência)</span><b>'+fHM_(b.horasApontadas)+'</b></div><div class="da-row"><span>Capacidade estimada restante</span><b>'+(c.insuf?'—':fHM_(Math.max(0,c.free)*H/7)+'')+'</b></div><div class="da-row"><span>Disponibilidade confirmada</span><b>não confirmada</b></div><div class="da-note">Horas apontadas são passado, não carga futura. O restante é uma <b>estimativa</b> (feriados e ausências ainda não entram); só o gestor confirma a disponibilidade.</div></div>'
-  +'<div class="card"><div class="card-title"><h3>Apontado × jornada de referência</h3><span class="sub">últimos '+H+' dias</span></div>'+(apH===null?'<div class="da-note">Apontamento diário indisponível.</div>':'<div class="da-row"><span>Apontado</span><b>'+fHM_(apH)+'</b></div><div class="da-row"><span>Jornada de referência ('+DA_PARAM.horasSemana+'h/sem proporcional)</span><b>'+fHM_(capP)+'</b></div>'+daBar_(apH/capP*100)+'<div class="da-note" style="margin-top:4px">'+Math.round(apH/capP*100)+'% da jornada · diferença '+(apH-capP>=0?'+':'−')+fHM_(Math.abs(apH-capP))+' · feriados e ausências não são descontados</div>')+'</div>'
+  +'<div class="card"><div class="card-title"><h3>Apontado × jornada de referência</h3><span class="sub">últimos '+H+' dias</span></div>'+(apH===null?'<div class="da-note">Apontamento diário indisponível.</div>':'<div class="da-row"><span>Apontado</span><b>'+fHM_(apH)+'</b></div><div class="da-row"><span>Jornada de referência (carga diária × dias úteis)</span><b>'+fHM_(capP)+'</b></div>'+daBar_(apH/capP*100)+'<div class="da-note" style="margin-top:4px">'+Math.round(apH/capP*100)+'% da jornada · diferença '+(apH-capP>=0?'+':'−')+fHM_(Math.abs(apH-capP))+' · feriados e ausências não são descontados</div>')+'</div>'
   +'<div class="card"><div class="card-title"><h3>Demandas compatíveis com o perfil</h3></div>'+daCompatPerfilHtml_(x,H,rf)+'</div>'
   +'<div class="card"><div class="card-title"><h3>Realocação — resumo</h3></div>'
   +(sd?(sd.lista.length?'<div>Pessoa acima de '+DA_PARAM.pressao.aten+'%: sugere-se liberar horas de <b>'+daE_(sd.lista[0].r.proj.pj)+'</b>.</div>':'<div class="da-note">Sem opção segura de liberação.</div>')
@@ -6636,7 +6641,7 @@ function daAbrirExplicacao_(){
   const P=DA_PARAM, pc=P.pressao;
   const bloco=(emoji,titulo,oQueE,como,exemplo)=>'<div style="margin-bottom:22px"><div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:6px">'+emoji+' '+titulo+'</div><p style="font-size:13px;color:var(--text-muted);line-height:1.6;margin:0 0 8px">'+oQueE+'</p><p style="font-size:12.5px;color:var(--text-faint);line-height:1.6;margin:0 0 8px"><strong>Como é calculado:</strong> '+como+'</p>'+(exemplo?'<div style="background:var(--surface-alt);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--text-muted);line-height:1.55"><strong>Exemplo:</strong> '+exemplo+'</div>':'')+'</div>';
   let h='<p style="font-size:13px;color:var(--text-muted);margin-bottom:6px">A Decisão de Alocação é um <strong>apoio à decisão</strong>: mostra números e justificativas, mas quem decide é o gestor. Nada aqui altera alocações reais. Os exemplos abaixo usam números ilustrativos; no fim há um caso com dados reais da sua base.</p><p style="font-size:12px;color:var(--text-faint);margin-bottom:18px">Os limites e pesos citados são os parâmetros atuais, ainda sujeitos à validação dos gestores.</p>';
-  h+=bloco('🕒','Capacidade da pessoa','Quantas horas por semana uma pessoa pode dedicar aos projetos.','Carga semanal cadastrada para cada pessoa em Pessoas e Perfis (Modelo de Contratação e Jornada): CLT e PJ Full Time 40h, Part-time Fixo 20h, Part-time Hora conforme combinado. Feriados e ausências ainda não são descontados.','Capacidade = <strong>carga semanal da pessoa</strong>. Sem cadastro, usa a referência provisória de <strong>'+P.horasSemana+'h/sem</strong> e a pessoa aparece com o selo “capacidade provisória”.');
+  h+=bloco('🕒','Capacidade da pessoa','Quantas horas por semana uma pessoa pode dedicar aos projetos.','Carga diária de cada pessoa em Pessoas e Perfis (Modelo de Contratação e Jornada): CLT e PJ Full Time 8h/dia, Part-time Fixo 4h/dia; Part-time Hora deriva do acordo mensal. A semanal é a diária × 5.','Capacidade = <strong>carga diária da pessoa × 5</strong> (ex.: 8h → 40h/sem). Sem carga cadastrada vale o padrão do modelo; Part-time Hora e sem modelo ficam <strong>sem cálculo</strong> (“capacidade não definida”).');
   h+=bloco('⏳','Esforço restante por projeto','O trabalho que ainda falta para uma pessoa em cada projeto.','Soma, só das tarefas ABERTAS dela, as horas estimadas menos as horas que ela já apontou na mesma tarefa. Tarefa concluída ou cancelada não conta. Tarefa com vários responsáveis tem as horas divididas entre eles. Tarefa sem horas estimadas não entra nas horas — ela é contada à parte (cobertura) e nunca é "chutada".','Ana tem 3 tarefas abertas no projeto Alfa: 20h estimadas (já apontou 5h), 30h estimadas (apontou 0h) e uma sem estimativa. Esforço restante = (20−5) + 30 = <strong>45h</strong>; cobertura = 2 de 3 tarefas = <strong>67%</strong>.');
   h+=bloco('📈','Carga semanal planejada','Quantas horas por semana a pessoa precisa dedicar para entregar no prazo.','Para cada projeto: esforço restante ÷ semanas até a entrega (mínimo de 1 semana; projeto vencido concentra o esforço na próxima semana; projeto sem previsão é diluído em '+P.semanasSemData+' semanas, e isso é avisado). A carga é a soma dos projetos, olhando duas janelas — os próximos 7 dias e o período escolhido (7/15/30) — e vale a <strong>pior</strong> das duas, para um aperto de curto prazo não sumir na média.','60h restantes num projeto que entrega em 9 dias: 60 ÷ (9/7) = <strong>46,7h/sem</strong>. Sobre '+P.horasSemana+'h de capacidade, a utilização é <strong>117%</strong>. Na média de 30 dias seria só 14h/sem (35%), mas o pico dos primeiros 7 dias é o que importa.');
   h+=bloco('🚦','Pressão de trabalho','A classificação principal: Disponível, Atenção, Alta pressão, Crítico ou Dados insuficientes.','Utilização = carga semanal ÷ capacidade. Até '+pc.disp+'% Disponível · até '+pc.aten+'% Atenção · até '+pc.alta+'% Alta pressão · acima Crítico. Sobe 1 nível se a pessoa tem '+P.escalonar.atrasadas+' ou mais tarefas atrasadas, ou '+P.escalonar.entregas7+' ou mais entregas em até 7 dias. Tarefa bloqueada é só informada e nunca conta como atrasada. Se menos de '+P.coberturaMin+'% das tarefas abertas têm horas estimadas (ou há projetos sem nenhuma tarefa), aparece <strong>Dados insuficientes para avaliar</strong>.','Utilização de 74% = Atenção. Se a mesma pessoa tiver 3 tarefas atrasadas, sobe para <strong>Alta pressão</strong>. Se só 30% das tarefas tiverem estimativa, o resultado é <strong>Dados insuficientes</strong> — melhor não opinar do que errar.');
@@ -8737,12 +8742,12 @@ function paLigarCapacidade_(){
   const eigual=m=>{ const p=pad(m); return !!(p&&p[1]!=null&&val(cm)===p[1]&&val(cs)===p[2]&&val(cd)===p[3]); };
   const vazio=()=>val(cm)===null&&val(cs)===null&&val(cd)===null;
   function atualizar(){
-    const m=mo.value, p=pad(m), ok=(val(cs)>0||val(cm)>0);
+    const m=mo.value, p=pad(m), ok=(val(cd)>0||val(cs)>0||val(cm)>0||(m!=='Part-time Hora'&&!!p&&p[3]>0)); // v21.6: diária conta; sem carga vale o padrão do modelo (menos Part-time Hora)
     $('pa-cap-modal').value=m?(m==='Part-time Hora'?'Variável':'Fixa'):'—';
     $('pa-cap-def').textContent=ok?'Sim':'Não';
     $('pa-cap-ref').textContent=m?(p&&p[1]!=null?'Padrão do modelo: '+p[1]+' h/mês · '+p[2]+' h/sem · '+p[3]+' h/dia':'Sem jornada padrão: informe a capacidade combinada com a pessoa.'):'';
     let a='';
-    if(!m||!ok) a='<div class="pa-aviso cap-erro"><b>Capacidade não definida.</b> Enquanto isso as telas usam a referência provisória (40h/semana · 8h/dia) e sinalizam “capacidade provisória”.'+(m==='Part-time Hora'?' Informe ao menos a carga semanal ou mensal.':(!m?' Selecione o modelo de contratação.':' Informe a carga semanal ou mensal.'))+'</div>';
+    if(!m||!ok) a='<div class="pa-aviso cap-erro"><b>Capacidade não definida.</b> Sem carga, os indicadores de capacidade (Carga e Risco, Minha Equipe, Central de Comando) não calculam esta pessoa; as telas de horas apontadas usam 8h/dia provisórias.'+(m==='Part-time Hora'?' Informe a carga mensal (acordo) ou semanal/diária.':(!m?' Selecione o modelo de contratação.':' Informe a carga diária (ou semanal/mensal); sem nada, vale o padrão do modelo.'))+'</div>';
     else if(m==='Part-time Hora') a='<div class="pa-aviso cap-info">Part-time Hora: nenhuma jornada padrão é atribuída. Use a capacidade acordada com a pessoa.</div>';
     else if(p&&!eigual(m)) a='<div class="pa-aviso cap-warn">Carga diferente do padrão de '+m+' (condição contratual personalizada).</div>';
     $('pa-cap-aviso').innerHTML=a;
@@ -8765,10 +8770,10 @@ function paCapDerivados_(cps,valores){
   const ix=paCapIdx_(cps); if(ix.mo<0) return;
   const m=String(valores[ix.mo]||'').trim(), cm=ix.cm>=0?paCapNum_(valores[ix.cm]):null, cs=ix.cs>=0?paCapNum_(valores[ix.cs]):null;
   if(ix.md>=0) valores[ix.md]=m?(m==='Part-time Hora'?'Variável':'Fixa'):'';
-  if(ix.cp>=0) valores[ix.cp]=(cs>0||cm>0)?'Sim':'Não';
+  if(ix.cp>=0){ const cd=ix.cd>=0?paCapNum_(valores[ix.cd]):null, pd=PA_CAP_MODELOS.find(x=>x[0]===m); valores[ix.cp]=(cd>0||cs>0||cm>0||(m!=='Part-time Hora'&&!!pd&&pd[3]>0))?'Sim':'Não'; }
 }
 function paJornadaTxt_(p){
-  if(!p.modelo||!p.capacidade_definida) return '<span class="cap-nd" title="Sem capacidade cadastrada: as telas usam a referência provisória (40h/semana · 8h/dia)">⚠ Não definida</span>';
+  if(!p.modelo||!p.capacidade_definida) return '<span class="cap-nd" title="Sem capacidade cadastrada: os indicadores de capacidade não calculam esta pessoa">⚠ Não definida</span>';
   const mes=p.carga_mensal>0?p.carga_mensal:null, sem=p.carga_semanal>0?p.carga_semanal:null;
   const nome={'CLT':'CLT','PJ Full Time':'PJ FT','Part-time Fixo':'Part-time','Part-time Hora':'P-time Hora'}[p.modelo]||p.modelo;
   return '<span class="cap-ok" title="'+paEscHtml_(p.modelo+' · '+(mes?mes+' h/mês':'—')+' · '+(sem?sem+' h/sem':'—')+' · '+(p.carga_diaria>0?p.carga_diaria+' h/dia':'—'))+'">'+paEscHtml_(nome)+' · '+(mes?mes+'h':(sem?sem+'h/sem':'—'))+'</span>';
@@ -9327,10 +9332,11 @@ function renderPessoa(){
   const semanasDetalhe=[...todasSemanasSet].sort().map(monday=>{
     const prev=Math.round((previstoSemanal[monday]||0)*10)/10;
     const exec=Math.round((executadoSemanal[monday]||0)*10)/10;
-    const excedente40=Math.max(0,Math.round((exec-CAPACIDADE_SEMANAL)*10)/10);
-    const ociosidade40=Math.max(0,Math.round((CAPACIDADE_SEMANAL-exec)*10)/10);
     const[,sunday]=getMondaySunday(new Date(monday+'T00:00:00'));
-    return{monday,sunday,prev,exec,excedente40,ociosidade40};
+    const cap=capIntervalo_(info,monday,sunday); // v21.6: carga diária × dias úteis da semana (feriado reduz a capacidade)
+    const excedente40=cap===null?0:Math.max(0,Math.round((exec-cap)*10)/10);
+    const ociosidade40=cap===null?0:Math.max(0,Math.round((cap-exec)*10)/10);
+    return{monday,sunday,prev,exec,excedente40,ociosidade40,cap};
   });
 
   // v16.6 — Horas Apontadas oficiais (jornada real, Tarefas × Reunião, fora da jornada padrão)
@@ -9504,8 +9510,9 @@ function renderPessoa(){
           else vsEstimadoHtml='<span class="status-pill" style="border-left:3px solid var(--st-feito)">'+Math.round(s.exec/s.prev*100)+'% do estimado</span>';
           let vs40Html;
           if(s.exec===0) vs40Html='<span style="color:var(--text-faint)">Sem apontamento</span>';
-          else if(s.excedente40>0) vs40Html='<span class="status-pill" style="border-left:3px solid var(--st-bloqueado);color:var(--st-bloqueado);font-weight:700">🔴 +'+fH(s.excedente40)+' acima de '+fH(capPes.sem)+'</span>';
-          else if(s.exec>=capPes.sem*0.8) vs40Html='<span class="status-pill" style="border-left:3px solid var(--st-feito)">✅ Dentro da carga</span>';
+          else if(s.cap===null) vs40Html='<span style="color:var(--text-faint)" title="Pessoa sem carga horária cadastrada (modelo Part-time Hora ou não definido): a comparação não é calculada.">Capacidade não definida</span>';
+          else if(s.excedente40>0) vs40Html='<span class="status-pill" style="border-left:3px solid var(--st-bloqueado);color:var(--st-bloqueado);font-weight:700">🔴 +'+fH(s.excedente40)+' acima de '+fH(s.cap)+'</span>';
+          else if(s.exec>=s.cap*0.8) vs40Html='<span class="status-pill" style="border-left:3px solid var(--st-feito)">✅ Dentro da carga</span>';
           else vs40Html='<span class="status-pill" style="border-left:3px solid #f59e0b">🟡 '+fH(s.ociosidade40)+' de folga</span>';
           return '<tr><td>'+semanaLabel+'</td><td>'+fH(s.prev)+'</td><td><strong>'+fH(s.exec)+'</strong></td><td>'+vsEstimadoHtml+'</td><td>'+vs40Html+'</td></tr>';
         }).join('')}
@@ -11630,7 +11637,7 @@ function renderEquipe(){
     const hPrevistoSemana=Object.entries(PPREVISTO[ek]||{}).filter(([d])=>d>=monISO&&d<=sunISO).reduce((s,[,v])=>s+v,0);
     const hExecutadoSemana=Object.entries(PM[ek]||{}).filter(([d])=>d!=='sem-data'&&d>=monISO&&d<=sunISO).reduce((s,[,v])=>s+v[0],0);
     const ociosidadeSemanaPct=hPrevistoSemana>0?Math.max(0,Math.round((1-hExecutadoSemana/hPrevistoSemana)*100)):null;
-    const capEq=capPessoa_(p), capSem=capEq.sem;
+    const capEq=capPessoa_(p), capSemI=capIntervalo_(p,monISO,sunISO), capSem=capSemI===null?Infinity:capSemI; // v21.6: capacidade da semana por dias úteis; sem cadastro não calcula
     if(hExecutadoSemana>capSem) sobrecarregados++;
     if(isOcioso) ociosos++;
     if(usaClaude) usamClaude++;
@@ -11661,7 +11668,7 @@ function renderEquipe(){
   const kpi=(k,ic,rot,val,foot,tip,cor)=>'<'+(k?'button type="button" data-eqk="'+k+'"':'div')+' class="eq-kpi'+(EQ.kpi===k?' on':'')+'" title="'+tip+'"><span class="ic">'+ic+'</span><span><small>'+rot+'</small><b'+(cor?' style="color:'+cor+'"':'')+'>'+val+'</b>'+(foot?'<em>'+foot+'</em>':'')+'</span></'+(k?'button':'div')+'>';
   document.getElementById('kpi-equipe').innerHTML=
     kpi('todos','👥','Liderados',time.length,'','Mostra todos os liderados do filtro de Head/Gestor.')+
-    kpi('elevada','🔴','Carga Elevada',sobrecarregados,'acima da jornada','Mais horas executadas nesta semana do que a capacidade semanal cadastrada de cada pessoa (CLT/PJ Full Time 40h, Part-time Fixo 20h, Part-time Hora conforme cadastro). Sem cadastro: referência provisória de '+CAPACIDADE_SEMANAL_HORAS+'h/semana. Clique para filtrar.',sobrecarregados>0?'var(--st-bloqueado)':'')+
+    kpi('elevada','🔴','Carga Elevada',sobrecarregados,'acima da jornada','Mais horas executadas nesta semana do que a capacidade da pessoa (CLT/PJ Full Time 8h/dia, Part-time Fixo 4h/dia, Part-time Hora derivada do acordo mensal). A capacidade da semana é a carga diária × dias úteis da semana (feriado reduz). Sem carga cadastrada (Part-time Hora ou sem modelo) a pessoa não entra no cálculo. Clique para filtrar.',sobrecarregados>0?'var(--st-bloqueado)':'')+
     kpi('baixa','⚪','Baixa Utilização',ociosos,'sem alocação','Zero alocação registrada — nem no Portifolio (equipe de projeto) nem no Zoho (tarefas/horas). Clique para filtrar.',ociosos>0?'#b45309':'')+
     kpi('','📉','Baixa Execução',ociososSemana,'&lt;50% previsto',TIP_OCIOSIDADE_SEMANAL,ociososSemana>0?'#b45309':'')+
     kpi('claude','🤖','Usam Claude Code',usamClaude,'de '+time.length+' liderados','Clique para filtrar quem usa Claude Code.');
@@ -12949,7 +12956,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v21.5', WIKI_DATA='26/11/2026';
+const WIKI_VER='v21.6', WIKI_DATA='26/11/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13367,7 +13374,7 @@ WP('tar-horas','1.7','Horas estimadas, apontadas e restantes','Origem, agregaç�
 WIKI_PAGINAS.push(
 WP('dese-ref','1.8','Referências de capacidade e jornada','Onde 8/40/200 horas são efetivamente usadas.',[
  WR('DESE-001','Constantes de capacidade','ok','Desempenho',
-  'Desde a v17.8 a capacidade vem de cada pessoa (Pessoas_Area › Modelo de Contratação e Jornada): <code>capPessoa_</code> devolve carga semanal, diária e mensal. Sem cadastro, as telas usam a referência provisória 40 h/semana · 8 h/dia · 160 h/mês (<code>CAPACIDADE_SEMANAL_HORAS</code>, <code>CAPACIDADE_DIARIA_HORAS</code>, <code>CAPACIDADE_MENSAL_HORAS</code>) e marcam “capacidade provisória”.',
+  'Desde a v21.6 vale uma regra única (<code>capEfetiva_</code> no servidor, <code>capPessoa_</code> no front): a carga <b>diária</b> é a mestra (semanal = diária × 5; mensal = diária × 20); Part-time Hora usa o acordo mensal (diária = mensal ÷ 20); sem nenhuma carga vale o padrão do modelo (CLT/PJ 8h, Part-time Fixo 4h) e Part-time Hora ou sem modelo ficam sem cálculo. A capacidade de uma semana ou mês é a diária × dias úteis da pessoa (<code>capIntervalo_</code>). Desde a v17.8 a capacidade vem de cada pessoa (Pessoas_Area › Modelo de Contratação e Jornada): <code>capPessoa_</code> devolve carga semanal, diária e mensal. Sem cadastro, as telas usam a referência provisória 40 h/semana · 8 h/dia · 160 h/mês (<code>CAPACIDADE_SEMANAL_HORAS</code>, <code>CAPACIDADE_DIARIA_HORAS</code>, <code>CAPACIDADE_MENSAL_HORAS</code>) e marcam “capacidade provisória”.',
   '<code>index.html</code>.','—','Minha Equipe, Desempenho, Alocação, Horas Apontadas e Análise de Horas leem a mesma função de capacidade individual.','—','Minha Equipe, Gestão de Horas, Alocação.','—','Pessoas sem modelo cadastrado usam a referência provisória até o cadastro ser concluído (lista em Pessoas e Perfis › Capacidade não definida).'),
  WR('DESE-002','Jornada, fins de semana e feriados na Gestão de Horas','ok','Desempenho',
   'Jornada do dia = 8 h em dia útil e 0 em fim de semana ou feriado. Horas lançadas em dia sem jornada vão para “fora da jornada padrão”. Excedente = horas acima da jornada. Feriados vêm da aba Feriados; Estaduais e Municipais aplicam-se por Estado/Cidade da pessoa.',
@@ -13390,7 +13397,7 @@ WP('ana-horas','1.8','Análise de Horas','Indicadores de menos horas, média men
   'Entram pessoas ativas com Participa_Analises diferente de Não (inclui Heads), com ou sem apontamento — quem não apontou aparece como “Sem apontamentos”. Pessoas inativas ou fora das análises ficam de fora (as horas de inativos são avisadas na tela). O nome é só Pessoas_Area.Assinatura; sem ela, “Nome não cadastrado” (com o e-mail ao lado).',
   '<code>ahNomeP_</code>.','Pessoas_Area.','—','Todas as abas da página.','Pessoa sem Assinatura e e-mail com horas fora do cadastro.','—'),
  WR('AH-003','Horas esperadas (referência)','ok','Horas',
-  'Referência = 8h × dias úteis da pessoa no período. Dia útil exclui sábado, domingo e feriado que se aplica à localidade da pessoa (Nacional para todos; Estadual pela UF; Municipal pela cidade; sem Estado/Cidade só Nacional). O período é limitado por Data Entrada e Data Distrato. Férias, afastamentos e licenças não existem nos dados e não são descontados. Com filtro de projeto, cliente ou tipo a referência continua a jornada completa.',
+  'Referência = carga diária da pessoa (8h para CLT/PJ Full Time; padrão do modelo ou cadastro; 8h provisórias sem cadastro) × dias úteis no período. Dia útil exclui sábado, domingo e feriado que se aplica à localidade da pessoa (Nacional para todos; Estadual pela UF; Municipal pela cidade; sem Estado/Cidade só Nacional). O período é limitado por Data Entrada e Data Distrato. Férias, afastamentos e licenças não existem nos dados e não são descontados. Com filtro de projeto, cliente ou tipo a referência continua a jornada completa.',
   '<code>ahEsperadas_</code>, <code>ahDia_</code>.','Pessoas_Area (Data Entrada/Distrato, Estado, Cidade), Feriados.','—','Indicador 1.','Pessoa com entrada no meio do mês; feriado municipal.','Pessoas sem localidade usam só feriados nacionais.'),
  WR('AH-004','Menos horas apontadas e situação','ok','Horas',
   'Compara horas apontadas (todas as válidas) com a referência: abaixo da referência &lt; 90%; dentro de 90% a 110%; acima &gt; 110%; “Sem apontamentos” (nenhum registro) e “Sem referência” (referência zero). Nunca é usado o termo “ocioso”. Ordenável por horas, % da referência e diferença; o clique abre os registros.',
@@ -13600,6 +13607,7 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'26/11/2026',p:'Pessoas e capacidade · Regra única de jornada',desc:'Auditoria de modelo de contratação e jornada aplicada: carga diária é o campo mestre (semanal = diária × 5; mensal = diária × 20; Part-time Hora usa o acordo mensal e deriva as demais). Sem carga cadastrada vale o padrão do modelo (CLT/PJ 8h, Part-time Fixo 4h); Part-time Hora e sem modelo ficam sem cálculo. Central de Comando passa a usar carga diária × dias úteis do mês; Minha Equipe, Desempenho por Pessoa e Carga e Risco usam a capacidade da semana/período por dias úteis (feriado reduz). Células de carga gravadas como data no Sheets são lidas como número.',m:'Auditoria Modelo de contratação e jornada.',o:'Ajuste v21.6',ver:'v21.6',v:'Testado: 21 casos de capacidade (modelos, Part-time Hora, data-serial, padrão do modelo), Central nov/dez e capacidade semanal com feriado.'},
  {d:'26/11/2026',p:'Pessoas · Acompanhamento de Horas da Equipe',desc:'Quem consta como Gestor de alguém (Pessoas_Hierarquia → gestor_email) passa a ver somente os participantes da sua equipe, em todos os projetos deles. Removida a frase “Horas apontadas não são horas faturáveis” da tela e da Wiki, pois o sistema não diferencia horas faturáveis.',m:'Pedido do gestor.',o:'Ajuste v21.5',ver:'v21.5',v:'Testado no servidor: gestor com equipe, GP sem equipe, participante comum e Administrador.'},
  {d:'24/11/2026',p:'Pessoas · Acompanhamento de Horas da Equipe',desc:'Filtros Projeto e Participante: o Administrador vê todos os projetos e participantes; os demais veem os projetos em que estão alocados (só eles mesmos nesses), além dos projetos como GP e, para Gestores, os da equipe. Rótulos dos filtros ajustados para o Administrador.',m:'Pedido do gestor.',o:'Ajuste v21.4',ver:'v21.4',v:'Testado no servidor: participante comum, GP, Gestor e Administrador.'},
  {d:'24/11/2026',p:'Pessoas · Desempenho por Pessoa e Acompanhamento de Horas da Equipe',desc:'Quem tem a função Gestor (ou o perfil Gestor) agora vê os dados da sua equipe direta nas duas telas. Desempenho por Pessoa deixa de travar no próprio nome. Acompanhamento de Horas da Equipe passa a incluir, além dos projetos em que a pessoa é GP, os projetos em que seus liderados participam — nesses, apenas os liderados aparecem. A página é liberada automaticamente para quem é Gestor.',m:'Pedido do gestor.',o:'Ajuste v21.3',ver:'v21.3',v:'Testado no servidor: gestor por função (perfil Dev), liderados, projetos de GP, pessoa sem função e exceção REMOVER.'},
@@ -14746,7 +14754,7 @@ function ahKpis_(C){
   const pct=K.exp>0?K.h/K.exp:null;
   document.getElementById('ah-kpis').innerHTML=
     k({label:'Horas apontadas (válidas)',value:fHM_(K.h),foot:K.n+' pessoa(s) no escopo',icon:'horas',color:'#0c4a6e',bg:'#e0f2fe'})+
-    k({label:'Horas esperadas (referência)',value:fHM_(K.exp),foot:'8h × dias úteis de cada pessoa',icon:'calendario',color:'#4f46e5',bg:'#eef2ff'})+
+    k({label:'Horas esperadas (referência)',value:fHM_(K.exp),foot:'carga diária × dias úteis de cada pessoa',icon:'calendario',color:'#4f46e5',bg:'#eef2ff'})+
     k({label:'Apontado ÷ esperado',value:ahPct_(pct),foot:'dentro: 90% a 110%',icon:'relogio',color:'#0d9488',bg:'#ccfbf1'})+
     k({label:'Média por pessoa',value:K.n?fHM_(K.h/K.n):'—',foot:'÷ '+K.n+' pessoa(s) incluída(s)',icon:'pessoas',color:'#2563eb',bg:'#dbeafe'})+
     k({label:'Excedente em dias úteis',value:fHM_(K.exc),foot:'acima de 8h por dia útil',icon:'alerta',color:'#d97706',bg:'#fef3c7'})+
@@ -14872,7 +14880,7 @@ async function ahExportar_(btn){
     const ws0=wb.addWorksheet('Indicadores e filtros'); ws0.columns=[{width:46},{width:70}];
     [['Período',haBr_(C.per.ini)+' a '+haBr_(C.per.fim)+' ('+C.per.rot+')'],['Projetos',f.proj==='andamento'?'Somente em andamento (Em Andamento e Sustentação)':(f.proj==='sel'?[...f.projSel].join('; '):'Todos')],['Head',f.heads.size?[...f.heads].join('; '):'Todos'],['Projetos com apontamento',f.faixa||'Qualquer'],['Área / Cargo / Senioridade',[f.area||'todas',f.cargo||'todos',f.nv||'todas'].join(' / ')],['Cliente',f.cliente||'Todos'],['Tipo de apontamento',f.tipo===''?'Todos':HA_TIPO_ORIG[+f.tipo]||'Outros'],['Pessoa (texto)',f.pessoa||'—'],
       ['Pessoas no escopo',K.n],['Horas apontadas',fHM_(K.h)],['Horas esperadas',fHM_(K.exp)],['Apontado ÷ esperado',ahPct_(K.exp>0?K.h/K.exp:null)],['Média por pessoa',K.n?fHM_(K.h/K.n):'—'],['Excedente em dias úteis',fHM_(K.exc)],['Fins de semana',fHM_(K.fs)],['Feriados',fHM_(K.hol)],['Pessoas sem apontamentos',K.sem],
-      ['Regra',"Referência = 8h × dias úteis da pessoa (feriados pela localidade), limitada por Data Entrada/Distrato. Excedente = horas do dia útil acima de 8h. Fim de semana e feriado não entram no excedente. Fim de semana que é feriado conta como fim de semana. Férias e afastamentos não constam nos dados."],['Gerado em',new Date().toLocaleString('pt-BR')]].forEach(r=>ws0.addRow(r));
+      ['Regra',"Referência = carga diária da pessoa × dias úteis (feriados pela localidade), limitada por Data Entrada/Distrato. Excedente = horas do dia útil acima da carga diária. Fim de semana e feriado não entram no excedente. Fim de semana que é feriado conta como fim de semana. Férias e afastamentos não constam nos dados."],['Gerado em',new Date().toLocaleString('pt-BR')]].forEach(r=>ws0.addRow(r));
     ws0.getColumn(1).font={bold:true};
     add('Menos horas',[['#',6],['Pessoa',30],['Head',24],['Área',24],['Cargo',22],['Senioridade',16],['Horas apontadas',16,HMM],['Horas esperadas',16,HMM],['% da referência',14,'0%'],['Diferença (h)',14,'0.00'],['Projetos',10],['Situação',32]],
       ahOrdenar_('menos',C.pessoas,'h','asc').map((x,i)=>[i+1,nome(x),x.p.head,x.p.area,x.p.cargo,x.p.nv,hx(x.h),hx(x.exp),x.pct===null?'':x.pct,Math.round((x.h-x.exp)*100)/100,x.nproj,x.sit]));
