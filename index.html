@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbzMHOU_RPL6saX06YI1HFTEAttS-73RqkeEhQfDwHEtTR2Eyv518M0A7EDVeBBQfes4HQ/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbz2oN15inncobcuaVfZ6ZG2JqCF5ZY67dgvPkU2kcRtk5-yzAWc0okOK5sCTBs1Y4LK/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3004,7 +3004,7 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
 
     <!-- PAGE PESSOAS OCIOSAS -->
     <section class="page" id="page-equipehoras">
-      <div class="page-header"><div><h1>Acompanhamento de Horas da Equipe</h1><p>Horas previstas × apontadas dos participantes dos projetos em que você é GP e, se você é Gestor, dos integrantes da sua equipe. Horas apontadas não são horas faturáveis.</p></div></div>
+      <div class="page-header"><div><h1>Acompanhamento de Horas da Equipe</h1><p>Horas previstas × apontadas dos participantes dos projetos em que você é GP. Se você é Gestor, apenas dos integrantes da sua equipe.</p></div></div>
       <div class="filter-bar">
         <div class="filter-field fit"><label>Atalhos</label><span class="seg-control" role="group" aria-label="Atalhos de período"><button type="button" class="seg-btn active" data-eqh-at="mes">Mês atual</button><button type="button" class="seg-btn" data-eqh-at="mesant">Mês anterior</button><button type="button" class="seg-btn" data-eqh-at="30d">Últimos 30 dias</button><button type="button" class="seg-btn" data-eqh-at="tri">Trimestre</button><button type="button" class="seg-btn" data-eqh-at="ano">Ano atual</button></span></div>
         <div class="filter-field"><label for="f-eqh-de">De</label><input type="date" id="f-eqh-de"></div>
@@ -3325,7 +3325,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v21.4';
+const APP_VERSION='v21.5';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -12949,7 +12949,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v21.4', WIKI_DATA='24/11/2026';
+const WIKI_VER='v21.5', WIKI_DATA='26/11/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13267,8 +13267,8 @@ WP('pess-eqhoras','1.5','Acompanhamento de Horas da Equipe','Horas previstas × 
  WR('PESS-020','Acompanhamento de Horas da Equipe','ok','Pessoas e capacidade',
   'Página do GP (Projetos › Acompanhamento de Horas da Equipe). Mostra projetos, participantes, horas previstas, apontadas, diferença e % de execução, com projetos expansíveis, total por projeto e ordenação (padrão das demais tabelas). A tela só carrega depois de “Aplicar filtros” (Limpar filtros volta ao mês atual e “Todos”); atalhos de período: Mês atual, Mês anterior, Últimos 30 dias, Trimestre e Ano atual. O filtro Participante lista só quem pertence ao projeto selecionado. A coluna Tarefas tem o botão “Ver tarefas”, que abre um modal com uma lista única Data × Tarefa × Horas apontadas (total por dia e total no período), só com as horas apontadas dentro do período, do projeto e do participante filtrados; tarefas sem hora no período não aparecem. O total do modal é igual às “Horas apontadas” da linha. Não há exportação CSV.',
   '<code>initEquipeHoras</code>, <code>eqhCarregar_</code>, <code>eqhAbrirTarefas_</code> (front) · <code>acompanhamentoHorasEquipe_</code> (servidor; o detalhe usa o campo interno <code>HAPT</code>, apontadas por pessoa × projeto × data × tarefa, que nunca vai ao navegador; <code>filtros=1</code> devolve só as listas de projeto e participante, sem calcular horas).','Portifolio (coluna GP e equipe), Tarefas_Horas_Estimadas, Tarefas_Horas_Apontadas, Tarefas.',
-  'Previstas = horas estimadas por pessoa e tarefa (já divididas igualmente entre os responsáveis, sem duplicar), pela data de término; apontadas = lançamentos da pessoa no projeto, pela data do apontamento. % de execução = apontadas ÷ previstas (“—” sem previstas). Período padrão: do dia 1 do mês até hoje; sem período entram também horas sem data. Apontadas não são horas faturáveis.',
-  'Desde a v21.4 todo usuário vê também os projetos em que está alocado (só ele mesmo). Projetos em que a pessoa é GP (todos os participantes) e, desde a v21.3, se tem a função Gestor (Pessoas_Funcoes; sem linhas lá, o Cargo) ou o perfil Gestor, também os projetos em que seus liderados diretos (coluna Gestor) participam — nesses só os liderados aparecem. A página é liberada automaticamente para o Gestor (exceção REMOVER ainda vale). Filtros listam apenas o que está no escopo. Administrador vê todos os projetos.','Menu Projetos.','Comparar os totais de um projeto com Detalhamento do Projeto no mesmo período.','Estados: sem permissão, sem projetos vinculados e sem dados no período. Liberação para outros perfis é por exceção; sem projetos como GP a página abre vazia.'),
+  'Previstas = horas estimadas por pessoa e tarefa (já divididas igualmente entre os responsáveis, sem duplicar), pela data de término; apontadas = lançamentos da pessoa no projeto, pela data do apontamento. % de execução = apontadas ÷ previstas (“—” sem previstas). Período padrão: do dia 1 do mês até hoje; sem período entram também horas sem data.',
+  'Desde a v21.5, quem é gestor_email de alguém em Pessoas_Hierarquia vê só os participantes da sua equipe (nos projetos deles, inclusive os que gerencia como GP). Desde a v21.4 todo usuário vê também os projetos em que está alocado (só ele mesmo). Projetos em que a pessoa é GP (todos os participantes) e, desde a v21.3, se tem a função Gestor (Pessoas_Funcoes; sem linhas lá, o Cargo) ou o perfil Gestor, também os projetos em que seus liderados diretos (coluna Gestor) participam — nesses só os liderados aparecem. A página é liberada automaticamente para o Gestor (exceção REMOVER ainda vale). Filtros listam apenas o que está no escopo. Administrador vê todos os projetos.','Menu Projetos.','Comparar os totais de um projeto com Detalhamento do Projeto no mesmo período.','Estados: sem permissão, sem projetos vinculados e sem dados no período. Liberação para outros perfis é por exceção; sem projetos como GP a página abre vazia.'),
  WR('PESS-021','Desempenho por Pessoa: só o próprio','ok','Pessoas e capacidade',
   'Para Projetos e perfis de área (Corporativo, Infra, Analytics, Data, Dev, Negócios, Produto, Qualidade) a página seleciona automaticamente o próprio nome e trava o filtro. Desde a v21.3, quem tem a função Gestor (ou perfil Gestor) deixa de ser travado no próprio nome e vê a equipe direta (coluna Gestor). Desde a v21.2, Pessoas e Perfis tem os botões “Desempenho” (lista) e “Ver Desempenho” (cadastro) que abrem esta página já filtrada na pessoa (desabilitados para inativo/fora das análises).',
   '<code>pessoaSoProprio_</code>, <code>pessoaProprioNome_</code>.','D.p (já recortado pelo servidor).','A trava é conforto de uso; a proteção real é o recorte do servidor (<a data-w="PERM-010">PERM-010</a>).','—','Desempenho por Pessoa.','Entrar como usuário comum e tentar trocar a pessoa.','Percentis comparativos (P90) usam o conjunto recebido; com dados recortados podem não refletir a empresa toda (a validar).')],
@@ -13600,6 +13600,7 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'26/11/2026',p:'Pessoas · Acompanhamento de Horas da Equipe',desc:'Quem consta como Gestor de alguém (Pessoas_Hierarquia → gestor_email) passa a ver somente os participantes da sua equipe, em todos os projetos deles. Removida a frase “Horas apontadas não são horas faturáveis” da tela e da Wiki, pois o sistema não diferencia horas faturáveis.',m:'Pedido do gestor.',o:'Ajuste v21.5',ver:'v21.5',v:'Testado no servidor: gestor com equipe, GP sem equipe, participante comum e Administrador.'},
  {d:'24/11/2026',p:'Pessoas · Acompanhamento de Horas da Equipe',desc:'Filtros Projeto e Participante: o Administrador vê todos os projetos e participantes; os demais veem os projetos em que estão alocados (só eles mesmos nesses), além dos projetos como GP e, para Gestores, os da equipe. Rótulos dos filtros ajustados para o Administrador.',m:'Pedido do gestor.',o:'Ajuste v21.4',ver:'v21.4',v:'Testado no servidor: participante comum, GP, Gestor e Administrador.'},
  {d:'24/11/2026',p:'Pessoas · Desempenho por Pessoa e Acompanhamento de Horas da Equipe',desc:'Quem tem a função Gestor (ou o perfil Gestor) agora vê os dados da sua equipe direta nas duas telas. Desempenho por Pessoa deixa de travar no próprio nome. Acompanhamento de Horas da Equipe passa a incluir, além dos projetos em que a pessoa é GP, os projetos em que seus liderados participam — nesses, apenas os liderados aparecem. A página é liberada automaticamente para quem é Gestor.',m:'Pedido do gestor.',o:'Ajuste v21.3',ver:'v21.3',v:'Testado no servidor: gestor por função (perfil Dev), liderados, projetos de GP, pessoa sem função e exceção REMOVER.'},
  {d:'19/11/2026',p:'Pessoas · Pessoas e Perfis',desc:'Novo atalho para Desempenho por Pessoa: botão “📊 Desempenho” na coluna Ações da lista e “📊 Ver Desempenho” no cabeçalho do cadastro. Abre a página já com a pessoa selecionada. Fica desabilitado para pessoa inativa ou fora das análises e avisa antes de sair se houver alterações não salvas.',m:'Pedido do gestor.',o:'Melhoria v21.2',ver:'v21.2',v:'Testado: lista, cadastro, pessoa inativa/fora das análises e alterações não salvas.'},
