@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbzo2duZ26g3LFv4wEo2ObN383fXgAPs8Vs3aLzCt5V2-FegI1lYp4Pt5Q9JhKOpKJol4Q/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbw072Pz6Da8PPQJbHh8wN0y-RjJpSVzxzo_1qHeyjPu5HdYFFtwehajteDBT4j_JJu57Q/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3323,7 +3323,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v22.1';
+const APP_VERSION='v22.2';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -12785,7 +12785,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v22.1', WIKI_DATA='02/12/2026';
+const WIKI_VER='v22.2', WIKI_DATA='02/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13428,6 +13428,7 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'02/12/2026',p:'Portfólio · Correção da leitura do Portifolio',desc:'Correção da v22.1: as funções que leem o Portifolio por nome de coluna ficaram dentro de outra função e não eram encontradas (erro “pfLayout_ is not defined”, tela de Edição do Portfólio sem carregar). Passaram para o escopo global.',m:'Erro encontrado na publicação da v22.1.',o:'Correção v22.2',ver:'v22.2',v:'Validado pelo log de execução do Apps Script; funções conferidas no escopo global e sintaxe verificada.'},
  {d:'02/12/2026',p:'Portfólio · Chave do GP e status',desc:'O gerente do projeto passa a ser identificado somente pelo E-mail GP do Portifolio (escopo de GP e Gestor, equipe e área); a coluna GP não é mais usada em nenhum vínculo. Os filtros de status (Portfólio Geral, Líder e Gerente) passam a listar os status que vêm do Zoho, e a ordenação reconhece os novos (Negociação, Planejamento, Implementação, Fechado, Abandonado, Paralisado).',m:'Auditoria da v22.0 e decisão da Gestão de Projetos.',o:'Ajuste v22.1',ver:'v22.1',v:'Testado: GP resolvido por e-mail (91 de 91 e-mails existentes); filtros dinâmicos; produção após publicar.'},
  {d:'02/12/2026',p:'Portfólio · Fim da aba Projetos',desc:'O Portifolio passa a ser a única tabela de projetos, com novo layout (ID Projeto, Status Zoho, Status / Estágio, E-mail GP e demais colunas), lido pelo nome da coluna e com cabeçalho na linha 1 ou 2. Descontinuadas a sincronização da aba Projetos, o gatilho horário, as abas de log/pendências e a aba “Sincronização Zoho” da Edição do Portfólio. O ID Projeto passa a ligar tarefas e horas ao projeto. Em projeto com ID, as colunas “Vem do Zoho” ficam travadas na Edição do Portfólio.',m:'Solicitação da Gestão de Projetos: usar só o Portifolio.',o:'Mudança v22.0',ver:'v22.0',v:'Testado: cabeçalho na linha 2, 26 colunas de equipe, status normalizado, ID como chave de tarefas; produção após publicar.'},
  {d:'02/12/2026',p:'Central de Comando · Visão Executiva',desc:'“Tarefa bloqueada e vencida” (R4) deixa de aparecer em “Decisões que exigem atenção” (continua no Radar de alertas). O gráfico Estimadas × Apontadas (6 meses) passa a dividir as horas apontadas em Tarefa (Work Item) e Reunião/General (Meeting, General e Pré-venda); a barra de Estimadas segue única, pois a planilha de estimadas só tem itens de trabalho. Tooltip e detalhe do mês mostram as duas parcelas.',m:'Solicitação da Gestão de Projetos.',o:'Ajuste v21.7',ver:'v21.7',v:'Testado: série por tipo (Work Item × Meeting/General/Pré-venda), Decisões sem R4, soma Tarefa + Reunião/General = Apontadas.'},
