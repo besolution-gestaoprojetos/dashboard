@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbwyXVCUUIFt_0OZsLfR4ve0fbuKMwmwOAq_9gRSUseUEhn4qZ5nUglazo9cj32MRUartA/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbzo2duZ26g3LFv4wEo2ObN383fXgAPs8Vs3aLzCt5V2-FegI1lYp4Pt5Q9JhKOpKJol4Q/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1538,7 +1538,7 @@ html[data-theme=dark] #page-futuristic::after{background:radial-gradient(circle,
 .cc-chart{flex:1;min-height:90px;display:flex;align-items:flex-end;gap:8px;padding:12px 2px 0}
 .cc-m{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;position:relative;background:none;border:0;color:inherit;font-family:inherit;padding:0}
 .cc-m .bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
-.cc-m .e{width:14px;background:rgba(99,102,241,.5);border-radius:3px 3px 0 0}.cc-m .a{width:14px;background:linear-gradient(#22d3ee,#0891b2);border-radius:3px 3px 0 0}.cc-m:hover .e{background:#818cf8}
+.cc-m .st{width:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%}.cc-m .st .a{width:14px;border-radius:0}.cc-m .st .r{width:14px;background:linear-gradient(#fbbf24,#d97706);border-radius:3px 3px 0 0}.cc-m .bars{align-items:flex-end}.cc-m .e{width:14px;background:rgba(99,102,241,.5);border-radius:3px 3px 0 0}.cc-m .a{width:14px;background:linear-gradient(#22d3ee,#0891b2);border-radius:3px 3px 0 0}.cc-m:hover .e{background:#818cf8}
 .cc-m span{font-size:10px;color:var(--c-mut);margin-top:3px}
 .cc-tip{position:absolute;top:-6px;background:#080E20;color:#cffafe;border:1px solid rgba(34,211,238,.4);padding:3px 8px;border-radius:7px;font-size:10px;white-space:nowrap;display:none;z-index:4}.cc-m:hover .cc-tip{display:block}
 .cc-ar{cursor:pointer;padding:2px 0}.cc-ar:hover .nm{color:var(--c-cy)}.cc-ar .r1{display:flex;justify-content:space-between;font-size:11px;gap:6px}.cc-ar .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc-ar .r1 em{font-style:normal;color:var(--c-fa);font-size:10px}
@@ -2582,10 +2582,8 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
     <section class="page" id="page-portfolioedit">
       <div class="page-header"><div><h1>Edição do Portfólio</h1><p>Criar, editar, excluir e consultar projetos — mesmos dados já existentes na aba Portifolio.</p></div></div>
       <div id="pe-feedback" style="display:none;margin-bottom:14px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600"></div>
-      <div id="pe-tabs" class="zs-tabs" style="display:none"></div>
       <div id="pe-lista-view"></div>
       <div id="pe-form-view" style="display:none"></div>
-      <div id="pe-zs-view" style="display:none"></div>
     </section>
 
     <!-- PAGE ADMINISTRAÇÃO DE PESSOAS -->
@@ -3325,7 +3323,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v21.6';
+const APP_VERSION='v22.1';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -3566,6 +3564,7 @@ function novidadesUltimaAtualizacao_(){
   return mx?mx.slice(8,10)+'/'+mx.slice(5,7)+'/'+mx.slice(0,4):NOVIDADES_ATUALIZADO_EM;
 }
 const NOVIDADES=[
+  {icone:'🗂️', bg:'#eff6ff', cor:'#2563eb', titulo:'Portfólio agora é a única tabela de projetos', descricao:'A aba Projetos e a sincronização com o Portfólio foram descontinuadas. O Portfólio recebe os dados do Zoho direto, com ID Projeto, Status / Estágio e E-mail GP, e o ID passa a ligar tarefas e horas ao projeto. Na Edição do Portfólio, os campos que vêm do Zoho aparecem travados (⟳) e a aba Sincronização Zoho deixou de existir.', paginas:['portfolioedit'], data:'2026-12-02', tag:'Novidade'},
   {icone:'🗓️', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade em dias úteis, com confiança dos dados', descricao:'A ociosidade agora distribui as horas previstas de cada tarefa apenas em dias úteis (descontando feriados) entre o início e o término, e a capacidade também usa dias úteis. Cada pessoa mostra a Confiança do cálculo; com poucos dados aparece “Dados insuficientes”. Tarefas vencidas, sem data e Backlog ficam sinalizadas à parte. Pessoas inativas saem de todas as estatísticas. Vale para Carga e Risco, Minha Equipe, Decisão de Alocação e Central de Comando.', paginas:['inteligencia','equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🔤', bg:'#eff6ff', cor:'#2563eb', titulo:'Menu em ordem alfabética', descricao:'As páginas de cada categoria do menu lateral agora aparecem em ordem alfabética, e a lista de páginas em Permissões segue a mesma ordem. Fica mais fácil encontrar o que você procura.', paginas:[], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'👥', bg:'#eff6ff', cor:'#2563eb', titulo:'Minha Equipe com novo visual e Ociosidade', descricao:'A página ganhou cards compactos, busca por pessoa, cargo ou área, indicadores clicáveis e filtros rápidos. O selo de status foi trocado pela Ociosidade da pessoa no período selecionado (Ocupação alta, Baixa, Moderada ou Elevada) e o percentil saiu dos cards.', paginas:['equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
@@ -4204,7 +4203,14 @@ function addLogoutControl(userLabel,perfil){
 }
 const ML={"01":"Jan","02":"Fev","03":"Mar","04":"Abr","05":"Mai","06":"Jun","07":"Jul","08":"Ago","09":"Set","10":"Out","11":"Nov","12":"Dez"};
 const SC={'Em Andamento':'chip-fazendo','Sustentação':'chip-fazendo','Pausado':'chip-media','Pré Venda':'chip-nenhuma'};
-const STATUS_ORDER={'Pré Venda':0,'Em Andamento':1,'Pausado':2,'Concluído':3,'Sustentação':4};
+const STATUS_ORDER={'Negociação':0,'Pré Venda':0,'Planejamento':1,'Implementação':1,'Em Andamento':1,'Pausado':2,'Paralisado':2,'Concluído':3,'Fechado':3,'Abandonado':3,'Sustentação':4};
+// v22.1 — o status vem do Zoho: os filtros de status listam os valores que existem no Portifolio (nada de lista fixa)
+function statusFiltroPreencher_(id){
+  const el=document.getElementById(id); if(!el) return;
+  const atual=el.value, vals=[...new Set((D.pj||[]).map(p=>p.st).filter(Boolean))].sort((a,b)=>{ const oa=STATUS_ORDER.hasOwnProperty(a)?STATUS_ORDER[a]:99, ob=STATUS_ORDER.hasOwnProperty(b)?STATUS_ORDER[b]:99; return oa-ob||a.localeCompare(b,'pt-BR'); });
+  el.innerHTML='<option value="">Todos</option>'+vals.map(v=>'<option value="'+String(v).replace(/"/g,'&quot;')+'">'+v+'</option>').join('');
+  el.value=vals.includes(atual)?atual:(id==='f-st'&&vals.includes('Em Andamento')?'Em Andamento':'');
+}
 function sortByStatusOrder(list){
   return [...list].sort((a,b)=>{
     const oa = STATUS_ORDER.hasOwnProperty(a.st) ? STATUS_ORDER[a.st] : 99;
@@ -7094,8 +7100,6 @@ function peMostrarView(modo){
   PE_MODO=modo;
   document.getElementById('pe-lista-view').style.display=modo==='lista'?'':'none';
   document.getElementById('pe-form-view').style.display=modo==='form'?'':'none';
-  const zv=document.getElementById('pe-zs-view'); if(zv) zv.style.display=modo==='zs'?'':'none';
-  if(modo==='lista') zsDesenharAbas_('lista'); else if(modo==='form'){ const t=document.getElementById('pe-tabs'); if(t) t.style.display='none'; }
 }
 
 // ---------- LISTA / BUSCA ----------
@@ -7122,7 +7126,7 @@ let PE_FILTRO_SIT='';
 function renderListaPortfolio(termoBusca){
   SORT_RERENDER['portfolio']=()=>renderListaPortfolio(termoBusca);
   const termo=peNormalizarHeader(termoBusca);
-  const filtrados0=!PE_FILTRO_SIT?PE_LISTA_CACHE:PE_LISTA_CACHE.filter(p=>(PE_FILTRO_SIT==='__aguard'?!p.situacao_zoho:p.situacao_zoho===PE_FILTRO_SIT));
+  const filtrados0=!PE_FILTRO_SIT?PE_LISTA_CACHE:PE_LISTA_CACHE.filter(p=>(PE_FILTRO_SIT==='vinc'?!!p.id_zoho:!p.id_zoho));
   const filtrados=!termo?filtrados0:filtrados0.filter(p=>
     peNormalizarHeader(p.projeto).includes(termo) || peNormalizarHeader(p.cliente).includes(termo) ||
     peNormalizarHeader(p.status).includes(termo) || peNormalizarHeader(p.gp).includes(termo)
@@ -7132,14 +7136,14 @@ function renderListaPortfolio(termoBusca){
     {key:'cliente',label:'Cliente',tipo:'texto',get:p=>p.cliente},
     {key:'status',label:'Status',tipo:'texto',get:p=>p.status},
     {key:'gp',label:'Gerente do Projeto',tipo:'texto',get:p=>p.gp},
-    {key:'estz',label:'Estágio Zoho',tipo:'texto',get:p=>p.estagio_zoho},
-    {key:'vinc',label:'Vínculo Zoho',tipo:'texto',get:p=>p.situacao_zoho},
+    {key:'estz',label:'Status Zoho',tipo:'texto',get:p=>p.status_zoho},
+    {key:'vinc',label:'Vínculo Zoho',tipo:'texto',get:p=>p.id_zoho?'Vinculado':'Sem ID'},
     {label:''}
   ];
   const stPort=SORT_STATE['portfolio']||{col:null,dir:0};
   const filtradosOrd=stPort.col?ordenarLinhas_(filtrados,colunasPort.find(c=>c.key===stPort.col),stPort.dir):filtrados;
   let h='<div class="card"><div class="card-title"><h3>Projetos ('+PE_LISTA_CACHE.length+')</h3>'+
-    '<span style="display:flex;gap:8px;align-items:center"><select id="pe-f-sit" class="ctl-filter" title="Filtrar por vínculo com o Zoho"><option value="">Vínculo Zoho: todos</option>'+['Sincronizado','Sem correspondência','Ambíguo','Erro'].map(x=>'<option'+(PE_FILTRO_SIT===x?' selected':'')+'>'+x+'</option>').join('')+'<option value="__aguard"'+(PE_FILTRO_SIT==='__aguard'?' selected':'')+'>Aguardando</option></select><button type="button" class="sr-btn sr-btn-primary" id="pe-novo-btn" style="padding:7px 16px">+ Novo Projeto</button></span></div>'+
+    '<span style="display:flex;gap:8px;align-items:center"><select id="pe-f-sit" class="ctl-filter" title="Filtrar por vínculo com o Zoho"><option value="">Vínculo Zoho: todos</option><option value="vinc"'+(PE_FILTRO_SIT==='vinc'?' selected':'')+'>Vinculado (com ID)</option><option value="sem"'+(PE_FILTRO_SIT==='sem'?' selected':'')+'>Sem ID Zoho</option></select><button type="button" class="sr-btn sr-btn-primary" id="pe-novo-btn" style="padding:7px 16px">+ Novo Projeto</button></span></div>'+
     '<input type="text" id="pe-busca" placeholder="Buscar por nome, cliente, status ou GP…" value="'+(termoBusca||'').replace(/"/g,'&quot;')+'" class="ctl-form" style="width:100%;margin-bottom:14px">'+
     '<div class="table-wrap" style="max-height:560px"><table>'+theadOrdenavel_('portfolio',colunasPort)+'<tbody>';
   if(filtradosOrd.length===0){
@@ -7148,7 +7152,7 @@ function renderListaPortfolio(termoBusca){
     filtradosOrd.forEach(p=>{
       h+='<tr style="cursor:pointer" class="pe-lista-row" data-pe-projeto="'+p.projeto.replace(/"/g,'&quot;')+'" data-pe-cliente="'+String(p.cliente||'').replace(/"/g,'&quot;')+'">'+
         '<td><strong>'+p.projeto+'</strong></td><td>'+(p.cliente||'—')+'</td>'+
-        '<td>'+(p.status?'<span class="status-pill">'+p.status+'</span>':'—')+'</td><td>'+(p.gp||'—')+'</td><td>'+feEsc_(p.estagio_zoho||'—')+'</td><td>'+zsTag_(p.situacao_zoho)+'</td>'+
+        '<td>'+(p.status?'<span class="status-pill">'+p.status+'</span>':'—')+'</td><td>'+(p.gp||'—')+'</td><td>'+feEsc_(p.status_zoho||'—')+'</td><td>'+(p.id_zoho?'<span class="zs-tag zs-ok">Vinculado</span>':'<span class="zs-tag zs-wait">Sem ID Zoho</span>')+'</td>'+
         '<td><button type="button" class="filter-clear" style="padding:5px 12px">Abrir</button></td></tr>';
     });
   }
@@ -7219,7 +7223,7 @@ async function carregarProjetoParaEdicao(nomeProjeto,cliente){
       document.getElementById('pe-voltar-erro').onclick=carregarListaPortfolio;
       return;
     }
-    PE_ULTIMA_LEITURA={ projeto: nomeProjeto, cliente: cliente, rowIndex: r.rowIndex, campos: r.campos };
+    PE_ULTIMA_LEITURA={ projeto: nomeProjeto, cliente: cliente, rowIndex: r.rowIndex, campos: r.campos, temId: !!r.temId };
     renderFormularioPortfolioEdit(nomeProjeto, r.campos, cliente);
   }catch(e){
     if(PE_PROJETO_EM_CARREGAMENTO===chaveCarga) PE_PROJETO_EM_CARREGAMENTO=null;
@@ -7233,12 +7237,17 @@ async function carregarProjetoParaEdicao(nomeProjeto,cliente){
 // chave no próprio nome da coluna. Campo que não bate com nada cai em "Outras
 // Informações" — nenhum campo existente fica de fora do formulário.
 const PE_CAMPOS_DEMANDA=['area exigida','senioridade minima']; // v17.5 — requisitos do projeto p/ Decisão de Alocação (nunca são campos de pessoa)
+// v22.0 — papéis de equipe reconhecidos pelo NOME do cabeçalho (o layout do Portifolio não depende mais da posição das colunas)
+const PE_PAPEIS_BASE=['gp','gerentedoprojeto','sm','liderresponsavel','po','analistadenegocios','ux','qa','dados','engdeia','techlead','arquitetocloud','devfullstack','devback','devfront'];
+function peEhHeaderEquipe_(headerNorm){ return PE_PAPEIS_BASE.includes(String(headerNorm||'').replace(/[^a-z0-9]/g,'').replace(/[0-9]+$/,'')); }
 function peClassificarSecao(headerNorm, idx){
   if(PE_CAMPOS_DEMANDA.includes(headerNorm)) return 'Status e Classificação';
-  if(idx>=13 && idx<=38) return 'Equipe';
+  if(peEhHeaderEquipe_(headerNorm)) return 'Equipe';
+  if(headerNorm==='id projeto'||headerNorm==='status zoho'||headerNorm==='e-mail gp'||headerNorm==='email gp') return 'Identificação';
+  if(headerNorm.indexOf('status')===0&&headerNorm.indexOf('zoho')===-1) return 'Status e Classificação';
   if(headerNorm==='cliente'||headerNorm==='projeto'||headerNorm.indexOf('sow')!==-1||headerNorm.indexOf('fat')!==-1||headerNorm.indexOf('tipo')!==-1) return 'Identificação';
   if(headerNorm==='status'||headerNorm.indexOf('complexidade')!==-1||headerNorm.indexOf('prioridade')!==-1) return 'Status e Classificação';
-  if(headerNorm.indexOf('data')!==-1||headerNorm.indexOf('prev')!==-1||headerNorm.indexOf('entrega')!==-1||headerNorm.indexOf('dias')!==-1||headerNorm.indexOf('zoho')!==-1) return 'Cronograma';
+  if(headerNorm.indexOf('data')!==-1||headerNorm.indexOf('prev')!==-1||headerNorm.indexOf('entrega')!==-1||headerNorm.indexOf('dias')!==-1) return 'Cronograma';
   return 'Outras Informações';
 }
 // Identifica se a COLUNA é de data pelo nome do cabeçalho — não só pelo tipo
@@ -7254,7 +7263,7 @@ function peEhCampoData(headerNorm){
 // Campos de pessoa = mesmo intervalo de colunas já usado pra classificar a
 // seção "Equipe" (Gerente, SM, Líder, PO + especialistas) — são exatamente os
 // campos que representam responsáveis/pessoas no Portifolio.
-function peEhCampoPessoa(idx){ return idx>=13 && idx<=38; }
+function peEhCampoPessoa(idx){ const c=PE_ULTIMA_LEITURA&&PE_ULTIMA_LEITURA.campos&&PE_ULTIMA_LEITURA.campos[idx]; return !!c&&peEhHeaderEquipe_(peNormalizarHeader(c.header)); } // v22.0: por nome do cabeçalho
 
 // Normaliza um nome de papel/cabeçalho pra uma chave "canônica" (só letras e
 // números), removendo espaço/hífen/pontuação — assim "Analista de Negócios - 1",
@@ -7284,6 +7293,7 @@ function peBlocoDoPapel_(header){
 function peConstruirInputHtml(c,i,opcoesConhecidas){
   const headerNorm=peNormalizarHeader(c.header);
   const valorEscapado=(c.valor===null||c.valor===undefined?'':String(c.valor)).replace(/"/g,'&quot;');
+  if(c.travado) return '<input type="text" data-pe-idx="'+i+'" class="pe-campo" value="'+(c.tipo==='data'&&c.valor?zsDataBr_(c.valor):valorEscapado)+'" data-pe-data="'+valorEscapado+'" disabled title="Vem do Zoho — atualizado automaticamente">'; // v22.0
   if(headerNorm==='observacoes'||headerNorm==='observacao'){
     // Campo de texto livre — vira caixa de texto (textarea), não uma linha
     // única, já que observações tendem a ser mais longas. Escapa como
@@ -7372,12 +7382,15 @@ function peInicializarCombosPessoa(){
   });
 }
 
+let PE_TEM_ID=false;
 function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
+  PE_TEM_ID=!!(PE_ULTIMA_LEITURA&&PE_ULTIMA_LEITURA.temId);
   // Campos com opções conhecidas (mesmos valores já usados no resto do
   // dashboard) viram dropdown; os demais usam o tipo detectado pelo backend
   // (texto/número/data/checkbox) a partir do valor real já gravado na planilha.
   const opcoesConhecidas={
     status: [...new Set(D.pj.map(p=>p.st).filter(Boolean))].sort(),
+    'status / estagio': [...new Set(D.pj.map(p=>p.st).filter(Boolean))].sort(),
     complexidade: [...new Set(D.pj.map(p=>p.cx).filter(Boolean))].sort(),
     prioridade: [...new Set(D.pj.map(p=>p.pr).filter(Boolean))].sort(),
     'area exigida': [...new Set((D.p||[]).map(p=>String(p.area||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')),
@@ -7385,8 +7398,7 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
   };
   // Agrupa os campos por seção, preservando a ordem original dentro de cada uma
   const secoes={ 'Identificação':[], 'Status e Classificação':[], 'Cronograma':[], 'Equipe':[], 'Outras Informações':[] };
-  const zsInfo=zsInfoDoProjeto_(campos);
-  campos.forEach((c,i)=>{ if(zsEhCampo_(c.header)) return; /* v17.8: colunas do Zoho ficam só na seção própria, somente leitura */ if(PE_CAMPOS_DEMANDA.includes(peNormalizarHeader(c.header))) return; /* v17.6: substituídos pelo bloco Requisitos de equipe; os valores antigos ficam intactos na planilha */ secoes[peClassificarSecao(peNormalizarHeader(c.header),i)].push({c,i}); });
+  campos.forEach((c,i)=>{ if(PE_CAMPOS_DEMANDA.includes(peNormalizarHeader(c.header))) return; /* v17.6: substituídos pelo bloco Requisitos de equipe; os valores antigos ficam intactos na planilha */ secoes[peClassificarSecao(peNormalizarHeader(c.header),i)].push({c,i}); });
 
   // "Gestão do Projeto" (Gerente do Projeto, SM, Líder Responsável — e
   // qualquer papel não mapeado nos blocos nomeados) sai da seção Equipe pra
@@ -7395,7 +7407,7 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
   const itensGestaoProjeto=secoes['Equipe'].filter(item=>peBlocoDoPapel_(item.c.header)==='Gestão do Projeto');
   secoes['Equipe']=secoes['Equipe'].filter(item=>peBlocoDoPapel_(item.c.header)!=='Gestão do Projeto');
   // v20.7 — layout em seções numeradas + resumo do projeto + menu lateral (mesmos campos, mesmos ids e mesma lógica de salvar)
-  const fldHtml_=({c,i})=>'<div class="sr-field pe-f"><label>'+c.header+'</label>'+peConstruirInputHtml(c,i,opcoesConhecidas)+'</div>';
+  const fldHtml_=({c,i})=>'<div class="sr-field pe-f"><label>'+c.header+(c.travado?' <span class="zs-lock">⟳ vem do Zoho</span>':'')+'</label>'+peConstruirInputHtml(c,i,opcoesConhecidas)+'</div>';
   const gridHtml_=itens=>'<div class="pe-g">'+itens.map(fldHtml_).join('')+'</div>';
   function squadHtml_(tituloBloco,itensDoBloco,blocoIdx){
     const preenchidos=itensDoBloco.filter(({c})=>c.valor), vazios=itensDoBloco.filter(({c})=>!c.valor);
@@ -7408,7 +7420,7 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
     return hb+'</div>';
   }
   const gI=fn=>{ const k=campos.findIndex(c=>fn(peNormalizarHeader(c.header))); return k; };
-  const HERO={cli:gI(n=>n==='cliente'),pj:gI(n=>n==='projeto'),st:gI(n=>n==='status'),tipo:gI(n=>n.indexOf('tipo')!==-1),fat:gI(n=>n.indexOf('fat')!==-1),due:gI(n=>n==='prev entrega atual'),
+  const HERO={cli:gI(n=>n==='cliente'),pj:gI(n=>n==='projeto'),st:gI(n=>n.indexOf('status')===0&&n.indexOf('zoho')===-1),tipo:gI(n=>n.indexOf('tipo')!==-1),fat:gI(n=>n.indexOf('fat')!==-1),due:gI(n=>n==='prev entrega atual'),
     gp:gI(n=>n.indexOf('gerente')!==-1||n==='gp'),sm:gI(n=>n==='sm'||n.indexOf('scrum')!==-1),lider:gI(n=>n.indexOf('lider')!==-1)};
   const hv=k=>{ const i=HERO[k]; return i<0?'':String(campos[i].valor==null?'':campos[i].valor); };
   PE_HERO=HERO;
@@ -7430,7 +7442,6 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
     secs.push({id:'pe-s-eq',t:'Equipe Alocada por Frente',m:'Equipe Alocada',sm:'Frentes técnicas',d:'Profissionais ativos e vagas disponíveis em cada frente.',tag:'<span id="pe-eq-tag">'+nAt+' alocados · '+nVz+' vagas vazias</span>',b:b+'</div>'});
   }
   if(secoes['Outras Informações'].length) secs.push({id:'pe-s-out',t:'Outras Informações',m:'Outras Informações',sm:'Observações',d:'Notas operacionais, premissas contratuais e observações.',b:gridHtml_(secoes['Outras Informações'])});
-  if(campos.some(c=>zsEhCampo_(c.header))) secs.push({id:'pe-s-zoho',t:'Informações do Zoho',m:'Integração Zoho',sm:'Vínculo e sincronização',d:'Somente leitura · atualizadas pela sincronização.',tag:zsTag_(zsInfo.sit),b:zsCardFormHtml_(zsInfo)});
 
   const stCls=/conclu/i.test(hv('st'))?'ok':(/risco|paus|atras/i.test(hv('st'))?'wa':'ok');
   let h='<div class="pe-crumb"><button type="button" class="filter-clear" id="pe-voltar-btn">← Voltar para a lista</button><span>Administração</span><span>›</span><span>Edição do Portfólio</span><span>›</span><b id="pe-h-bc">'+feEsc_(nomeProjeto)+(cliente?' ('+feEsc_(cliente)+')':'')+'</b></div>';
@@ -7438,7 +7449,7 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
     '<h2><span id="pe-h-pj">'+feEsc_(nomeProjeto)+'</span>'+(cliente?' <span class="pe-hc">· Cliente: <b id="pe-h-cli">'+feEsc_(cliente)+'</b></span>':'')+'</h2>'+
     '<div class="pe-meta">GP: <b id="pe-h-gp">'+(feEsc_(hv('gp'))||'—')+'</b> · SM: <b id="pe-h-sm">'+(feEsc_(hv('sm'))||'—')+'</b> · Líder: <b id="pe-h-lider">'+(feEsc_(hv('lider'))||'—')+'</b></div>'+
     '<span class="pe-pill '+stCls+'" id="pe-h-st">● '+(feEsc_(hv('st'))||'Sem status')+'</span><span class="pe-pill" id="pe-h-fat">'+(feEsc_([hv('fat'),hv('tipo')].filter(Boolean).join(' · '))||'—')+'</span><span class="pe-pill" id="pe-h-eq">👥 0 membros alocados</span></div></div>'+
-    '<div class="pe-hr">'+(campos.some(c=>zsEhCampo_(c.header))?'<span class="pe-pill '+(zsInfo.sit==='Sincronizado'?'ok':'wa')+'">'+(zsInfo.sit==='Sincronizado'?'✓':'⚠')+' Vínculo Zoho: <b>'+feEsc_(zsInfo.sit||'Aguardando')+'</b></span>':'')+'<span class="pe-pill">📅 Prev. Entrega Atual: <b id="pe-h-due">'+(zsDataBr_(hv('due'))||'—')+'</b></span></div></section>';
+    '<div class="pe-hr"><span class="pe-pill '+(PE_TEM_ID?'ok':'wa')+'">'+(PE_TEM_ID?'✓ Vinculado ao Zoho':'⚠ Sem ID Zoho')+'</span>'+'<span class="pe-pill">📅 Prev. Entrega Atual: <b id="pe-h-due">'+(zsDataBr_(hv('due'))||'—')+'</b></span></div></section>';
   h+='<div class="pe-grid"><aside class="pe-step"><h6><span>Estrutura do projeto</span><span>'+secs.length+' blocos</span></h6><nav id="pe-stepper">'+
     secs.map((x,k)=>'<a href="#" data-pe-go="'+x.id+'" class="'+(k===0?'on':'')+'"><i>'+(k+1)+'</i><div><b>'+x.m+'</b><small>'+x.sm+'</small></div></a>').join('')+'</nav></aside><div class="pe-main">'+
     secs.map((x,k)=>'<section class="pe-sec'+(x.req?' pe-req-sec':'')+'" id="'+x.id+'"'+(x.req?'':'')+'><div class="pe-sh"><div><span class="pe-num">'+(k+1)+'</span><div><h3>'+x.t+'</h3><p>'+x.d+'</p></div></div>'+(x.tag?'<span class="pe-tag">'+x.tag+'</span>':'')+'</div>'+x.b+'</section>').join('')+'</div></div>';
@@ -7460,7 +7471,6 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
   });
   peInicializarCombosPessoa();
   peReqDesenhar_();
-  zsAplicarTravas_(zsInfo); zsLigarCardForm_(zsInfo);
   peLigarResumoEMenu_();
 }
 // v20.7 — resumo do projeto (topo) acompanha os campos em tempo real; menu lateral destaca a etapa visível
@@ -7499,192 +7509,8 @@ function peLigarResumoEMenu_(){
 }
 
 
-// ============================================================
-// v17.8 · SINCRONIZAÇÃO ZOHO (Projetos → Portifolio) — Edição do Portfólio
-// Dados do Zoho aparecem SOMENTE aqui. Painel/ações: somente Administrador (o backend também valida).
-// ============================================================
-const ZS_NOMES_NORM=['id projeto zoho','codigo zoho','status zoho','estagio zoho','data inicio zoho','data fim zoho','situacao zoho','ultima sincronizacao zoho'];
-const ZS_TRAVA_DATAS=['data de inicio','prev entrega atual','data entrega']; // travadas quando vinculado; 'prev entrega inicial' só se já preenchida
-function zsEhCampo_(h){ return ZS_NOMES_NORM.includes(peNormalizarHeader(h)); }
-function zsEhAdmin_(){ return typeof EFFECTIVE_PERFIL!=='undefined' && EFFECTIVE_PERFIL==='Administrador'; }
-function zsTag_(sit){
-  const s=String(sit||'').trim();
-  const m={'Sincronizado':'ok','Sem correspondência':'warn','Ambíguo':'amb','Erro':'err'};
-  return '<span class="zs-tag zs-'+(m[s]||'wait')+'">'+feEsc_(s||'Aguardando')+'</span>';
-}
+// v22.0 — Portifolio é a única tabela de projetos: a carga do Zoho grava direto nas colunas "Vem do Zoho" (travadas aqui quando o projeto tem ID Projeto).
 function zsDataBr_(v){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||'')); return m?m[3]+'/'+m[2]+'/'+m[1]:(v?String(v):''); }
-function zsCall_(action,extra,payload){
-  return loadDataJSONPComRetry(feUrl_(action,(extra!=null?'&extra='+encodeURIComponent(extra):'')+(payload?'&payload='+encodeURIComponent(JSON.stringify(payload)):'')),1);
-}
-// ---- abas da página (Projetos | Sincronização Zoho) ----
-function zsDesenharAbas_(ativa){
-  const el=document.getElementById('pe-tabs'); if(!el) return;
-  if(!zsEhAdmin_()){ el.style.display='none'; el.innerHTML=''; return; }
-  el.style.display='flex';
-  el.innerHTML='<button type="button" class="zs-tab'+(ativa==='lista'?' on':'')+'" data-zs-tab="lista">Projetos</button><button type="button" class="zs-tab'+(ativa==='zs'?' on':'')+'" data-zs-tab="zs">Sincronização Zoho</button>';
-  el.querySelectorAll('[data-zs-tab]').forEach(b=>b.onclick=()=>{ if(b.dataset.zsTab==='zs') zsAbrirPainel_(); else carregarListaPortfolio(); });
-}
-// ---- seção "Informações do Zoho" no formulário ----
-function zsInfoDoProjeto_(campos){
-  const g=n=>{ const c=campos.find(x=>peNormalizarHeader(x.header)===n); return c&&c.valor!=null?String(c.valor):''; };
-  return {id:g('id projeto zoho'),cod:g('codigo zoho'),st:g('status zoho'),est:g('estagio zoho'),di:g('data inicio zoho'),df:g('data fim zoho'),sit:g('situacao zoho'),ult:g('ultima sincronizacao zoho')};
-}
-function zsCardFormHtml_(z){
-  const vinc=z.sit==='Sincronizado'&&z.id;
-  const cel=(l,v)=>'<div class="zs-info"><span>'+l+'</span><b>'+(v?feEsc_(v):'—')+'</b></div>';
-  let h='<div class="zs-info-grid" id="zs-card-form">'+cel('Estágio Zoho',z.est)+cel('Status Zoho',z.st)+cel('Código Zoho',z.cod)+cel('ID Projeto Zoho',z.id)+cel('Data início (Zoho)',zsDataBr_(z.di))+cel('Data fim (Zoho)',zsDataBr_(z.df))+cel('Última sincronização',z.ult)+'</div>';
-  h+='<div style="font-size:12px;color:var(--text-muted);margin-top:10px">'+(vinc?'Projeto vinculado: as datas marcadas “⟳” são atualizadas pelo Zoho e não podem ser editadas aqui.':'Projeto sem vínculo confirmado: as datas continuam totalmente editáveis.')+'</div>';
-  // v20.7: “Ver histórico de sincronização” só aparece quando o projeto tem histórico (verificado ao abrir a tela)
-  if(zsEhAdmin_()) h+='<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start"><button type="button" class="filter-clear" id="zs-btn-assoc">'+(z.id?'🔗 Reassociar ao Zoho…':'🔗 Associar ao Zoho…')+'</button><button type="button" class="filter-clear" id="zs-btn-hist" style="display:none">🕘 Ver histórico de sincronização</button></div><div id="zs-hist-box"></div>';
-  return h;
-}
-function zsAplicarTravas_(z){
-  if(!(z.sit==='Sincronizado'&&z.id)) return;
-  const campos=PE_ULTIMA_LEITURA.campos;
-  campos.forEach((c,i)=>{
-    const hn=peNormalizarHeader(c.header);
-    let trava=ZS_TRAVA_DATAS.includes(hn), unica=false;
-    if(hn==='prev entrega inicial'){ if(c.valor) { trava=true; unica=true; } else { /* editável enquanto vazio */ const el0=document.querySelector('#pe-form-view [data-pe-idx="'+i+'"]'); if(el0&&el0.parentNode){ const lb=el0.parentNode.querySelector('label'); if(lb) lb.insertAdjacentHTML('beforeend',' <span class="zs-lock">grava só 1 vez pelo Zoho</span>'); } } }
-    if(!trava) return;
-    const el=document.querySelector('#pe-form-view [data-pe-idx="'+i+'"]'); if(!el) return;
-    el.disabled=true; el.title='Atualizado pelo Zoho';
-    const lb=el.parentNode&&el.parentNode.querySelector('label');
-    if(lb) lb.insertAdjacentHTML('beforeend',' <span class="zs-lock">⟳ '+(unica?'gravado 1 vez pelo Zoho':'atualizado pelo Zoho')+'</span>');
-  });
-}
-function zsLigarCardForm_(z){
-  const a=document.getElementById('zs-btn-assoc'); if(a) a.onclick=()=>zsModalAssociar_({linha:PE_ULTIMA_LEITURA.rowIndex,projeto:PE_ULTIMA_LEITURA.projeto,cliente:PE_ULTIMA_LEITURA.cliente,idAtual:z.id},()=>carregarProjetoParaEdicao(PE_ULTIMA_LEITURA.projeto,PE_ULTIMA_LEITURA.cliente));
-  const h=document.getElementById('zs-btn-hist'); if(!h) return;
-  let itens=null; const pjAlvo=PE_ULTIMA_LEITURA.projeto;
-  const caixa=()=>document.getElementById('zs-hist-box');
-  const tabela=()=>'<div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Quando</th><th>Campo</th><th>De</th><th>Para</th></tr></thead><tbody>'+itens.map(i=>'<tr><td>'+feEsc_(i.quando)+'</td><td>'+feEsc_(i.campo)+'</td><td>'+feEsc_(i.de||'—')+'</td><td>'+feEsc_(i.para||'—')+'</td></tr>').join('')+'</tbody></table></div>';
-  h.onclick=()=>{ const b=caixa(); if(!b||!itens) return; b.innerHTML=b.innerHTML?'':tabela(); };
-  zsCall_('zsHistoricoProjeto',pjAlvo).then(r=>{ if(PE_ULTIMA_LEITURA.projeto!==pjAlvo) return; if(r&&r.ok&&r.itens&&r.itens.length){ itens=r.itens; h.style.display=''; } }).catch(()=>{});
-}
-// ---- modal de associação (Portifolio → registro Zoho; ou Zoho → Portifolio) ----
-async function zsModalAssociar_(alvo,aposOk){
-  haModal_('Associar ao Zoho','<div id="zs-m-box" style="min-width:min(640px,86vw)"><div style="padding:14px;color:var(--text-muted)">Carregando opções…</div></div>');
-  try{
-    const porLinha=alvo.linha!=null;
-    const r=await zsCall_('zsOpcoes',porLinha?'linha:'+alvo.linha:'id:'+alvo.id);
-    const box=document.getElementById('zs-m-box'); if(!box) return;
-    if(!r||!r.ok){ box.innerHTML='<div style="color:var(--st-bloqueado)">'+feEsc_((r&&r.message)||'Não foi possível carregar.')+'</div>'; return; }
-    const t=r.alvo;
-    let h='<div style="font-size:13px;margin-bottom:10px">'+(porLinha?'Projeto do Portfólio: <b>'+feEsc_(t.cliente)+' · '+feEsc_(t.projeto)+'</b>':'Registro Zoho: <b>'+feEsc_(t.cliente)+' · '+feEsc_(t.projeto)+'</b> <span style="color:var(--text-muted)">(ID '+feEsc_(t.id)+')</span>')+'</div>';
-    h+='<div style="font-size:12px;color:var(--text-muted);margin-bottom:8px">Escolha o '+(porLinha?'registro do Zoho':'projeto do Portfólio')+' correto. Nada é gravado até você confirmar.</div><div class="table-wrap" style="max-height:300px"><table><thead><tr><th></th><th>Cliente</th><th>Projeto</th><th>'+(porLinha?'Estágio':'Status')+'</th><th>Semelhança</th></tr></thead><tbody>';
-    h+=r.opcoes.map((o,i)=>'<tr><td><input type="radio" name="zs-op" value="'+i+'"></td><td>'+feEsc_(o.cliente)+'</td><td>'+feEsc_(o.projeto)+'</td><td>'+feEsc_(porLinha?o.estagio:o.status)+'</td><td>'+o.sim+'%</td></tr>').join('')+'</tbody></table></div>';
-    h+='<div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button type="button" class="sr-btn sr-btn-primary" id="zs-m-ok" disabled>Confirmar associação</button><span id="zs-m-msg" style="font-size:12.5px"></span></div>';
-    box.innerHTML=h;
-    box.querySelectorAll('[name="zs-op"]').forEach(x=>x.onchange=()=>{ document.getElementById('zs-m-ok').disabled=false; });
-    document.getElementById('zs-m-ok').onclick=async()=>{
-      const sel=box.querySelector('[name="zs-op"]:checked'); if(!sel) return; const o=r.opcoes[+sel.value];
-      const pl=porLinha?{linha:alvo.linha,id:o.id}:{linha:o.linha,id:alvo.id};
-      const bt=document.getElementById('zs-m-ok'),msg=document.getElementById('zs-m-msg'); bt.disabled=true; msg.textContent='Gravando…';
-      try{ const rr=await zsCall_('zsAssociar','',pl);
-        if(rr&&rr.ok){ haFecharModal_(); mostrarSalvoOk_('Associação gravada.'+(rr.mensagem?' '+rr.mensagem:'')); if(aposOk) aposOk(); }
-        else{ msg.style.color='var(--st-bloqueado)'; msg.textContent=(rr&&rr.message)||'Não foi possível associar.'; bt.disabled=false; }
-      }catch(e){ msg.style.color='var(--st-bloqueado)'; msg.textContent='Falha ao contatar o servidor.'; bt.disabled=false; }
-    };
-  }catch(e){ const box=document.getElementById('zs-m-box'); if(box) box.innerHTML='<div style="color:var(--st-bloqueado)">Falha ao contatar o servidor.</div>'; }
-}
-// v17.9 — criar no Portfólio projetos que existem só no Zoho (individual ou em lote)
-async function zsModalCriar_(ids,aposOk){
-  const pend=(ZS_PAINEL&&ZS_PAINEL.pendencias)||[], por={}; pend.forEach(x=>{ if(x.id_zoho) por[String(x.id_zoho)]=x; });
-  const lote=ids.length>1;
-  haModal_(lote?'Criar projetos no Portfólio?':'Criar projeto no Portfólio?','<div id="zs-n-box" style="min-width:min(640px,86vw)"><div style="padding:14px;color:var(--text-muted)">Carregando…</div></div>');
-  const box=()=>document.getElementById('zs-n-box');
-  let h='';
-  if(!lote){
-    let t=null;
-    try{ const r=await zsCall_('zsOpcoes','id:'+ids[0]); if(r&&r.ok) t=r.alvo; else { if(box()) box().innerHTML='<div style="color:var(--st-bloqueado)">'+feEsc_((r&&r.message)||'Não foi possível carregar.')+'</div>'; return; } }
-    catch(e){ if(box()) box().innerHTML='<div style="color:var(--st-bloqueado)">Falha ao contatar o servidor.</div>'; return; }
-    if(!box()) return;
-    const conc=String(t.estagio||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')==='concluido';
-    const L=(a,b)=>'<tr><td style="color:var(--text-muted);width:42%;padding:5px 8px">'+a+'</td><td style="padding:5px 8px">'+b+'</td></tr>';
-    h+='<table style="font-size:13px;width:100%"><tbody>'+L('Cliente',feEsc_(t.cliente))+L('Projeto',feEsc_(t.projeto))+L('ID / Código do Zoho',feEsc_(t.id)+' · '+feEsc_(t.codigo||'—'))+L('Status / Estágio do Zoho',feEsc_(t.status||'—')+' · '+feEsc_(t.estagio||'—'))+
-      L('Início / Fim do Zoho',feEsc_(t.ini||'—')+' · '+feEsc_(t.fim||'—'))+L('Data de Início',feEsc_(t.ini||'—'))+L('Prev. Entrega Inicial e Atual',feEsc_(t.fim||'—'))+L('Data Entrega',conc?feEsc_(t.fim||'—'):'só se o estágio for Concluído')+L('Esta no Zoho · Situação Zoho','Sim · Sincronizado')+
-      L('Demais campos (Gerente, SM, Líder, PO, Complexidade etc.)','ficam vazios — o Zoho não os fornece')+'</tbody></table>';
-  } else {
-    h+='<div style="font-size:13px;margin-bottom:8px"><b>'+ids.length+'</b> projeto(s) serão criados no Portifolio com os dados do Zoho (cliente, projeto, ID, código, status, estágio e datas). Desmarque os que não quiser.</div><div class="table-wrap" style="max-height:300px"><table><thead><tr><th></th><th>Cliente</th><th>Projeto</th><th>Detalhe</th></tr></thead><tbody>'+
-      ids.map(id=>{ const x=por[id]||{}; return '<tr><td><input type="checkbox" class="zs-n-ck" value="'+feEsc_(id)+'" checked></td><td>'+feEsc_(x.cliente)+'</td><td>'+feEsc_(x.projeto)+'</td><td style="font-size:12px">'+feEsc_(x.detalhe)+'</td></tr>'; }).join('')+'</tbody></table></div>';
-  }
-  h+='<div style="border-left:4px solid var(--st-atencao,#d97706);background:rgba(245,158,11,.1);padding:9px 12px;border-radius:8px;font-size:12.5px;margin-top:10px">Cria '+(lote?'novas linhas':'uma nova linha')+' no Portifolio já vinculada'+(lote?'s':'')+' ao Zoho; a sincronização horária passa a mantê-la'+(lote?'s':'')+' atualizada. Fica registrado no Log de Alterações. Não cria se já existir o mesmo Cliente + Projeto (use Associar).</div>';
-  h+='<div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="sr-btn sr-btn-primary" id="zs-n-ok">'+(lote?'Criar projetos':'Criar projeto')+'</button><span id="zs-n-msg" style="font-size:12.5px"></span></div><div id="zs-n-res"></div>';
-  box().innerHTML=h;
-  const ok=document.getElementById('zs-n-ok'), msg=document.getElementById('zs-n-msg');
-  const sel=()=>lote?[...box().querySelectorAll('.zs-n-ck:checked')].map(x=>x.value):ids;
-  if(lote){ const at=()=>{ ok.disabled=!sel().length; }; box().querySelectorAll('.zs-n-ck').forEach(x=>x.onchange=at); }
-  ok.onclick=async()=>{
-    const escolhidos=sel(); if(!escolhidos.length) return;
-    ok.disabled=true; msg.style.color='var(--text-muted)'; msg.textContent='Criando…';
-    try{ const rr=await zsCall_('zsCriarProjetos','',{ids:escolhidos});
-      if(!rr||!rr.ok){ msg.style.color='var(--st-bloqueado)'; msg.textContent=(rr&&rr.message)||'Não foi possível criar.'; ok.disabled=false; return; }
-      const bad=(rr.resultados||[]).filter(x=>!x.ok);
-      if(!bad.length){ haFecharModal_(); mostrarSalvoOk_(rr.message+(rr.sincronizacao?' Sincronização: '+rr.sincronizacao+'.':'')); if(aposOk) aposOk(); return; }
-      msg.style.color=rr.criados?'var(--st-feito)':'var(--st-bloqueado)'; msg.textContent=rr.message;
-      document.getElementById('zs-n-res').innerHTML='<div class="table-wrap" style="max-height:200px;margin-top:8px"><table><thead><tr><th>Projeto</th><th>Motivo</th></tr></thead><tbody>'+bad.map(x=>'<tr><td>'+feEsc_(x.projeto||x.id)+'</td><td style="font-size:12.5px">'+feEsc_(x.message)+'</td></tr>').join('')+'</tbody></table></div>';
-      ok.style.display='none'; if(aposOk) aposOk();
-    }catch(e){ msg.style.color='var(--st-bloqueado)'; msg.textContent='Falha ao contatar o servidor.'; ok.disabled=false; }
-  };
-}
-// ---- aba "Sincronização Zoho" ----
-let ZS_PAINEL=null, ZS_SIM=null, ZS_FILTRO_PEND='';
-async function zsAbrirPainel_(){
-  if(!zsEhAdmin_()) return;
-  peMostrarView('zs'); zsDesenharAbas_('zs');
-  const v=document.getElementById('pe-zs-view'); v.innerHTML=loadingInlineHtml('Carregando sincronização…');
-  try{ const r=await zsCall_('zsPainel','');
-    if(!r||!r.ok){ v.innerHTML='<div class="empty-state" style="padding:40px"><p>'+feEsc_((r&&r.message)||'Não foi possível carregar o painel.')+'</p></div>'; return; }
-    ZS_PAINEL=r; zsDesenharPainel_();
-  }catch(e){ v.innerHTML='<div class="empty-state" style="padding:40px"><p>Falha ao contatar o servidor.</p></div>'; }
-}
-function zsDesenharPainel_(){
-  const p=ZS_PAINEL, v=document.getElementById('pe-zs-view'), u=p.ultimo, N=x=>(x==null||x===''?'—':x);
-  const pend=p.pendencias||[], tipos=[...new Set(pend.map(x=>x.tipo))].sort();
-  const filt=ZS_FILTRO_PEND?pend.filter(x=>x.tipo===ZS_FILTRO_PEND):pend;
-  const soZ=pend.filter(x=>x.tipo==='Só no Zoho'&&x.id_zoho), nSoZ=soZ.length;
-  const estado=!p.origemExiste?'Aba Projetos não encontrada':(p.liberada?'Gravação liberada':(p.simulou?'Simulação feita · aguardando liberação':'Aguardando 1ª simulação'));
-  let h='<div class="fut-kpi-row" style="margin-bottom:16px">'+
-    kpiHtml({label:'Vinculados',value:N(u&&u.vinculados),foot:'última execução'})+
-    kpiHtml({label:'Sem correspondência',value:N(u&&u.sem_correspondencia),foot:'só no Portfólio'})+
-    kpiHtml({label:'Ambíguos',value:N(u&&u.ambiguos),foot:'resolver manualmente',valueColor:(u&&+u.ambiguos>0)?'var(--st-atencao,#d97706)':''})+
-    kpiHtml({label:'Só no Zoho',value:N(u&&u.so_zoho),foot:'não criados automaticamente'})+
-    kpiHtml({label:'Registros em Projetos',value:p.origemRegistros,foot:estado})+'</div>';
-  h+='<div class="card" style="margin-bottom:16px"><div class="card-title"><h3>Controle</h3><span class="sub">gatilho horário · '+(p.gatilhoAtivo===null?'não foi possível ler os gatilhos':(p.gatilhoAtivo?'ativo':'desativado'))+'</span></div>';
-  h+='<div style="font-size:13px;margin-bottom:12px">Última execução: <b>'+(u?feEsc_(dataTxt_(u.data_hora,true))+' · '+feEsc_(u.modo)+' · '+feEsc_(u.resultado):'nenhuma')+'</b>'+(u&&u.mensagem?'<div style="color:var(--text-muted);font-size:12.5px;margin-top:3px">'+feEsc_(u.mensagem)+'</div>':'')+'</div>';
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="sr-btn" id="zs-b-sim">Simular</button><button type="button" class="sr-btn sr-btn-primary" id="zs-b-lib"'+((p.liberada||!p.simulou)?' disabled':'')+'>'+(p.liberada?'Gravação liberada ✓':'Liberar gravação')+'</button><button type="button" class="sr-btn" id="zs-b-now"'+(p.liberada?'':' disabled title="Disponível após liberar a gravação"')+'>Sincronizar agora</button><button type="button" class="sr-btn" id="zs-b-gat">'+(p.gatilhoAtivo?'Desativar gatilho':'Ativar gatilho horário')+'</button></div><div id="zs-b-msg" style="margin-top:10px;font-size:12.5px"></div></div>';
-  h+='<div id="zs-sim-box"></div>';
-  h+='<div class="card" style="margin-bottom:16px"><div class="card-title"><h3>Pendências ('+filt.length+')</h3><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+(nSoZ?'<button type="button" class="filter-clear zs-novo" id="zs-b-newall"'+(p.liberada?'':' disabled title="Libere a gravação primeiro"')+'>＋ Criar todos os “Só no Zoho” ('+nSoZ+')…</button>':'')+'<select id="zs-f-pend" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text)"><option value="">Todos os tipos</option>'+tipos.map(t=>'<option'+(t===ZS_FILTRO_PEND?' selected':'')+'>'+feEsc_(t)+'</option>').join('')+'</select></span></div>';
-  h+='<div class="table-wrap" style="max-height:420px"><table><thead><tr><th>Tipo</th><th>Cliente</th><th>Projeto</th><th>Detalhe / sugestão</th><th></th></tr></thead><tbody>'+
-    (filt.length?filt.slice(0,400).map((x,i)=>{ const acao=(x.tipo==='Só no Portfólio'||x.tipo==='Duplicidade'&&x.linha_portifolio)?'<button type="button" class="filter-clear" data-zs-ass="linha:'+feEsc_(x.linha_portifolio)+'" data-zs-p="'+feEsc_(x.projeto)+'" data-zs-c="'+feEsc_(x.cliente)+'">Associar…</button>':(x.tipo==='Só no Zoho'&&x.id_zoho?'<button type="button" class="filter-clear" data-zs-ass="id:'+feEsc_(x.id_zoho)+'">Associar…</button> <button type="button" class="filter-clear zs-novo" data-zs-new="'+feEsc_(x.id_zoho)+'"'+(p.liberada?'':' disabled title="Libere a gravação primeiro"')+'>＋ Salvar como novo no Portfólio</button>':''); return '<tr><td><span class="zs-tag zs-wait">'+feEsc_(x.tipo)+'</span></td><td>'+feEsc_(x.cliente)+'</td><td>'+feEsc_(x.projeto)+'</td><td style="font-size:12.5px">'+feEsc_(x.detalhe)+(x.sugestao?'<div style="color:var(--text-muted)">Sugestão: '+feEsc_(x.sugestao)+'</div>':'')+'</td><td>'+acao+'</td></tr>'; }).join(''):'<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-faint)">Nenhuma pendência.</td></tr>')+'</tbody></table></div>'+(filt.length>400?'<div style="font-size:12px;color:var(--text-muted);margin-top:6px">Exibindo as 400 primeiras.</div>':'')+'</div>';
-  h+='<div class="card"><div class="card-title"><h3>Histórico de execuções</h3><span class="sub">últimas '+(p.historico||[]).length+'</span></div><div class="table-wrap" style="max-height:300px"><table><thead><tr><th>Data</th><th>Origem</th><th>Modo</th><th>Resultado</th><th>Vinc.</th><th>Campos</th><th>Amb.</th><th>Mensagem</th></tr></thead><tbody>'+
-    ((p.historico||[]).map(x=>'<tr><td>'+feEsc_(dataTxt_(x.data_hora,true))+'</td><td>'+feEsc_(x.origem)+'</td><td>'+feEsc_(x.modo)+'</td><td>'+feEsc_(x.resultado)+'</td><td>'+feEsc_(x.vinculados)+'</td><td>'+feEsc_(x.campos_gravados)+'</td><td>'+feEsc_(x.ambiguos)+'</td><td style="font-size:12px">'+feEsc_(x.mensagem)+'</td></tr>').join('')||'<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--text-faint)">Sem execuções.</td></tr>')+'</tbody></table></div></div>';
-  v.innerHTML=h;
-  if(ZS_SIM) zsDesenharSim_();
-  const msg=(t,ok)=>{ const m=document.getElementById('zs-b-msg'); m.style.color=ok?'var(--st-feito)':'var(--st-bloqueado)'; m.textContent=t; };
-  const rodar=async(btnId,acao,extra,txt,depois)=>{ const b=document.getElementById(btnId); b.disabled=true; msg(txt,true);
-    try{ const r=await zsCall_(acao,extra||''); if(!r||!r.ok){ msg((r&&(r.message||r.mensagem))||'A operação não foi concluída.',false); b.disabled=false; return; } await depois(r); }
-    catch(e){ msg('Falha ao contatar o servidor.',false); b.disabled=false; } };
-  document.getElementById('zs-b-sim').onclick=()=>rodar('zs-b-sim','zsSimular','','Simulando… nada será gravado.',async r=>{ ZS_SIM=r; await zsAbrirPainelSilencioso_(); });
-  document.getElementById('zs-b-lib').onclick=()=>{ if(!confirm('Liberar a gravação? A partir daqui a sincronização passará a alterar o Portifolio (Datas e colunas do Zoho), conforme a simulação revisada.')) return; rodar('zs-b-lib','zsLiberar','','Liberando…',async()=>{ await zsAbrirPainelSilencioso_(); peFeedback('Gravação liberada. O gatilho horário já pode ser ativado.',true); }); };
-  document.getElementById('zs-b-now').onclick=()=>rodar('zs-b-now','zsSincronizar','','Sincronizando…',async r=>{ ZS_SIM=null; await zsAbrirPainelSilencioso_(); peFeedback('Sincronização: '+(r.resultado||'concluída')+' · '+((r.cont&&r.cont.camposGravados)||0)+' campo(s) gravado(s).',true); });
-  document.getElementById('zs-b-gat').onclick=()=>rodar('zs-b-gat','zsGatilho',p.gatilhoAtivo?'remover':'criar','Atualizando gatilho…',async()=>{ await zsAbrirPainelSilencioso_(); });
-  document.getElementById('zs-f-pend').onchange=e=>{ ZS_FILTRO_PEND=e.target.value; zsDesenharPainel_(); };
-  v.querySelectorAll('[data-zs-new]').forEach(b=>b.onclick=()=>zsModalCriar_([b.dataset.zsNew],zsAbrirPainelSilencioso_));
-  const ba=document.getElementById('zs-b-newall'); if(ba) ba.onclick=()=>zsModalCriar_(soZ.map(x=>String(x.id_zoho)),zsAbrirPainelSilencioso_);
-  v.querySelectorAll('[data-zs-ass]').forEach(b=>b.onclick=()=>{ const s=b.dataset.zsAss, m=/^(linha|id):(.+)$/.exec(s); zsModalAssociar_(m[1]==='linha'?{linha:+m[2]}:{id:m[2]},zsAbrirPainelSilencioso_); });
-}
-async function zsAbrirPainelSilencioso_(){ try{ const r=await zsCall_('zsPainel',''); if(r&&r.ok){ ZS_PAINEL=r; zsDesenharPainel_(); } }catch(e){} }
-function zsDesenharSim_(){
-  const box=document.getElementById('zs-sim-box'); if(!box||!ZS_SIM) return;
-  const s=ZS_SIM, c=s.cont||{}, det=s.detalhes||[], locais=det.filter(d=>d.destino==='local');
-  const cnt=n=>locais.filter(d=>d.campo===n).length;
-  box.innerHTML='<div class="card" style="margin-bottom:16px"><div class="card-title"><h3>Resultado da simulação</h3><span class="sub">nada foi gravado · '+det.length+' alteração(ões) previstas</span></div>'+
-    '<div style="font-size:13px;margin-bottom:10px">Vinculados <b>'+(c.vinculados||0)+'</b> · Sem correspondência <b>'+(c.semCorresp||0)+'</b> · Ambíguos <b>'+(c.ambiguos||0)+'</b> · Só no Zoho <b>'+(c.soZoho||0)+'</b> · Backups ignorados <b>'+(c.backupsIgnorados||0)+'</b></div>'+
-    '<div style="font-size:13px;margin-bottom:10px">Datas locais previstas: Data de Início <b>'+cnt('Data de Inicio')+'</b> · Prev. Entrega Inicial <b>'+cnt('Prev Entrega Inicial')+'</b> · Prev. Entrega Atual <b>'+cnt('Prev Entrega Atual')+'</b> · Data Entrega <b>'+cnt('Data Entrega')+'</b></div>'+
-    '<div class="table-wrap" style="max-height:380px"><table><thead><tr><th>Cliente</th><th>Projeto</th><th>Campo</th><th>De</th><th>Para</th></tr></thead><tbody>'+
-    det.slice(0,600).map(d=>'<tr><td>'+feEsc_(d.cliente)+'</td><td>'+feEsc_(d.projeto)+'</td><td>'+feEsc_(d.campo)+'</td><td>'+feEsc_(d.de||'—')+'</td><td>'+feEsc_(d.para||'—')+'</td></tr>').join('')+'</tbody></table></div>'+(det.length>600?'<div style="font-size:12px;color:var(--text-muted);margin-top:6px">Exibindo as 600 primeiras linhas.</div>':'')+'</div>';
-}
 
 // ---------- v17.6 · REQUISITOS DE EQUIPE (bloco da Edição do Portfólio; salva por conta própria) ----------
 let PE_REQ=null;
@@ -9044,6 +8870,7 @@ function initCliente(){
   populateTagFilterCli();
   document.getElementById('f-cli').onchange=()=>{populateProjetoFilter();populateTagFilterCli();renderCliente();};
   document.getElementById('f-pj').onchange=()=>{populateTagFilterCli();renderCliente();};
+  statusFiltroPreencher_('f-st');
   document.getElementById('f-st').onchange=renderCliente;
   document.getElementById('f-tag-cli').onchange=renderCliente;
   document.getElementById('f-cli-clear').onclick=()=>{document.getElementById('f-cli').value='';document.getElementById('f-pj').value='';document.getElementById('f-st').value='';document.getElementById('f-tag-cli').value='';populateProjetoFilter();populateTagFilterCli();renderCliente();};
@@ -11212,8 +11039,8 @@ function ccDesenhar_(r){
     +((r.decisoes||[]).length?r.decisoes.map(d=>{ const a=(R.alertas||[]).find(x=>x.chave===d.chave)||{}; return '<div class="cc-it'+(d.crit==='Crítico'?'':' am')+'" data-det="'+ccE(d.chave)+'"><div class="tx"><div style="display:flex;gap:6px;align-items:center"><span class="cc-badge '+ccCritCls(d.crit)+'">'+ccE(a.regra||'')+' · '+ccE(d.crit).toUpperCase()+'</span><b>'+ccE(a.pessoa||a.projeto||d.titulo)+'</b></div><p>'+(a.cliente?ccE(a.cliente)+' · ':'')+ccE(d.ocorrencia)+'</p><p>'+(a.gp?'GP: '+ccE(a.gp):ccE(a.area||''))+(a.head?' · Head: '+ccE(a.head):'')+'</p></div><button class="cc-tr" type="button" data-trat="'+ccE(d.chave)+'">Tratar</button></div>'; }).join(''):'<div class="cc-vazio">Nenhuma ocorrência que exija decisão agora.</div>')+'</div></div>';
   // coluna 2 — gráfico + capacidade
   const S=P.serie||[], mx=Math.max(1,...S.map(s=>Math.max(s.est,s.apo)));
-  h+='<div class="cc-col"><div class="cc-card" style="flex:46;min-height:0;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:8px"><div><h2>Estimadas × Apontadas (6 meses)</h2><div class="cc-sub">Clique em um mês para ver o detalhe</div></div><div class="cc-sub"><span style="color:#818cf8">■</span> Est. &nbsp;<span class="cc-cy">■</span> Apont.</div></div><div class="cc-chart">'
-    +S.map((m,i)=>{ const [a,b]=m.mes.split('-'); return '<button type="button" class="cc-m" data-mes="'+i+'"><div class="cc-tip">'+ML[b]+'/'+a.slice(2)+': '+fH(m.est)+' / '+fH(m.apo)+'</div><div class="bars"><div class="e" style="height:'+Math.max(4,m.est/mx*100)+'%"></div><div class="a" style="height:'+Math.max(4,m.apo/mx*100)+'%"></div></div><span style="'+(i===S.length-1?'color:var(--c-cy);font-weight:800':'')+'">'+ML[b]+'/'+a.slice(2)+'</span></button>'; }).join('')+'</div></div>'
+  h+='<div class="cc-col"><div class="cc-card" style="flex:46;min-height:0;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;gap:8px"><div><h2>Estimadas × Apontadas (6 meses)</h2><div class="cc-sub">Clique em um mês para ver o detalhe</div></div><div class="cc-sub"><span style="color:#818cf8">■</span> Est. &nbsp;<span class="cc-cy">■</span> Apont. Tarefa &nbsp;<span class="cc-am">■</span> Apont. Reunião/General</div></div><div class="cc-chart">'
+    +S.map((m,i)=>{ const [a,b]=m.mes.split('-'); return '<button type="button" class="cc-m" data-mes="'+i+'"><div class="cc-tip">'+ML[b]+'/'+a.slice(2)+': Est. '+fH(m.est)+' · Apont. '+fH(m.apo)+' (Tarefa '+fH(m.tar||0)+' · Reunião/General '+fH(m.reu||0)+')</div><div class="bars"><div class="e" style="height:'+Math.max(4,m.est/mx*100)+'%"></div><div class="st" style="height:'+Math.max(4,m.apo/mx*100)+'%">'+((m.reu||0)>0?'<div class="r" style="flex:'+m.reu+'"></div>':'')+((m.reu||0)>0&&(m.tar||0)<=0?'':'<div class="a" style="flex:'+((m.reu||0)>0?m.tar:m.apo)+'"></div>')+'</div></div><span style="'+(i===S.length-1?'color:var(--c-cy);font-weight:800':'')+'">'+ML[b]+'/'+a.slice(2)+'</span></button>'; }).join('')+'</div></div>'
     +'<div class="cc-card" style="flex:54;min-height:0;display:flex;flex-direction:column"><div class="cc-hd"><h2>Capacidade por área ('+(C.areas||[]).length+')</h2><span class="cc-sub">Uso % · Sobrecarga</span></div><div class="cc-list" style="gap:7px">'
     +((C.areas||[]).length?C.areas.map(a=>'<div class="cc-ar" data-area="'+ccE(a.area)+'"><div class="r1"><span class="nm">'+ccE(a.area)+' <em>('+a.pessoas+'p'+(a.cap?' · '+fH(a.comp)+'/'+fH(a.cap):'')+')</em></span><span>'+(a.sobre?'<span class="cc-badge cc-b-ro">+'+a.sobre+' sob.</span> ':'')+'<b>'+(a.pct==null?'—':a.pct+'%')+'</b></span></div><div class="cc-tk"><i style="width:'+Math.min(100,a.pct||0)+'%;background:'+((a.pct||0)>=85?'#f43f5e':((a.pct||0)>=45?'#22d3ee':'#f59e0b'))+'"></i></div></div>').join(''):'<div class="cc-vazio">Sem pessoas no recorte.</div>')+'</div></div></div>';
   // coluna 3 — radar + tendência
@@ -11280,7 +11107,7 @@ function ccKpiModal_(id){
   if(id==='port') return ccPortfolio_(CC.tab||'ativos');
   if(id==='exec'){ const k=ccKpi_('conclTarefas'); ccModal_('Execução e tarefas — '+ccE(CC.dados.mes),'<p class="cc-def">'+ccE(k.formula||'')+'</p>'+ccMini_([['Conclusão',k.valor==null?'Dados insuficientes':k.valor+'%',k.valor==null?'cc-am':'',k.valor==null?'12px':''],['Mês anterior',k.ant==null?'—':k.ant+'%'],['Concluídas',T.concl||0,'cc-em'],['Em andamento',T.and||0,'cc-cy'],['Bloqueadas',T.bloq||0,'cc-ro']])+loadingInlineHtml('Carregando projetos…'));
     ccBuscar_('kpi:conclTarefas').then(r=>{ const bd=ccBd_(); if(!bd) return; const f=bd.querySelector('.cc-vazio,[class*=loading]'); bd.lastElementChild.outerHTML=(r&&r.ok?ccDetalheHtml_(r):'<div class="cc-vazio">Não foi possível carregar.</div>'); }).catch(()=>{}); return; }
-  if(id==='hor'){ const S=P.serie||[]; ccModal_('Horas e ritmo — '+ccE(CC.dados.mes),'<p class="cc-def">% de execução = apontadas ÷ estimadas no mesmo recorte (sem duplicar responsáveis; só quem participa das análises).</p>'+ccMini_([['Estimadas',fH(P.est||0)],['Apontadas',fH(P.apo||0)],['Diferença',((P.dif||0)>0?'+':'')+fH(P.dif||0),(P.dif||0)>0?'cc-ro':'cc-em'],['% execução',P.execPct==null?'Dados insuficientes':P.execPct+'%','cc-am',P.execPct==null?'12px':''],['Mês anterior',P.execPctAnt==null?'—':P.execPctAnt+'%']])+ccTab_([['Mês'],['Estimadas',1],['Apontadas',1],['Execução',1]],m=>{ const [a,b]=m.mes.split('-'); return '<tr><td>'+ML[b]+'/'+a+'</td><td class="n">'+fH(m.est)+'</td><td class="n">'+fH(m.apo)+'</td><td class="n">'+(m.est>0?Math.round(m.apo/m.est*100)+'%':'—')+'</td></tr>'; },S)); return; }
+  if(id==='hor'){ const S=P.serie||[]; ccModal_('Horas e ritmo — '+ccE(CC.dados.mes),'<p class="cc-def">% de execução = apontadas ÷ estimadas no mesmo recorte (sem duplicar responsáveis; só quem participa das análises).</p>'+ccMini_([['Estimadas',fH(P.est||0)],['Apontadas',fH(P.apo||0)],['Diferença',((P.dif||0)>0?'+':'')+fH(P.dif||0),(P.dif||0)>0?'cc-ro':'cc-em'],['% execução',P.execPct==null?'Dados insuficientes':P.execPct+'%','cc-am',P.execPct==null?'12px':''],['Mês anterior',P.execPctAnt==null?'—':P.execPctAnt+'%']])+ccTab_([['Mês'],['Estimadas',1],['Apont. Tarefa',1],['Apont. Reunião/General',1],['Apontadas',1],['Execução',1]],m=>{ const [a,b]=m.mes.split('-'); return '<tr><td>'+ML[b]+'/'+a+'</td><td class="n">'+fH(m.est)+'</td><td class="n">'+fH(m.tar||0)+'</td><td class="n">'+fH(m.reu||0)+'</td><td class="n">'+fH(m.apo)+'</td><td class="n">'+(m.est>0?Math.round(m.apo/m.est*100)+'%':'—')+'</td></tr>'; },S)); return; }
   if(id==='cap'){ const k=ccKpi_('ocupacao'); ccModal_('Capacidade e alertas — '+ccE(CC.dados.mes),'<p class="cc-def">'+ccE(k.formula||'')+'</p>'+ccMini_([['Comprometida',C.ocupPct==null?'Dados insuficientes':C.ocupPct+'%','',C.ocupPct==null?'12px':''],['Sobrecarga (>100%)',C.sobrecarga||0,'cc-ro'],['Baixa (<50%)',C.baixaAlocacao||0],['Sem capacidade',C.semCapacidade||0,'cc-am'],['Alertas',R.total||0,'cc-ro']])+loadingInlineHtml('Carregando pessoas…'));
     ccBuscar_('kpi:ocupacao').then(r=>{ const bd=ccBd_(); if(!bd) return; bd.lastElementChild.outerHTML=(r&&r.ok?ccDetalheHtml_(r):'<div class="cc-vazio">Não foi possível carregar.</div>'); }).catch(()=>{}); return; }
 }
@@ -11292,7 +11119,7 @@ async function ccPortfolio_(tab){
 }
 function ccMesModal_(i){
   const m=(CC.dados.performance.serie||[])[i]; if(!m) return; const [a,b]=m.mes.split('-');
-  ccModal_('Horas — '+ML[b]+'/'+a,ccMini_([['Estimadas',fH(m.est)],['Apontadas',fH(m.apo)],['Execução',m.est>0?Math.round(m.apo/m.est*100)+'%':'Dados insuficientes','',m.est>0?'':'12px']])+'<p class="cc-def">Horas estimadas e apontadas no mês, no recorte dos filtros e do seu escopo. Para o detalhe por pessoa, use o Acompanhamento de Horas da Equipe.</p>');
+  ccModal_('Horas — '+ML[b]+'/'+a,ccMini_([['Estimadas',fH(m.est)],['Apontadas',fH(m.apo)],['Tarefa',fH(m.tar||0)],['Reunião/General',fH(m.reu||0),'cc-am'],['Execução',m.est>0?Math.round(m.apo/m.est*100)+'%':'Dados insuficientes','',m.est>0?'':'12px']])+'<p class="cc-def">Horas estimadas e apontadas no mês, no recorte dos filtros e do seu escopo. Para o detalhe por pessoa, use o Acompanhamento de Horas da Equipe.</p>');
 }
 function ccProjModal_(pj){
   const p=((CC.dados.performance||{}).projetosTendencia||[]).find(x=>x.pj===pj)||{}, al=((CC.dados.radar||{}).alertas||[]).filter(a=>a.projeto===pj);
@@ -11334,6 +11161,7 @@ function initLider(){
   const sel=document.getElementById('f-lider');
   sel.innerHTML='<option value="">— Selecione —</option>'+lideres.map(l=>'<option value="'+l.replace(/"/g,'&quot;')+'">'+l+'</option>').join('');
   sel.onchange=renderLider;
+  statusFiltroPreencher_('f-lider-st');
   document.getElementById('f-lider-st').onchange=renderLider;
   document.getElementById('f-lider-clear').onclick=()=>{sel.value='';document.getElementById('f-lider-st').value='';renderLider();};
   renderLider();
@@ -11417,6 +11245,7 @@ function initGerente(){
   const sel=document.getElementById('f-gerente');
   sel.innerHTML='<option value="">— Selecione —</option>'+gerentes.map(g=>'<option value="'+g.replace(/"/g,'&quot;')+'">'+g+'</option>').join('');
   sel.onchange=renderGerente;
+  statusFiltroPreencher_('f-gerente-st');
   document.getElementById('f-gerente-st').onchange=renderGerente;
   document.getElementById('f-gerente-clear').onclick=()=>{
     const nomeEfetivoClear = VIEW_AS_STATE ? VIEW_AS_STATE.nome : CURRENT_USER_NOME;
@@ -12956,7 +12785,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v21.6', WIKI_DATA='26/11/2026';
+const WIKI_VER='v22.1', WIKI_DATA='02/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13097,7 +12926,7 @@ WP('perm-acesso','1.2','Acesso direto, gravações e ações restritas','O que a
 /* ---------------- 3.3 ---------------- */
 WP('port-cadastro','1.3','Cadastro, edição e identificação de projetos','Como um projeto é identificado, editado e excluído.',[
  WR('PORT-001','Identificação do projeto','pa','Portfólio',
-  'A aba Portifolio não tem coluna de ID próprio. O projeto é identificado por Cliente + Projeto (v15.5). O ID oficial (<code>idpj</code>) vem da aba Tarefas e é anexado ao projeto no servidor quando existe. Desde a v17.8 existe a coluna <b>ID Projeto Zoho</b>, que serve apenas ao vínculo com a aba Projetos (Zoho) e não substitui o <code>idpj</code>.',
+  'Desde a v22.0 o Portifolio tem a coluna <b>ID Projeto</b> (Zoho), que é o ID oficial do projeto (<code>idpj</code>) e liga tarefas e horas. Projetos fora do Zoho ficam sem ID e são identificados por Cliente + Projeto (v15.5). O ID das Tarefas é só reserva.',
   '<code>acharLinhaPortifolioPorProjeto_</code>, laço de Tarefas em <code>buildDashboardData_</code>.','Portifolio (A=Cliente, B=Projeto), Tarefas (ID do projeto).',
   'Dois projetos de clientes diferentes podem ter o mesmo nome; por isso agrupamentos de tarefas usam <code>cliente|projeto</code>.',
   'Projeto sem tarefas não tem <code>idpj</code>.','Edição, Status Report, requisitos, Alocação.','Cadastrar o mesmo nome em dois clientes.','Várias rotinas do servidor ainda identificam o projeto só pelo nome (ex.: Status Report, dicionários de horas); nesses pontos nomes iguais podem colidir. Alcance exato a validar.'),
@@ -13146,29 +12975,21 @@ WP('port-equipe','1.3','Equipe do projeto e requisitos de equipe','Papéis, requ
   '<code>montarLinhaLogAlteracao_</code> em <code>salvarRequisitosProjeto_</code>.','Log_Alteracoes.','—','—','Log de Alterações.','Salvar um requisito e abrir o Log.','Os filtros da tela do Log só listam as tabelas Portifolio, Status_Report, Feriados e Avisos e os tipos Criação/Alteração/Exclusão; esses registros só aparecem com os filtros em “Todas/Todos”. Ver <a data-w="AUD-011">AUD-011</a>.')],
 ''),
 
-WP('zoho-sync','1.3','Sincronização Projetos (Zoho) → Portifolio','Como a aba Projetos, alimentada pelo Zoho, atualiza datas e colunas do Portifolio.',[
- WR('ZOHO-001','Vínculo Projetos × Portifolio','ok','Portfólio',
-  'Se o Portifolio já tem <b>ID Projeto Zoho</b>, o vínculo é por esse ID — desde que o nome do projeto seja compatível com o do Zoho (<i>Vínculo suspeito</i> quando o ID aponta para um projeto de nome muito diferente: nada é gravado e vira pendência). Senão, por Cliente + Projeto normalizados (sem acento, caixa e pontuação). 1 candidato = vincula; nenhum = <i>Sem correspondência</i>; 2 ou mais = <i>Ambíguo</i> (nada é gravado; o Administrador resolve em “Associar…”). Projetos só no Zoho viram pendência e nunca são criados automaticamente; nomes com BKP/backup são ignorados.',
-  '<code>zsPlanejar_</code>, <code>zsAssociar_</code>.','Projetos (id_projeto, cliente, projeto…), Portifolio, Zoho_Sync_Pendencias.',
-  'Nunca escolhe um duplicado arbitrariamente.','Projeto ambíguo/sem correspondência segue editável normalmente.','Edição do Portfólio › Sincronização Zoho.','Associar manualmente um projeto ambíguo.','Nomes muito diferentes entre Zoho e Portifolio exigem associação manual (a tela sugere os mais parecidos).'),
- WR('ZOHO-005','Portifolio como tabela única, colunas Zoho e reparo de vínculos','ok','Portfólio',
-  'O Portifolio é a tabela mestre: o <b>nome do Portfólio manda nas telas</b> e o que vem do Zoho fica só nas colunas Zoho (ID, Código, Status, Estágio, Início, Fim, Situação, Última Sincronização e, novas, <b>Cliente Zoho, Projeto Zoho, Gerente Zoho e E-mail Gerente Zoho</b>). Equipes e demais campos preenchidos à mão nunca são alterados pela sincronização, e a Edição do Portfólio não altera campos Zoho. A aba Projetos continua como entrada técnica da carga diária do Zoho. Para corrigir IDs trocados: no editor do Apps Script rode <code>zsReparoSimular()</code> (gera a aba Zoho_Reparo_Vinculos; coluna aprovar: Sim, Manter ou Limpar), revise e rode <code>zsReparoAplicar()</code> (faz backup BKP_Portifolio_*, troca só o ID e limpa os campos Zoho da linha, registra no Log_Alteracoes); depois rode a simulação e a sincronização real.',
-  '<code>zsVinculoPlausivel_</code>, <code>zsReparoSimular</code>, <code>zsReparoAplicar</code>, <code>zsPlanejar_</code>.','Projetos, Portifolio, Zoho_Reparo_Vinculos, Log_Alteracoes.',
-  'Só o administrador, pelo editor do Apps Script; nada é gravado sem aprovar na aba de reparo; faz backup antes; ID nunca fica em duas linhas.','Vínculo com nome incompatível não é sincronizado até ser reparado ou confirmado (Manter).','Edição do Portfólio › Sincronização Zoho (pendência “Vínculo suspeito”).','Rodar zsReparoSimular, aprovar uma linha e conferir o ID e o backup.','Projetos de nome repetido em clientes diferentes exigem escolha manual do ID; nomes com BKP continuam ignorados.'),
- WR('ZOHO-002','Regras de data','ok','Portfólio',
-  'Só em projeto vinculado: <b>dt_inicio</b> → Data de Inicio (sempre que vier preenchida e diferente); <b>dt_fim</b> → Prev Entrega Inicial (só se estiver vazia, uma única vez); <b>dt_fim</b> → Prev Entrega Atual (quando dt_fim mudar em relação ao último valor recebido); <b>dt_fim</b> → Data Entrega (só quando Estágio Zoho = Concluído; nunca é apagada). Data vazia no Zoho nunca apaga data do Portifolio. Datas em dd/mm/aaaa, sem conversão de fuso.',
-  '<code>zsPlanejar_</code>, <code>zsAplicar_</code>.','Colunas Data Início Zoho e Data Fim Zoho guardam o último valor recebido.',
-  'Status local, Faturamento, equipe, Observações e “Esta no Zoho” nunca são alterados.','Primeira vinculação conta como mudança de dt_fim.','Edição do Portfólio, Portfólio Geral, Cronograma.','Alterar dt_fim na origem e rodar a sincronização.','—'),
- WR('ZOHO-003','Execução, segurança e frequência','ok','Portfólio',
-  'Gatilho horário: executa só se a aba Projetos mudou desde a última sincronização e está estável (duas leituras com 90 s de intervalo), pois a carga do Zoho roda por volta das 12h e 19h. Bloqueia carga parcial (menos de 50% do último total), usa trava contra execuções simultâneas e é idempotente. A primeira execução é sempre simulação; a gravação só é liberada pelo Administrador depois dela.',
-  '<code>zsExecutar_</code>, <code>zsSincronizarAgendado</code>, <code>zsLiberar_</code>.','Zoho_Sync_Log (histórico), Log_Alteracoes (cada campo alterado, usuário “Sincronização Zoho”).',
-  'Tudo restrito ao perfil Administrador.','Origem em atualização: registra e tenta na próxima hora.','Edição do Portfólio › Sincronização Zoho.','Simular, liberar, sincronizar agora e conferir o histórico.','Estágios novos do Zoho são gravados como vieram e listados como “Estágio não mapeado”.'),
- WR('ZOHO-004','Criar projeto do Zoho no Portfólio','ok','Portfólio',
-  'Em “Só no Zoho”, o botão “Salvar como novo no Portfólio” (e “Criar todos”) cria uma linha nova no Portifolio com Cliente, Projeto, ID, Código, Status, Estágio e datas do Zoho; Data de Início ← início; Prev. Entrega Inicial e Atual ← fim; Data Entrega só se o estágio for Concluído; Situação Zoho = Sincronizado. Demais campos ficam vazios. O servidor recusa backup (BKP), duplicado na origem, ID já vinculado, datas ilegíveis e Cliente + Projeto já existente (usar Associar).',
-  '<code>zsCriarProjetos_</code>, <code>zsModalCriar_</code>.','Projetos (Zoho) → Portifolio; Log_Alteracoes (Criação).',
-  'Somente Administrador; exige gravação liberada; até 100 projetos por vez.','Cada projeto volta com seu resultado; os recusados mostram o motivo.','Edição do Portfólio › Sincronização Zoho › Pendências.','Criar um projeto, conferir a linha nova no Portifolio e rodar a sincronização.','Os campos de gestão (Gerente, SM, Líder, PO, Complexidade) precisam ser preenchidos depois.')
+WP('zoho-sync','2.0','Portifolio e Zoho (carga direta)','Como o Portifolio, única tabela de projetos, recebe os dados do Zoho (desde a v22.0).',[
+ WR('ZOHO-001','Portifolio como única tabela de projetos','ok','Portfólio',
+  'Desde a v22.0 a aba <b>Projetos</b> não é mais usada. A carga externa do Zoho grava direto nas colunas “Vem do Zoho” do Portifolio (ID Projeto, Status Zoho, Cliente, Projeto, Status / Estágio, Data de Início, GP e E-mail GP). A sincronização, o gatilho horário e a aba “Sincronização Zoho” da Edição do Portfólio foram descontinuados. O gatilho antigo <code>zsSincronizarAgendado</code> remove a si mesmo na primeira execução (ou rode <code>desativarSincronizacaoZoho()</code>).',
+  '<code>pfLayout_</code>, <code>desativarSincronizacaoZoho</code>.','Portifolio (cabeçalho na linha 1 ou 2).',
+  'Nenhuma rotina do sistema lê ou grava a aba Projetos; as abas Projetos, Zoho_Sync_Log, Zoho_Sync_Pendencias e Zoho_Reparo_Vinculos podem ser apagadas.','—','Edição do Portfólio.','Conferir que não existe mais a aba “Sincronização Zoho” e que o gatilho horário não aparece em Gatilhos do Apps Script.','Se a carga do Zoho trocar o nome de uma coluna, a leitura pelo nome deixa de achá-la.'),
+ WR('ZOHO-002','Leitura por nome de coluna e identificação do projeto','ok','Portfólio',
+  'O Portifolio é lido pelo <b>nome do cabeçalho</b> (linha 1 ou 2; a linha 1 pode ser um banner), nunca pela posição. As colunas de equipe são “Papel - N”. O <b>ID Projeto</b> (Zoho) é o ID oficial do projeto e liga as tarefas ao projeto; nos projetos sem ID vale Cliente + Projeto. O status é lido de “Status / Estágio” (maiúsculas e minúsculas são normalizadas: “Em andamento” = “Em Andamento”).',
+  '<code>pfLayout_</code>, <code>pfStatusCanon_</code>, laço de Tarefas em <code>buildDashboardData_</code>.','Portifolio, Tarefas (id_projeto).',
+  'ID Projeto deve ficar como texto na planilha (números de 18 dígitos perdem precisão como número). O texto _x000d_ no nome do projeto é removido na leitura.','Projeto sem ID ou sem tarefas com aquele ID volta ao casamento por nome.','Todo o portal.','Conferir um projeto com nome repetido (ex.: Migração): tarefas e horas ficam no projeto do ID.','Projetos com status do Zoho fora de Em Andamento/Sustentação (ex.: Planejamento, Implementação) não entram como “ativos”.'),
+ WR('ZOHO-003','Campos travados na Edição do Portfólio','ok','Portfólio',
+  'O gerente é identificado somente pelo <b>E-mail GP</b> (a coluna GP é informativa e não vincula nada; o nome exibido vem de Pessoas_Area). O status vem do Zoho e os filtros listam os valores existentes. Em projeto com ID Projeto, as colunas “Vem do Zoho” (ID Projeto, Status Zoho, Cliente, Projeto, Status / Estágio, Data de Início, GP, E-mail GP) aparecem somente leitura (“⟳ vem do Zoho”) e o servidor as preserva ao salvar. Prev Entrega Inicial, Prev Entrega Atual, Data Entrega e Dias para Entrega continuam editáveis. Projeto sem ID (fora do Zoho) é totalmente editável.',
+  '<code>pfProtegerLinha_</code>, <code>pfTravada_</code>, <code>PF_TRAVADAS_ZOHO</code>.','Portifolio, Log_Alteracoes.',
+  'Só Administrador edita; a trava vale no servidor.','Campo travado enviado pelo formulário é ignorado.','Edição do Portfólio.','Abrir um projeto com ID e confirmar os campos travados; abrir um sem ID e editar.','Criar projeto novo pelo formulário grava só Cliente e Projeto (sem ID).')
 ],
-`<p>Colunas acrescentadas ao Portifolio (v17.8): ID Projeto Zoho, Código Zoho, Status Zoho, Estágio Zoho, Data Início Zoho, Data Fim Zoho, Situação Zoho e Última Sincronização Zoho. Os dados do Zoho aparecem somente na Edição do Portfólio (somente leitura); as datas atualizadas pelo Zoho ficam bloqueadas em projeto vinculado.</p>`),
+`<p>Layout do Portifolio (v22.0): ID Projeto, Status Zoho, Cliente, Projeto, Status / Estágio, Data de Início, Prev Entrega Inicial, Prev Entrega Atual, Data Entrega, Dias para Entrega, Complexidade, Prioridade, Faturamento, Tipo, GP, E-mail GP, equipe (SM, Líder Responsável, PO e demais papéis), Observacoes, Área Exigida e Senioridade Mínima.</p>`),
 
 /* ---------------- 3.4 ---------------- */
 WP('cmd-kpis','1.4','Central de Comando: cartões e medidores','Fórmulas dos indicadores da página inicial executiva.',[
@@ -13466,7 +13287,7 @@ WP('fontes-catalogo','1.10','Catálogo de abas e fontes','Todas as abas e servi�
 <tr><td><code>Perfil</code></td><td>Lista de perfis válidos (com fallback no código)</td><td>Nome do perfil</td><td>Lê</td></tr>
 <tr><td><code>Portifolio</code></td><td>Cadastro dos projetos e da equipe por papel</td><td>Cliente + Projeto (sem ID)</td><td>Lê e grava (Administrador)</td></tr>
 <tr><td><code>Projetos</code></td><td>Projetos do Zoho (carga externa ~12h e 19h)</td><td>id_projeto; Cliente + Projeto</td><td>Lê</td></tr>
-<tr><td><code>Zoho_Sync_Log</code> · <code>Zoho_Sync_Pendencias</code></td><td>Histórico da sincronização e pendências de vínculo</td><td>id_exec; tipo + projeto</td><td>Lê e grava (Administrador)</td></tr>
+<tr><td><code>Projetos</code> · <code>Zoho_Sync_Log</code> · <code>Zoho_Sync_Pendencias</code></td><td>Descontinuadas na v22.0 (o sistema não lê nem grava); podem ser apagadas</td><td>—</td><td>Não usadas</td></tr>
 <tr><td><code>Portifolio_Requisitos</code></td><td>Requisitos de equipe</td><td>id_requisito; id_projeto ou Cliente|Projeto</td><td>Lê e grava (Administrador)</td></tr>
 <tr><td><code>Tarefas</code></td><td>Tarefas por responsável (origem do ID do projeto)</td><td>ID único da tarefa</td><td>Lê</td></tr>
 <tr><td><code>Tarefas_Horas_Estimadas</code></td><td>Horas estimadas por tarefa/pessoa</td><td>Projeto + tarefa + e-mail</td><td>Lê</td></tr>
@@ -13607,6 +13428,9 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'02/12/2026',p:'Portfólio · Chave do GP e status',desc:'O gerente do projeto passa a ser identificado somente pelo E-mail GP do Portifolio (escopo de GP e Gestor, equipe e área); a coluna GP não é mais usada em nenhum vínculo. Os filtros de status (Portfólio Geral, Líder e Gerente) passam a listar os status que vêm do Zoho, e a ordenação reconhece os novos (Negociação, Planejamento, Implementação, Fechado, Abandonado, Paralisado).',m:'Auditoria da v22.0 e decisão da Gestão de Projetos.',o:'Ajuste v22.1',ver:'v22.1',v:'Testado: GP resolvido por e-mail (91 de 91 e-mails existentes); filtros dinâmicos; produção após publicar.'},
+ {d:'02/12/2026',p:'Portfólio · Fim da aba Projetos',desc:'O Portifolio passa a ser a única tabela de projetos, com novo layout (ID Projeto, Status Zoho, Status / Estágio, E-mail GP e demais colunas), lido pelo nome da coluna e com cabeçalho na linha 1 ou 2. Descontinuadas a sincronização da aba Projetos, o gatilho horário, as abas de log/pendências e a aba “Sincronização Zoho” da Edição do Portfólio. O ID Projeto passa a ligar tarefas e horas ao projeto. Em projeto com ID, as colunas “Vem do Zoho” ficam travadas na Edição do Portfólio.',m:'Solicitação da Gestão de Projetos: usar só o Portifolio.',o:'Mudança v22.0',ver:'v22.0',v:'Testado: cabeçalho na linha 2, 26 colunas de equipe, status normalizado, ID como chave de tarefas; produção após publicar.'},
+ {d:'02/12/2026',p:'Central de Comando · Visão Executiva',desc:'“Tarefa bloqueada e vencida” (R4) deixa de aparecer em “Decisões que exigem atenção” (continua no Radar de alertas). O gráfico Estimadas × Apontadas (6 meses) passa a dividir as horas apontadas em Tarefa (Work Item) e Reunião/General (Meeting, General e Pré-venda); a barra de Estimadas segue única, pois a planilha de estimadas só tem itens de trabalho. Tooltip e detalhe do mês mostram as duas parcelas.',m:'Solicitação da Gestão de Projetos.',o:'Ajuste v21.7',ver:'v21.7',v:'Testado: série por tipo (Work Item × Meeting/General/Pré-venda), Decisões sem R4, soma Tarefa + Reunião/General = Apontadas.'},
  {d:'26/11/2026',p:'Pessoas e capacidade · Regra única de jornada',desc:'Auditoria de modelo de contratação e jornada aplicada: carga diária é o campo mestre (semanal = diária × 5; mensal = diária × 20; Part-time Hora usa o acordo mensal e deriva as demais). Sem carga cadastrada vale o padrão do modelo (CLT/PJ 8h, Part-time Fixo 4h); Part-time Hora e sem modelo ficam sem cálculo. Central de Comando passa a usar carga diária × dias úteis do mês; Minha Equipe, Desempenho por Pessoa e Carga e Risco usam a capacidade da semana/período por dias úteis (feriado reduz). Células de carga gravadas como data no Sheets são lidas como número.',m:'Auditoria Modelo de contratação e jornada.',o:'Ajuste v21.6',ver:'v21.6',v:'Testado: 21 casos de capacidade (modelos, Part-time Hora, data-serial, padrão do modelo), Central nov/dez e capacidade semanal com feriado.'},
  {d:'26/11/2026',p:'Pessoas · Acompanhamento de Horas da Equipe',desc:'Quem consta como Gestor de alguém (Pessoas_Hierarquia → gestor_email) passa a ver somente os participantes da sua equipe, em todos os projetos deles. Removida a frase “Horas apontadas não são horas faturáveis” da tela e da Wiki, pois o sistema não diferencia horas faturáveis.',m:'Pedido do gestor.',o:'Ajuste v21.5',ver:'v21.5',v:'Testado no servidor: gestor com equipe, GP sem equipe, participante comum e Administrador.'},
  {d:'24/11/2026',p:'Pessoas · Acompanhamento de Horas da Equipe',desc:'Filtros Projeto e Participante: o Administrador vê todos os projetos e participantes; os demais veem os projetos em que estão alocados (só eles mesmos nesses), além dos projetos como GP e, para Gestores, os da equipe. Rótulos dos filtros ajustados para o Administrador.',m:'Pedido do gestor.',o:'Ajuste v21.4',ver:'v21.4',v:'Testado no servidor: participante comum, GP, Gestor e Administrador.'},
