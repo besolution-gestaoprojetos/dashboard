@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbw072Pz6Da8PPQJbHh8wN0y-RjJpSVzxzo_1qHeyjPu5HdYFFtwehajteDBT4j_JJu57Q/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbwKSAieSsx7s0Bhwk-Q_G7eJzqvX3EHVjWBSg8dPKuY8z0ZCs23KJxN0GEs_xNLBZnk/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3323,7 +3323,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v22.2';
+const APP_VERSION='v22.3';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -7383,6 +7383,14 @@ function peInicializarCombosPessoa(){
 }
 
 let PE_TEM_ID=false;
+// v22.3 — dias para a entrega no topo: a partir da Prev. Entrega Atual; sem ela, da Prev. Entrega Inicial (aceita aaaa-mm-dd e dd/mm/aaaa)
+function peDataIso_(v){ const t=String(v||'').trim(); let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t); if(m) return m[1]+'-'+m[2]+'-'+m[3]; m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(t); return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''; }
+function peEntregaTxt_(atual,ini){
+  const a=peDataIso_(atual), i=peDataIso_(ini), iso=a||i; if(!iso) return 'Sem previsão de entrega';
+  const hoje=new Date(); hoje.setHours(0,0,0,0); const alvo=new Date(iso+'T00:00:00'), dias=Math.round((alvo-hoje)/86400000);
+  const base=iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4)+' · '+(a?'Prev. Entrega Atual':'Prev. Entrega Inicial');
+  return (dias>0?'Faltam '+dias+' dia'+(dias===1?'':'s')+' para a entrega':(dias===0?'Entrega prevista para hoje':'Atrasado '+Math.abs(dias)+' dia'+(Math.abs(dias)===1?'':'s')))+' ('+base+')';
+}
 function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
   PE_TEM_ID=!!(PE_ULTIMA_LEITURA&&PE_ULTIMA_LEITURA.temId);
   // Campos com opções conhecidas (mesmos valores já usados no resto do
@@ -7398,7 +7406,7 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
   };
   // Agrupa os campos por seção, preservando a ordem original dentro de cada uma
   const secoes={ 'Identificação':[], 'Status e Classificação':[], 'Cronograma':[], 'Equipe':[], 'Outras Informações':[] };
-  campos.forEach((c,i)=>{ if(PE_CAMPOS_DEMANDA.includes(peNormalizarHeader(c.header))) return; /* v17.6: substituídos pelo bloco Requisitos de equipe; os valores antigos ficam intactos na planilha */ secoes[peClassificarSecao(peNormalizarHeader(c.header),i)].push({c,i}); });
+  campos.forEach((c,i)=>{ if(peNormalizarHeader(c.header)==='dias para entrega') return; /* v22.3: campo ignorado (o topo calcula os dias pela Prev. Entrega) */ if(PE_CAMPOS_DEMANDA.includes(peNormalizarHeader(c.header))) return; /* v17.6: substituídos pelo bloco Requisitos de equipe; os valores antigos ficam intactos na planilha */ secoes[peClassificarSecao(peNormalizarHeader(c.header),i)].push({c,i}); });
 
   // "Gestão do Projeto" (Gerente do Projeto, SM, Líder Responsável — e
   // qualquer papel não mapeado nos blocos nomeados) sai da seção Equipe pra
@@ -7420,7 +7428,7 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
     return hb+'</div>';
   }
   const gI=fn=>{ const k=campos.findIndex(c=>fn(peNormalizarHeader(c.header))); return k; };
-  const HERO={cli:gI(n=>n==='cliente'),pj:gI(n=>n==='projeto'),st:gI(n=>n.indexOf('status')===0&&n.indexOf('zoho')===-1),tipo:gI(n=>n.indexOf('tipo')!==-1),fat:gI(n=>n.indexOf('fat')!==-1),due:gI(n=>n==='prev entrega atual'),
+  const HERO={cli:gI(n=>n==='cliente'),pj:gI(n=>n==='projeto'),st:gI(n=>n.indexOf('status')===0&&n.indexOf('zoho')===-1),tipo:gI(n=>n.indexOf('tipo')!==-1),fat:gI(n=>n.indexOf('fat')!==-1),due:gI(n=>n==='prev entrega atual'),due0:gI(n=>n==='prev entrega inicial'),
     gp:gI(n=>n.indexOf('gerente')!==-1||n==='gp'),sm:gI(n=>n==='sm'||n.indexOf('scrum')!==-1),lider:gI(n=>n.indexOf('lider')!==-1)};
   const hv=k=>{ const i=HERO[k]; return i<0?'':String(campos[i].valor==null?'':campos[i].valor); };
   PE_HERO=HERO;
@@ -7449,7 +7457,7 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
     '<h2><span id="pe-h-pj">'+feEsc_(nomeProjeto)+'</span>'+(cliente?' <span class="pe-hc">· Cliente: <b id="pe-h-cli">'+feEsc_(cliente)+'</b></span>':'')+'</h2>'+
     '<div class="pe-meta">GP: <b id="pe-h-gp">'+(feEsc_(hv('gp'))||'—')+'</b> · SM: <b id="pe-h-sm">'+(feEsc_(hv('sm'))||'—')+'</b> · Líder: <b id="pe-h-lider">'+(feEsc_(hv('lider'))||'—')+'</b></div>'+
     '<span class="pe-pill '+stCls+'" id="pe-h-st">● '+(feEsc_(hv('st'))||'Sem status')+'</span><span class="pe-pill" id="pe-h-fat">'+(feEsc_([hv('fat'),hv('tipo')].filter(Boolean).join(' · '))||'—')+'</span><span class="pe-pill" id="pe-h-eq">👥 0 membros alocados</span></div></div>'+
-    '<div class="pe-hr"><span class="pe-pill '+(PE_TEM_ID?'ok':'wa')+'">'+(PE_TEM_ID?'✓ Vinculado ao Zoho':'⚠ Sem ID Zoho')+'</span>'+'<span class="pe-pill">📅 Prev. Entrega Atual: <b id="pe-h-due">'+(zsDataBr_(hv('due'))||'—')+'</b></span></div></section>';
+    '<div class="pe-hr"><span class="pe-pill '+(PE_TEM_ID?'ok':'wa')+'">'+(PE_TEM_ID?'✓ Vinculado ao Zoho':'⚠ Sem ID Zoho')+'</span>'+'<span class="pe-pill">📅 <b id="pe-h-due">'+peEntregaTxt_(hv('due'),hv('due0'))+'</b></span></div></section>';
   h+='<div class="pe-grid"><aside class="pe-step"><h6><span>Estrutura do projeto</span><span>'+secs.length+' blocos</span></h6><nav id="pe-stepper">'+
     secs.map((x,k)=>'<a href="#" data-pe-go="'+x.id+'" class="'+(k===0?'on':'')+'"><i>'+(k+1)+'</i><div><b>'+x.m+'</b><small>'+x.sm+'</small></div></a>').join('')+'</nav></aside><div class="pe-main">'+
     secs.map((x,k)=>'<section class="pe-sec'+(x.req?' pe-req-sec':'')+'" id="'+x.id+'"'+(x.req?'':'')+'><div class="pe-sh"><div><span class="pe-num">'+(k+1)+'</span><div><h3>'+x.t+'</h3><p>'+x.d+'</p></div></div>'+(x.tag?'<span class="pe-tag">'+x.tag+'</span>':'')+'</div>'+x.b+'</section>').join('')+'</div></div>';
@@ -7487,7 +7495,7 @@ function peLigarResumoEMenu_(){
     set('pe-h-gp',val('gp')||'—'); set('pe-h-sm',val('sm')||'—'); set('pe-h-lider',val('lider')||'—'); set('pe-h-tipo',val('tipo'));
     const pill=document.getElementById('pe-h-st'); if(pill){ pill.textContent='● '+(st||'Sem status'); pill.className='pe-pill '+(/risco|paus|atras/i.test(st)?'wa':'ok'); }
     set('pe-h-fat',[val('fat'),val('tipo')].filter(Boolean).join(' · ')||'—');
-    const d=val('due'); set('pe-h-due',d?zsDataBr_(d):'—');
+    set('pe-h-due',peEntregaTxt_(val('due'),val('due0')));
     let n=0,at=0,vz=0;
     root.querySelectorAll('.pe-sq').forEach(sq=>{
       const campos=[...sq.querySelectorAll('.pe-campo')], c=campos.filter(x=>String(x.value||'').trim()).length;
@@ -7640,7 +7648,7 @@ async function salvarEdicaoPortfolio(){
     const r=await loadDataJSONPComRetry(url,1);
     if(r && r.ok){
       mostrarSalvoOk_();
-      carregarProjetoParaEdicao(String(valores[1]==null?PE_ULTIMA_LEITURA.projeto:valores[1]).trim(),String(valores[0]==null?'':valores[0]).trim()); // recarrega (usa cliente/projeto já salvos, caso tenham sido editados) pra refletir o que foi salvo de verdade
+      (()=>{ const ic=PE_ULTIMA_LEITURA.campos.findIndex(c=>peNormalizarHeader(c.header)==='cliente'), ip=PE_ULTIMA_LEITURA.campos.findIndex(c=>peNormalizarHeader(c.header)==='projeto'); carregarProjetoParaEdicao(String(ip<0||valores[ip]==null?PE_ULTIMA_LEITURA.projeto:valores[ip]).trim(),String(ic<0||valores[ic]==null?'':valores[ic]).trim()); })(); // recarrega (usa cliente/projeto já salvos, caso tenham sido editados) pra refletir o que foi salvo de verdade
     }else{
       falhou=true; peFeedback((r&&r.message)||'Não foi possível salvar as alterações.',false);
     }
@@ -12785,7 +12793,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v22.2', WIKI_DATA='02/12/2026';
+const WIKI_VER='v22.3', WIKI_DATA='02/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -12985,7 +12993,7 @@ WP('zoho-sync','2.0','Portifolio e Zoho (carga direta)','Como o Portifolio, úni
   '<code>pfLayout_</code>, <code>pfStatusCanon_</code>, laço de Tarefas em <code>buildDashboardData_</code>.','Portifolio, Tarefas (id_projeto).',
   'ID Projeto deve ficar como texto na planilha (números de 18 dígitos perdem precisão como número). O texto _x000d_ no nome do projeto é removido na leitura.','Projeto sem ID ou sem tarefas com aquele ID volta ao casamento por nome.','Todo o portal.','Conferir um projeto com nome repetido (ex.: Migração): tarefas e horas ficam no projeto do ID.','Projetos com status do Zoho fora de Em Andamento/Sustentação (ex.: Planejamento, Implementação) não entram como “ativos”.'),
  WR('ZOHO-003','Campos travados na Edição do Portfólio','ok','Portfólio',
-  'O gerente é identificado somente pelo <b>E-mail GP</b> (a coluna GP é informativa e não vincula nada; o nome exibido vem de Pessoas_Area). O status vem do Zoho e os filtros listam os valores existentes. Em projeto com ID Projeto, as colunas “Vem do Zoho” (ID Projeto, Status Zoho, Cliente, Projeto, Status / Estágio, Data de Início, GP, E-mail GP) aparecem somente leitura (“⟳ vem do Zoho”) e o servidor as preserva ao salvar. Prev Entrega Inicial, Prev Entrega Atual, Data Entrega e Dias para Entrega continuam editáveis. Projeto sem ID (fora do Zoho) é totalmente editável.',
+  'O gerente é identificado somente pelo <b>E-mail GP</b> (a coluna GP é informativa e não vincula nada; o nome exibido vem de Pessoas_Area). O status vem do Zoho e os filtros listam os valores existentes. Em projeto com ID Projeto, as colunas “Vem do Zoho” (ID Projeto, Status Zoho, Cliente, Projeto, Status / Estágio, Data de Início, GP, E-mail GP) aparecem somente leitura (“⟳ vem do Zoho”) e o servidor as preserva ao salvar. Prev Entrega Inicial, Prev Entrega Atual e Data Entrega também vêm do Zoho e ficam travadas; Dias para Entrega é ignorado (o topo calcula os dias a partir da Prev. Entrega Atual, ou da Inicial se não houver). Projeto sem ID (fora do Zoho) é totalmente editável.',
   '<code>pfProtegerLinha_</code>, <code>pfTravada_</code>, <code>PF_TRAVADAS_ZOHO</code>.','Portifolio, Log_Alteracoes.',
   'Só Administrador edita; a trava vale no servidor.','Campo travado enviado pelo formulário é ignorado.','Edição do Portfólio.','Abrir um projeto com ID e confirmar os campos travados; abrir um sem ID e editar.','Criar projeto novo pelo formulário grava só Cliente e Projeto (sem ID).')
 ],
@@ -13428,6 +13436,7 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'02/12/2026',p:'Portfólio · Datas de entrega do Zoho',desc:'Prev Entrega Inicial, Prev Entrega Atual e Data Entrega passam a vir do Zoho e ficam travadas na Edição do Portfólio (em projeto com ID). O campo Dias para Entrega é ignorado (some do formulário e nunca é alterado). O topo da Edição do Portfólio mostra quantos dias faltam para a entrega a partir da Prev. Entrega Atual e, sem ela, da Prev. Entrega Inicial. Corrigido também o recarregamento após salvar, que usava a posição das colunas.',m:'Decisão da Gestão de Projetos.',o:'Ajuste v22.3',ver:'v22.3',v:'Testado: cálculo de dias (futuro, hoje, atraso, só Inicial, sem data) e trava das 3 datas; produção após publicar.'},
  {d:'02/12/2026',p:'Portfólio · Correção da leitura do Portifolio',desc:'Correção da v22.1: as funções que leem o Portifolio por nome de coluna ficaram dentro de outra função e não eram encontradas (erro “pfLayout_ is not defined”, tela de Edição do Portfólio sem carregar). Passaram para o escopo global.',m:'Erro encontrado na publicação da v22.1.',o:'Correção v22.2',ver:'v22.2',v:'Validado pelo log de execução do Apps Script; funções conferidas no escopo global e sintaxe verificada.'},
  {d:'02/12/2026',p:'Portfólio · Chave do GP e status',desc:'O gerente do projeto passa a ser identificado somente pelo E-mail GP do Portifolio (escopo de GP e Gestor, equipe e área); a coluna GP não é mais usada em nenhum vínculo. Os filtros de status (Portfólio Geral, Líder e Gerente) passam a listar os status que vêm do Zoho, e a ordenação reconhece os novos (Negociação, Planejamento, Implementação, Fechado, Abandonado, Paralisado).',m:'Auditoria da v22.0 e decisão da Gestão de Projetos.',o:'Ajuste v22.1',ver:'v22.1',v:'Testado: GP resolvido por e-mail (91 de 91 e-mails existentes); filtros dinâmicos; produção após publicar.'},
  {d:'02/12/2026',p:'Portfólio · Fim da aba Projetos',desc:'O Portifolio passa a ser a única tabela de projetos, com novo layout (ID Projeto, Status Zoho, Status / Estágio, E-mail GP e demais colunas), lido pelo nome da coluna e com cabeçalho na linha 1 ou 2. Descontinuadas a sincronização da aba Projetos, o gatilho horário, as abas de log/pendências e a aba “Sincronização Zoho” da Edição do Portfólio. O ID Projeto passa a ligar tarefas e horas ao projeto. Em projeto com ID, as colunas “Vem do Zoho” ficam travadas na Edição do Portfólio.',m:'Solicitação da Gestão de Projetos: usar só o Portifolio.',o:'Mudança v22.0',ver:'v22.0',v:'Testado: cabeçalho na linha 2, 26 colunas de equipe, status normalizado, ID como chave de tarefas; produção após publicar.'},
