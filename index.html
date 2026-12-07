@@ -8,11 +8,12 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbwKSAieSsx7s0Bhwk-Q_G7eJzqvX3EHVjWBSg8dPKuY8z0ZCs23KJxN0GEs_xNLBZnk/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbxGeBD1Dm79fSOJxtTh6cj6fgx3_UmIiiRykqmA0jz4ytQYyzQoQAKSLXYr7VBT_z7idA/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Central de Projetos Be Solution</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -224,8 +225,6 @@ a{color:inherit;}
 .nav-cat-ic{display:none; width:20px; text-align:center; flex:0 0 20px; font-size:14px;}
 .nav-util{display:none;}
 .nav-scrim{display:none;}
-.nav-breadcrumb{font-size:12px; color:var(--text-faint); margin-left:12px;}
-.nav-breadcrumb b{color:var(--primary); font-weight:700;}
 @media (min-width:901px){
   .nav-menu{
     position:fixed; top:var(--topbar-h); left:0; bottom:0; width:var(--sb-w); z-index:9990;
@@ -250,11 +249,11 @@ a{color:inherit;}
   .nav-collapse-btn{border:none; background:transparent; cursor:pointer; font:600 12.5px var(--font-body); color:var(--text-faint);}
   .nav-collapse-btn:hover{background:var(--surface-alt); color:var(--text);}
   .nav-util .nav-tab.active{background:var(--primary); color:#fff; box-shadow:none;}
-  #mt-banner, .viewas-banner, .voltar-strip, #main-shell, #app-footer{margin-left:var(--sb-w); transition:margin-left .2s ease;}
+  #mt-banner, .viewas-banner, #main-shell, #app-footer{margin-left:var(--sb-w); transition:margin-left .2s ease;}
   #main-shell{width:calc(100% - var(--sb-w)); margin-right:0;}
   body.nav-collapsed #main-shell{width:calc(100% - var(--sb-w-col));}
   body.nav-collapsed .nav-menu{width:var(--sb-w-col);}
-  body.nav-collapsed #mt-banner, body.nav-collapsed .viewas-banner, body.nav-collapsed .voltar-strip, body.nav-collapsed #main-shell, body.nav-collapsed #app-footer{margin-left:var(--sb-w-col);}
+  body.nav-collapsed #mt-banner, body.nav-collapsed .viewas-banner, body.nav-collapsed #main-shell, body.nav-collapsed #app-footer{margin-left:var(--sb-w-col);}
   body.nav-collapsed .nav-cat-lbl, body.nav-collapsed .nav-cat-caret{display:none;}
   body.nav-collapsed .nav-cat-panel{display:none;}
   body.nav-collapsed .nav-cat-trigger, body.nav-collapsed .nav-util .nav-tab, body.nav-collapsed .nav-collapse-btn{justify-content:center; padding:10px 0;}
@@ -274,20 +273,38 @@ a{color:inherit;}
   .nav-collapse-btn{display:none;}
   .nav-scrim{display:block; position:fixed; inset:0; background:rgba(15,23,42,.5); z-index:10001; opacity:0; pointer-events:none; transition:opacity .2s;}
   .nav-scrim.on{opacity:1; pointer-events:auto;}
-  .nav-breadcrumb{display:none;}
 }
 
+/* ============ v22.6 — Cabeçalho padrão de página (Variação 1E): navegação em cima, título embaixo ============ */
+.hd{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.hd-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.hd .bk,.hd #proj-voltar{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border-strong,var(--border));background:var(--surface);border-radius:8px;padding:5px 11px;font:600 12px var(--font-body);color:var(--primary);cursor:pointer;margin:0}
+.hd .bk:hover,.hd #proj-voltar:hover{border-color:var(--primary);background:var(--surface-alt)}
+.hd-bc{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-faint);flex-wrap:wrap}
+.hd-bc b{color:var(--primary);font-weight:600}.hd-bc i{font-size:12px}
+.hd-main{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.hd-ico{width:42px;height:42px;border-radius:11px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+html[data-theme="dark"] .hd-ico,html[data-theme="dark"] .hd-acts .btn-primary-cal,html[data-theme="dark"] .hd #pd-editar-btn{color:#0A1220}
+.hd-tt{flex:1;min-width:220px}
+.hd-tt h1{font:700 21px/1.2 var(--font-display,Archivo,sans-serif);letter-spacing:-.01em;margin:0;color:var(--text)}
+.hd-tt p{margin:3px 0 0;font-size:12px;color:var(--text-muted);line-height:1.45}
+.hd-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hd-acts>button{margin:0 !important;border:1px solid var(--border-strong,var(--border));background:var(--surface);color:var(--primary);border-radius:8px;padding:6px 12px;font:600 12px var(--font-body);cursor:pointer;white-space:nowrap}
+.hd-acts>button:hover{border-color:var(--primary);background:var(--surface-alt)}
+.hd-acts>.btn-primary-cal,.hd-acts>#pd-editar-btn{background:var(--primary) !important;border-color:var(--primary) !important;color:#fff;font-weight:700}
+.hd-acts .eq-search{min-width:240px}
+.hd-tabs{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.hd-tabs .av-tabs{margin:0}.hd-tabs .rp-seg{margin:0 !important}
+@media (max-width:700px){.hd{padding:12px}.hd-tt h1{font-size:18px}.hd-acts{width:100%}}
 /* ============ Calendário de Projetos (v15.3) ============ */
 .btn-primary-cal{background:var(--primary); color:#fff; border:0; border-radius:9px; padding:9px 16px; font:700 13px var(--font-body); cursor:pointer; white-space:nowrap;}
 .btn-primary-cal:hover{background:var(--primary-600);}
 .btn-primary-cal:disabled{opacity:.6; cursor:wait;}
-#page-calendario .page-header{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;}
 #page-calendario .cal-sort-mobile{display:none;}
 .cal-pj-link{color:var(--primary); font-weight:700; cursor:pointer; border-bottom:1px dashed var(--border-strong); background:none; border-top:0; border-left:0; border-right:0; padding:0; font-family:inherit; font-size:inherit; text-align:left;}
 .cal-pj-link:hover{border-bottom-style:solid;}
 .cal-vazio{color:var(--text-faint);}
 /* v15.6: no Detalhamento do Projeto a barra com o botão "← Voltar" também fica fixa sob a topbar */
-#page-projdetail>.page-header{position:sticky; top:var(--topbar-h); z-index:9980; background:var(--bg); padding:8px 0 2px; margin-bottom:10px;}
 .cal-table-wrap{max-height:none;}
 @media (max-width:700px){
   #page-calendario .cal-sort-mobile{display:flex;}
@@ -415,10 +432,6 @@ main{flex:1; padding:22px 24px 60px; max-width:1520px; width:100%; margin:0 auto
 
 /* Faixa de voltar — fina, discreta, logo abaixo do menu (não mais colada no
    título da página, que ocupava uma linha inteira só pra isso). */
-.voltar-strip{display:flex; align-items:center; padding:5px 24px; background:var(--surface-alt); border-bottom:1px solid var(--border); position:sticky; top:var(--topbar-h); z-index:9980;}
-.voltar-strip.hidden{display:none;}
-.voltar-strip-btn{display:flex; align-items:center; gap:5px; background:transparent; color:var(--primary); border:1px solid var(--border); border-radius:6px; padding:3px 9px; font-size:11.5px; font-weight:600; cursor:pointer; font-family:var(--font-body);}
-.voltar-strip-btn:hover{background:var(--surface); border-color:var(--primary);}
 
 .page-header{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:8px;}
 .page-header h1{font-size:24px; font-variation-settings:'wdth' 115; font-weight:800;}
@@ -1159,9 +1172,9 @@ body .dt-wrap input.dt-native{position:absolute!important;left:0;bottom:0;width:
    é o conteúdo do projeto (menu, filtros, botões), sem precisar carregar
    nenhuma biblioteca extra de geração de PDF. */
 @media print{
-  .topbar, .nav-menu, .voltar-strip, #proj-voltar, #pd-export-pdf, #pd-historico-sr-btn, .page-header, .filter-bar, footer, .task-modal-overlay, .viewas-loading-toast, #loading-global, #pd-gantt-status, #pd-gantt-de, #pd-gantt-ate, #pd-gantt-clear, #pd-incompleto-status{display:none !important;}
+  .topbar, .nav-menu, .hd, #proj-voltar, #pd-export-pdf, #pd-historico-sr-btn, #pd-editar-btn, .page-header, .filter-bar, footer, .task-modal-overlay, .viewas-loading-toast, #loading-global, #pd-gantt-status, #pd-gantt-de, #pd-gantt-ate, #pd-gantt-clear, #pd-incompleto-status{display:none !important;}
   body, #main-shell{background:#fff !important;}
-  .viewas-banner, .voltar-strip, #main-shell, #app-footer{margin-left:0 !important;}
+  .viewas-banner, #main-shell, #app-footer{margin-left:0 !important;}
   #main-shell{width:100% !important;}
   .nav-scrim{display:none !important;}
   main{max-width:100% !important; padding:0 !important;}
@@ -1171,7 +1184,7 @@ body .dt-wrap input.dt-native{position:absolute!important;left:0;bottom:0;width:
 /* Exportar PDF de dentro do modal de Status Report — precisa de uma exceção
    à regra acima (que esconde .task-modal-overlay), e também tirar o modal do
    position:fixed, que muitos navegadores simplesmente NÃO imprimem/cortam. */
-body.imprimindo-sr-exec .topbar, body.imprimindo-sr-exec .nav-menu, body.imprimindo-sr-exec .voltar-strip,
+body.imprimindo-sr-exec .topbar, body.imprimindo-sr-exec .nav-menu, body.imprimindo-sr-exec .hd,
 body.imprimindo-sr-exec #main-shell, body.imprimindo-sr-exec footer, body.imprimindo-sr-exec .viewas-loading-toast,
 body.imprimindo-sr-exec #loading-global{display:none !important;}
 @media print{
@@ -2074,7 +2087,7 @@ td.hr-ed{background:rgba(234,179,8,.2)}
 body.nav-collapsed .nav-nov-badge{display:none;}
 @media (max-width:980px){.nov-grid{grid-template-columns:1fr 1fr;}}
 @media (max-width:640px){.nov-grid{grid-template-columns:1fr;} .nov-hero{padding:22px;} .nov-hero-illus{display:none;} .nov-update-pill{width:100%;}}
-#main-shell.aguardando-dados #global-voltar-btn{display:none !important;}
+#main-shell.aguardando-dados .hd-back{display:none !important;}
 
 @media (max-width:820px){
   .login-visual{display:none;}
@@ -2103,7 +2116,7 @@ body.nav-collapsed .nav-nov-badge{display:none;}
 #page-analisehoras .ah-pl{color:var(--primary);font-weight:600;text-decoration:none;}#page-analisehoras .ah-pl:hover{text-decoration:underline;}
 #page-analisehoras .ah-sw{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 10px;}
 #page-analisehoras .ah-sit{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;}
-#page-analisehoras .ah-sit.er{background:#fef3c7;color:#92400e;}#page-analisehoras .ah-sit.ok{background:#dcfce7;color:#166534;}#page-analisehoras .ah-sit.wa{background:#ede9fe;color:#5b21b6;}#page-analisehoras .ah-sit.in{background:#f1f5f9;color:#475569;}
+#page-analisehoras .ah-sit.an{background:#E0F2FE;color:#0369A1;}#page-analisehoras .ah-sit.er{background:#fef3c7;color:#92400e;}#page-analisehoras .ah-sit.ok{background:#dcfce7;color:#166534;}#page-analisehoras .ah-sit.wa{background:#ede9fe;color:#5b21b6;}#page-analisehoras .ah-sit.in{background:#f1f5f9;color:#475569;}
 #page-analisehoras .ah-mini{border:1px solid var(--border);border-radius:10px;padding:10px 14px;min-width:200px;flex:1;background:var(--surface);}#page-analisehoras .ah-mini b{font-size:20px;display:block;}#page-analisehoras .ah-mini small{color:var(--text-muted);font-size:11.5px;}
 #page-analisehoras .ah-chart{position:relative;margin:12px 0;}
 #page-analisehoras .ah-datas,#page-analisehoras .ah-faixa-c{display:flex;gap:6px;align-items:flex-end;}
@@ -2499,10 +2512,6 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
     <span>👤 <b>Modo de visualização:</b> você está vendo o sistema como <b id="viewas-banner-nome"></b> — <span id="viewas-banner-perfil"></span></span>
     <button id="viewas-voltar-btn">← Voltar para meu acesso</button>
   </div>
-  <div class="voltar-strip" id="voltar-strip">
-    <button class="voltar-strip-btn" id="global-voltar-btn" type="button">← Voltar</button>
-    <span class="nav-breadcrumb" id="nav-breadcrumb"></span>
-  </div>
   <main id="main-shell">
     <div id="shell-loading-placeholder" style="display:none; padding:100px 20px; text-align:center;">
       <div class="login-spinner" style="width:34px;height:34px;border-width:3px;margin:0 auto 18px;"></div>
@@ -2845,7 +2854,7 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
     <section class="page" id="page-analisehoras">
       <div class="page-header"><div><h1>Análise de Horas</h1><p>Pessoas com menos horas apontadas, média mensal por pessoa e ranking de horas fora da jornada de referência. Fonte: apontamentos oficiais de horas (somente leitura). Nomes vêm de Pessoas_Area › Assinatura.</p></div></div>
       <div class="filter-bar">
-        <div class="filter-field"><label for="ah-per">Período</label><select id="ah-per"><option value="mes">Mês atual</option><option value="ant">Mês anterior</option><option value="3m">Últimos 3 meses</option><option value="6m">Últimos 6 meses</option><option value="custom">Personalizado</option></select></div>
+        <div class="filter-field"><label for="ah-per">Período</label><select id="ah-per"><option value="sem">Esta semana</option><option value="semant">Semana anterior</option><option value="mes" selected>Mês atual</option><option value="ant">Mês anterior</option><option value="3m">Últimos 3 meses</option><option value="6m">Últimos 6 meses</option><option value="custom">Personalizado</option></select></div>
         <div class="filter-field ah-datas" id="ah-datas" style="display:none"><div><label for="ah-ini">Início</label><input type="date" id="ah-ini"></div><div><label for="ah-fim">Fim</label><input type="date" id="ah-fim"></div></div>
         <div class="filter-field"><label for="ah-proj">Projetos</label><select id="ah-proj"><option value="todos">Todos</option><option value="andamento">Somente em andamento</option><option value="sel">Selecionar projetos…</option></select></div>
         <div class="filter-field" id="ah-proj-dd" style="display:none"><label>&nbsp;</label><details class="ah-dd"><summary id="ah-proj-s">Projetos específicos: 0</summary><div class="ah-dd-b" id="ah-proj-l"></div></details></div>
@@ -3097,6 +3106,7 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
         <div>
           <button class="filter-clear" id="proj-voltar" style="margin-bottom:10px;">← Voltar para Portfólio Geral</button>
           <button class="filter-clear" id="pd-historico-sr-btn" style="margin-bottom:10px;margin-left:8px;">📜 Histórico de Status Reports</button>
+          <button class="filter-clear" id="pd-editar-btn" style="margin-bottom:10px;margin-left:8px;display:none;background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:#fff;font-weight:700">✏️ Editar</button>
           <button class="filter-clear" id="pd-export-pdf" style="margin-bottom:10px;margin-left:8px;">⬇️ Exportar PDF</button>
         </div>
       </div>
@@ -3201,13 +3211,14 @@ function invalidarCachesDeDadosGlobais(){
 // Script — aqui ela é só usada, via escopo global.
 function showDataBadge(mode){
   let el=document.getElementById('data-source-badge');
+  // v22.6: o selo "Dados ao vivo (Google Sheets)" foi removido; só o aviso de snapshot local permanece.
+  if(mode==='live'){ if(el) el.remove(); return; }
   if(!el){
     el=document.createElement('div'); el.id='data-source-badge';
     el.style.cssText='position:fixed;bottom:10px;right:10px;z-index:9999;font-size:11px;padding:5px 12px;border-radius:20px;font-family:sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.2)';
     document.body.appendChild(el);
   }
-  if(mode==='live'){ el.textContent='🟢 Dados ao vivo (Google Sheets)'; el.style.background='#0EA5E9'; el.style.color='#fff'; }
-  else { el.textContent='⚠️ Snapshot local (sem conexão com a planilha)'; el.style.background='#f59e0b'; el.style.color='#1a1a1a'; }
+  el.textContent='⚠️ Snapshot local (sem conexão com a planilha)'; el.style.background='#f59e0b'; el.style.color='#1a1a1a';
 }
 // v14.3: VOLTA AO JSONP (tag <script>) — a pedido explícito do usuário,
 // ciente do risco (ver changelog completo em AppsScript_Code.gs v14.3).
@@ -3323,7 +3334,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v22.3';
+const APP_VERSION='v22.7';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -3506,7 +3517,6 @@ async function attemptLoadWithToken(token, viewAsEmail){
     // trava não precisa mais cobrir o restante desta função.
     LOGIN_2FASES_EM_ANDAMENTO=false;
     document.getElementById('main-shell').classList.add('aguardando-dados');
-    document.getElementById('voltar-strip').classList.add('hidden');
     // v14.2: Administrador vê a tela de Novidades JÁ AQUI, assim que a Fase 1
     // (auth) confirma o perfil — nem espera a etapa "core" terminar. A tela
     // é conteúdo 100% estático (array NOVIDADES, sem depender de nenhum dado
@@ -4274,8 +4284,6 @@ function fmtDataBR(v){ const p=parseDataFlex_(v); return p?_dtP2(p.d)+'/'+_dtP2(
 function fmtDataHoraBR(v){ const p=parseDataFlex_(v); if(!p) return ''; const dia=_dtP2(p.d)+'/'+_dtP2(p.m)+'/'+p.y; return p.temHora?dia+' '+_dtP2(p.h)+':'+_dtP2(p.mi):dia; }
 // Exibição tolerante: formata se for data; senão devolve o texto como veio ('' → '—').
 function dataTxt_(v,comHora){ if(v===null||v===undefined||v==='') return '—'; const r=comHora?fmtDataHoraBR(v):fmtDataBR(v); return r||String(v); }
-function dataIsoDe_(v){ const p=parseDataFlex_(v); return p?p.y+'-'+_dtP2(p.m)+'-'+_dtP2(p.d):''; }
-function dataHoraIsoDe_(v){ const p=parseDataFlex_(v); return p?p.y+'-'+_dtP2(p.m)+'-'+_dtP2(p.d)+(p.temHora?' '+_dtP2(p.h)+':'+_dtP2(p.mi):''):''; }
 // Validação do que o usuário digitou: {ok, vazio, iso, msg}
 function validarDataBR_(txt,comHora){
   const t=String(txt||'').trim(); if(!t) return {ok:true,vazio:true,iso:''};
@@ -4575,7 +4583,7 @@ const AND_LIMIARES = {
 function calcularPrazoPctProjeto(p, dataRef, campoReferencia){
   const ref=dataRef||new Date();
   const campo=campoReferencia||AND_REFERENCIA_PRAZO;
-  if(p.de) return {pct:100, semDados:false}; // já tem Data de Entrega real preenchida
+  if(pjEntregue_(p)) return {pct:100, semDados:false}; // já tem Data de Entrega real preenchida ou está Concluído (v22.5)
   const di=parseBrDateLocal_(p.di), fim=parseBrDateLocal_(p[campo]);
   if(!di || !fim || fim<=di) return {pct:null, semDados:true};
   if(ref<di) return {pct:0, semDados:false}; // ainda não iniciado
@@ -4612,7 +4620,7 @@ function calcularRitmoNecessario(prazoInfo, tarefasInfo){
 // pedido: GAP, tarefas atrasadas/bloqueadas, se o prazo já venceu, ritmo
 // necessário. "Blocked" NUNCA conta como atrasada aqui.
 function calcularRiscoPrazo(p, prazoInfo, tarefasInfo, gap, atrasadas, bloqueadas, ritmo){
-  if(p.de) return {nivel:'No prazo', cor:'#16a34a', emoji:'🟢'}; // entregue
+  if(pjEntregue_(p)) return {nivel:'No prazo', cor:'#16a34a', emoji:'🟢'}; // entregue (Data Entrega ou status Concluído) — v22.5
   // Projeto com Status="Pausado" no Portfólio (situação de paralisação) —
   // a contagem de atraso é suspensa: não é classificado como risco/atrasado
   // só porque o prazo previsto passou enquanto o projeto estava parado.
@@ -5158,7 +5166,7 @@ function goToPage(name){
   // navegador (contornando o menu), a página só é exibida se o perfil ativo tiver
   // permissão — o menu escondido é só uma conveniência de UX, não é a proteção real
   // (a proteção real dos DADOS já acontece no backend antes de qualquer coisa chegar aqui).
-  if(!paginasPermitidas().includes(name)){
+  if(!paginasPermitidas().includes(name) && !(name==='portfolioedit' && PE_VIA_DETALHE)){ // v22.4: GP/Líder entram só pelo botão Editar do detalhe
     mostrarAcessoNegado(name);
     return;
   }
@@ -5222,8 +5230,6 @@ function goToPage(name){
   // O botão global de "← Voltar" fica oculto só em "Detalhamento do Projeto",
   // que já tem seu próprio botão de voltar contextual (#proj-voltar, com rótulo
   // específico de origem) — evita duplicidade de botões de voltar na mesma tela.
-  const globalBackStrip=document.getElementById('voltar-strip');
-  if(globalBackStrip) globalBackStrip.classList.toggle('hidden', name==='projdetail');
   window.scrollTo({top:0,behavior:'smooth'});
   return (initPend&&typeof initPend.then==='function')?initPend:undefined;
 }
@@ -5240,9 +5246,6 @@ function voltarPaginaAnterior(){
     goToPage(paginasPermitidas()[0]||'cliente');
   }
 }
-function fecharTodosDropdownsMenu(){
-  document.querySelectorAll('.nav-cat.open').forEach(c=>c.classList.remove('open'));
-}
 function fecharMenuMobile(){
   const menu=document.getElementById('nav-menu');
   const ham=document.getElementById('nav-hamburger');
@@ -5257,7 +5260,7 @@ function definirMenuRecolhido_(recolhido){
 // Breadcrumb "Grupo › Página" na faixa do Voltar. Drill-down (Detalhamento do
 // Projeto) herda o grupo da página de origem.
 function atualizarBreadcrumb_(name){
-  const el=document.getElementById('nav-breadcrumb'); if(!el) return;
+  const sec=document.getElementById('page-'+name); if(!sec) return;
   let tab=document.querySelector('.nav-tab[data-page="'+name+'"]');
   let grupo='', pagina=PAGE_LABELS[name]||'';
   if(tab && tab.closest('.nav-cat')){ grupo=tab.closest('.nav-cat').querySelector('.nav-cat-lbl').textContent; }
@@ -5266,8 +5269,49 @@ function atualizarBreadcrumb_(name){
     const t2=origem&&document.querySelector('.nav-tab[data-page="'+origem+'"]');
     if(t2&&t2.closest('.nav-cat')) grupo=t2.closest('.nav-cat').querySelector('.nav-cat-lbl').textContent;
   }
-  el.innerHTML=(grupo?grupo+' › ':'')+'<b>'+pagina+'</b>';
+  const chev=' <i class="ti ti-chevron-right"></i> ';
+  sec.querySelectorAll('.hd-bc').forEach(el=>{ el.innerHTML=(grupo?grupo+chev:'')+'<b>'+pagina+'</b>'; });
 }
+// v22.6: cabeçalho padrão de TODAS as páginas (Variação 1E). Monta o bloco a partir do
+// título/descrição/ações que cada página já tinha — os elementos com id (botões, abas)
+// são MOVIDOS, não recriados, então seus handlers continuam valendo.
+const HD_ICONES={cliente:'briefcase',calendario:'calendar',portfolioedit:'edit',pessoasadmin:'users',relatorioprojetos:'report',manutencao:'tool',feriados:'calendar-event',avisos:'speakerphone',notificacoes:'mail',inteligencia:'gauge',pessoa:'user-circle',statusreport:'clipboard-check',statusreportpainel:'layout-dashboard',horasapontadas:'clock',analisehoras:'chart-bar',comparativohoras:'chart-line',wiki:'book',logalteracoes:'history',permissoes:'lock',andamento:'progress',topexec:'trophy',pend:'checklist',equipehoras:'clock-hour-4',lider:'user-star',gerente:'briefcase-2',equipe:'users-group',futuristic:'command',projdetail:'file-description'};
+function montarCabecalhos_(){
+  document.querySelectorAll('#main-shell section.page').forEach(sec=>{
+    if(sec.querySelector(':scope>.hd')) return;
+    const name=sec.id.replace(/^page-/,'');
+    let titulo=PAGE_LABELS[name]||name, desc='', acoes=[], voltarProj=null, extra=null;
+    const eq=sec.querySelector(':scope>.eq-head');
+    const ph=sec.querySelector(':scope>.page-header')||(eq&&eq.querySelector('.page-header'));
+    const fh=sec.querySelector('.fe-head');
+    if(ph){
+      const h1=ph.querySelector('h1'), p=ph.querySelector('p');
+      if(h1) titulo=h1.textContent.trim(); if(p) desc=p.textContent.trim();
+      ph.querySelectorAll('button').forEach(b=>{ if(b.id==='proj-voltar') voltarProj=b; else acoes.push(b); });
+      if(eq){ const se=eq.querySelector('.eq-search'); if(se) acoes.push(se); }
+    } else if(fh){
+      const h2=fh.querySelector('h2'), p=fh.querySelector('p');
+      if(h2) titulo=h2.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim(); if(p) desc=p.textContent.trim();
+    } else if(name==='futuristic'){ desc='Visão executiva do portfólio: indicadores, riscos e prioridades.'; }
+    const hd=document.createElement('div'); hd.className='hd';
+    const top=document.createElement('div'); top.className='hd-top';
+    if(voltarProj){ voltarProj.className='bk'; voltarProj.removeAttribute('style'); top.appendChild(voltarProj); }
+    else { const b=document.createElement('button'); b.type='button'; b.className='bk hd-back'; b.innerHTML='<i class="ti ti-arrow-left"></i>Voltar'; top.appendChild(b); }
+    const bc=document.createElement('div'); bc.className='hd-bc'; top.appendChild(bc);
+    const main=document.createElement('div'); main.className='hd-main';
+    main.innerHTML='<div class="hd-ico"><i class="ti ti-'+(HD_ICONES[name]||'layout')+'"></i></div><div class="hd-tt"><h1></h1><p></p></div>';
+    main.querySelector('h1').textContent=titulo; const pp=main.querySelector('p'); if(desc) pp.textContent=desc; else pp.remove();
+    if(acoes.length){ const a=document.createElement('div'); a.className='hd-acts'; acoes.forEach(b=>{ const ic={'pd-editar-btn':['pencil','Editar'],'pd-historico-sr-btn':['history','Histórico de Status Reports'],'pd-export-pdf':['file-download','Exportar PDF'],'cal-export':['download','Exportar Excel']}[b.id]; if(ic) b.innerHTML='<i class="ti ti-'+ic[0]+'"></i> '+ic[1]; if(b.id==='pd-editar-btn') b.style.cssText='display:none'; else if(b.tagName==='BUTTON') b.removeAttribute('style'); a.appendChild(b); }); main.appendChild(a); }
+    hd.appendChild(top); hd.appendChild(main);
+    const tabs=sec.querySelector('#pa-tabs, #nt-tabs, #page-avisos .av-tabs')||(name==='avisos'?sec.querySelector('.av-tabs'):null);
+    if(tabs){ const w=document.createElement('div'); w.className='hd-tabs'; w.appendChild(tabs); tabs.style.margin='0'; hd.appendChild(w); }
+    if(ph) { if(eq) eq.remove(); else ph.remove(); }
+    if(fh) fh.remove();
+    sec.insertBefore(hd,sec.firstChild);
+  });
+  document.querySelectorAll('.hd-back').forEach(b=>{ b.addEventListener('click',voltarPaginaAnterior); });
+}
+montarCabecalhos_(); // as seções já existem aqui (script após o markup); idempotente
 function initNav(){
   // Cada botão de página continua chamando goToPage() exatamente como antes —
   // só adicionamos o fechamento do dropdown/menu mobile após a navegação.
@@ -5279,8 +5323,6 @@ function initNav(){
   });
   // Botão global "← Voltar" — presente em todas as páginas (ver goToPage()),
   // desfaz a navegação um passo por vez, com fallback para o Portfólio.
-  const globalBack=document.getElementById('global-voltar-btn');
-  if(globalBack) globalBack.addEventListener('click', voltarPaginaAnterior);
   // Abre/fecha o dropdown de cada categoria ao clicar no gatilho
   document.querySelectorAll('.nav-cat-trigger').forEach(trigger=>{
     trigger.addEventListener('click',(e)=>{
@@ -5396,7 +5438,6 @@ function initPeriodSeg(segId,deId,ateId,cb){
 }
 function getDateRange(deId,ateId){const d=document.getElementById(deId).value;const a=document.getElementById(ateId).value;return[d||'',a||''];}
 function inRange(dateIso,de,ate){if(!dateIso)return false;const d=String(dateIso).slice(0,10);/* v18.4: compara só o DIA — data final inclui registros com horário */ if(de&&d<de)return false;if(ate&&d>ate)return false;return true;}
-function sumByDateRange(dayDict,de,ate){let total=0;for(const[d,v] of Object.entries(dayDict)){if(d==='sem-data')continue;if(inRange(d,de,ate))total+=v;}return total;}
 function bucketByMonth(dayDict,de,ate){const buckets={};for(const[d,v] of Object.entries(dayDict)){if(d==='sem-data')continue;if(!inRange(d,de,ate))continue;const m=d.slice(0,7);buckets[m]=(buckets[m]||0)+v;}return buckets;}
 function getMondaySunday(date){const d=new Date(date);const day=d.getDay();const diffToMon=day===0?-6:1-day;const mon=new Date(d);mon.setDate(d.getDate()+diffToMon);const sun=new Date(mon);sun.setDate(mon.getDate()+6);const f=x=>dtIsoLocal_(x);return[f(mon),f(sun)];}
 
@@ -5471,6 +5512,10 @@ const PROJ_STATUS_MODOS=[{v:'todos',l:'Todos'},{v:'concluidos',l:'Concluídos'},
 const PROJ_STATUS_MODO_ATUAL={ia:'todos',pessoa:'naoConcluidos'};
 function projStatusModo_(chave){ return PROJ_STATUS_MODO_ATUAL[chave]||'todos'; }
 function projStatusRotulo_(modo){ const m=PROJ_STATUS_MODOS.find(x=>x.v===modo); return m?m.l:'Todos'; }
+// v22.5 — fonte única do prazo exibido: projeto com Data Entrega ou Concluído nunca é "atrasado"
+function pjEntregue_(p){ return !!p && (!!p.de || projetoConcluidoStatus_(p.st)); }
+function pjDd_(p){ if(!p||!p.dd) return p&&p.dd; return (pjEntregue_(p)&&/atras/i.test(String(p.dd)))?'Entregue':p.dd; }
+function pjAtrasado_(p){ return !!p && !pjEntregue_(p) && /atras/i.test(String(p.dd||'')); }
 function projetoConcluidoStatus_(st){ return peNormalizarHeader(st)==='concluido'; }
 function projetoPassaFiltroStatus_(proj, modo){
   if(!modo || modo==='todos') return true;
@@ -5615,7 +5660,7 @@ function iaConstruirMapaNiveis_(valores){
 // aumenta o risco atual — mesmo que a entrega tenha sido "apertada" no
 // passado, isso não é mais uma pressão de prazo ativa hoje.
 function iaPrazoInfoProjeto_(proj){
-  if(proj.de) return { data:proj.de, diasRestantes:null, score:0, concluido:true, origem:'Data Entrega' };
+  if(pjEntregue_(proj)) return { data:proj.de||null, diasRestantes:null, score:0, concluido:true, origem:'Data Entrega' }; // v22.5: Concluído também conta como entregue
   const dataStr = proj.pea || proj.pei;
   if(!dataStr) return { data:null, diasRestantes:null, score:0, concluido:false, origem:null };
   const dataObj=parseBrDateLocal_(dataStr);
@@ -6243,11 +6288,6 @@ function daKpi_(v,l,x){ return '<div class="da-kpi"><b>'+v+'</b><span>'+l+'</spa
 // ============================================================
 const DA_TIPO_MOTIVO={conf:['Confirmado','da-crit'],est:['Estimativa','da-aten'],aus:['Informação ausente','da-ins']};
 function daCritChip_(n){ return n===3?'<span class="da-chip da-crit">🔴 Alta</span>':n===2?'<span class="da-chip da-aten">🟠 Média</span>':n===1?'<span class="da-chip da-ok">🟢 Baixa</span>':'<span class="da-chip da-ins">Não informada</span>'; }
-function daNvMinFam_(proj){ if(!proj||!proj.nv_min) return null; const i=daNvInfo_({nv:proj.nv_min}); return i.est==='ok'?i.fam:null; }
-// quem atende a exigência (área e/ou senioridade mínima) e tem folga para receber carga
-function daCompat_(todos,area,fam,folga){
-  return todos.filter(x=>!x.c.insuf&&(!area||daN_(x.p.area)===daN_(area))&&(fam===null||(daNv_(x.p)!==null&&daNv_(x.p)>=fam))&&x.c.free>=folga);
-}
 const daLivreUtil_=x=>Math.max(0,Math.min(x.c.free,x.c.cap*DA_PARAM.utilMaxRealoc/100-x.c.pl));
 const daMotivoChip_=k=>'<span class="da-pill" style="background:'+(k==='conf'?'#fee2e2;color:#991b1b':k==='est'?'#fef3c7;color:#92400e':'#e2e8f0;color:#334155')+'">'+DA_TIPO_MOTIVO[k][0]+'</span>';
 
@@ -6538,7 +6578,7 @@ function daVInd_(f,d){
   if(!x) x=todos[0]||lista[0]; if(!x) return '';
   DA.sel=daId_(x.p);
   const r=daAvaliar_(x,d,H), c=x.c, b=x.b;
-  const apH=daApont_(b,H), capIni=(DA.perC&&DA.perC.H===H)?DA.perC.ini:daIsoLocal_(-(H-1)), capFim=(DA.perC&&DA.perC.H===H)?DA.perC.fim:daIsoLocal_(0), capP0=capIntervalo_(b.p,capIni,capFim), capP=capP0===null?c.cap*H/7:capP0; // v21.6: jornada = carga diária × dias úteis da pessoa no mesmo período do apontado
+  const apH=daApont_(b,H), capIni=(DA.perC&&DA.perC.H===H)?DA.perC.ini:daIsoLocal_(-(H-1)), capFim=(DA.perC&&DA.perC.H===H)?DA.perC.fim:daIsoLocal_(0), capHoje=daIsoLocal_(0), capFimF=capFim>=capHoje?daIsoLocal_(-1):capFim, capP0=capIntervalo_(b.p,capIni,capFimF), capP=capP0===null?c.cap*H/7:capP0, apF=(PM&&PM[b.ek])?Object.entries(PM[b.ek]).filter(([d])=>d!=='sem-data'&&d>=capIni&&d<=capFimF).reduce((t,[,v])=>t+((v&&v[0])||0),0):apH; // v21.6: jornada = carga diária × dias úteis da pessoa no mesmo período do apontado
   const wk=[1,2,3,4].map(w=>b.rows.reduce((s,rr)=>s+rr.cAte(7*w)-(w>1?rr.cAte(7*(w-1)):0),0));
   const rf=daReforco_(x,H), sd=c.util>DA_PARAM.pressao.aten?daSaida_(x):null;
   return '<div class="card"><div class="da-top"><div>'+daAv_(x.p.a)+'<b style="font-size:16px">'+daE_(x.p.a)+'</b> '+daChip_(c.lvl)+capSelo_(capPessoa_(x.p))+'<div class="da-note">'+daE_(x.p.cargo||'sem cargo')+' · '+daE_(x.p.area||'sem área')+' · Senioridade: '+daNvRotulo_(x.p)+'</div></div><div><select data-dasel="ind">'+lista.map(o=>daOpt_(daId_(o.p),o.p.a,daId_(x.p))).join('')+'</select> <button class="da-btn p" data-da="cmp|'+daId_(x.p)+'">Comparar</button> <button class="da-btn p" data-da="sim|'+daId_(x.p)+'">Simular alocação</button> <button class="da-btn p" data-da="rel|'+daId_(x.p)+'">Sugerir realocação</button></div></div></div>'
@@ -6551,7 +6591,7 @@ function daVInd_(f,d){
   +'<div class="card"><div class="card-title"><h3>Aderência à demanda</h3></div><div class="da-big">'+(r.ad.score===null?'n/d':r.ad.score+'<span class="da-note"> / 100</span>')+'</div><div class="da-why"><b>'+daE_(r.ver)+'</b>'+(r.score!=null?' · nota final '+r.score:'')+'<ul>'+daLi_(r.ad.ex)+'<li>Capacidade: '+(c.insuf?'dados insuficientes':fHM_(c.free)+' livres/sem para '+d.h+'h pedidas — '+(c.free>=d.h?'<span class="da-pos">cabe</span>':'<span class="da-neg">não cabe integralmente</span>'))+'</li>'+(c.insuf?'':'<li>Com a demanda: utilização '+Math.round(r.cDep.util)+'% (risco de alocação <b>'+(r.risco||'—')+'</b>)</li>')+'</ul>'+daFaltHtml_(r.ad.falt)+'</div></div>'
   +'<div class="card"><div class="card-title"><h3>Pressão de trabalho</h3></div><div class="da-why"><b>'+(c.lvl<0?'Dados insuficientes para avaliar':DA_LV[c.lvl])+'</b><ul>'+c.why.map(w=>'<li>'+daE_(w)+'</li>').join('')+'</ul></div>'+(b.cov!==null?'<div class="da-note" style="margin-top:6px">Cobertura de horas estimadas: '+b.cov+'% das tarefas abertas.</div>':'')+'</div>'
   +'<div class="card"><div class="card-title"><h3>Disponibilidade</h3><span class="sub">teórica ≠ planejada ≠ confirmada</span></div><div class="da-row"><span>Capacidade teórica ('+H+' dias)</span><b>'+fHM_(c.cap*H/7)+'</b></div><div class="da-row"><span>Horas planejadas restantes (tarefas abertas)</span><b>'+(c.insuf?'—':fHM_(c.pl*H/7)+'')+'</b></div><div class="da-row"><span>Horas já executadas (últimos '+H+' dias)</span><b>'+(apH===null?'—':fHM_(apH)+'')+'</b></div><div class="da-row"><span>Total histórico apontado (referência)</span><b>'+fHM_(b.horasApontadas)+'</b></div><div class="da-row"><span>Capacidade estimada restante</span><b>'+(c.insuf?'—':fHM_(Math.max(0,c.free)*H/7)+'')+'</b></div><div class="da-row"><span>Disponibilidade confirmada</span><b>não confirmada</b></div><div class="da-note">Horas apontadas são passado, não carga futura. O restante é uma <b>estimativa</b> (feriados e ausências ainda não entram); só o gestor confirma a disponibilidade.</div></div>'
-  +'<div class="card"><div class="card-title"><h3>Apontado × jornada de referência</h3><span class="sub">últimos '+H+' dias</span></div>'+(apH===null?'<div class="da-note">Apontamento diário indisponível.</div>':'<div class="da-row"><span>Apontado</span><b>'+fHM_(apH)+'</b></div><div class="da-row"><span>Jornada de referência (carga diária × dias úteis)</span><b>'+fHM_(capP)+'</b></div>'+daBar_(apH/capP*100)+'<div class="da-note" style="margin-top:4px">'+Math.round(apH/capP*100)+'% da jornada · diferença '+(apH-capP>=0?'+':'−')+fHM_(Math.abs(apH-capP))+' · feriados e ausências não são descontados</div>')+'</div>'
+  +'<div class="card"><div class="card-title"><h3>Apontado × jornada de referência</h3><span class="sub">últimos '+H+' dias</span></div>'+(apH===null?'<div class="da-note">Apontamento diário indisponível.</div>':'<div class="da-row"><span>Apontado (dias fechados)</span><b>'+fHM_(apF)+'</b></div><div class="da-row"><span>Jornada de referência (carga diária × dias úteis fechados)</span><b>'+fHM_(capP)+'</b></div>'+(capP>0?daBar_(apF/capP*100)+'<div class="da-note" style="margin-top:4px">'+Math.round(apF/capP*100)+'% da jornada · diferença '+(apF-capP>=0?'+':'−')+fHM_(Math.abs(apF-capP))+' · feriados e ausências não são descontados':'<div class="da-note" style="margin-top:4px">Em andamento: ainda sem dia útil fechado no período')+(capFim>=capHoje?' · hoje em aberto não entra ('+fHM_(Math.max(0,apH-apF))+' apontadas hoje)':'')+'</div>')+'</div>'
   +'<div class="card"><div class="card-title"><h3>Demandas compatíveis com o perfil</h3></div>'+daCompatPerfilHtml_(x,H,rf)+'</div>'
   +'<div class="card"><div class="card-title"><h3>Realocação — resumo</h3></div>'
   +(sd?(sd.lista.length?'<div>Pessoa acima de '+DA_PARAM.pressao.aten+'%: sugere-se liberar horas de <b>'+daE_(sd.lista[0].r.proj.pj)+'</b>.</div>':'<div class="da-note">Sem opção segura de liberação.</div>')
@@ -6786,7 +6826,6 @@ function ocJanelaPeriodo_(dias){ const h=hojeISO_(); return {ini:h,fim:ocAddDias
 function ocJanelaCustom_(de,ate){ const h=hojeISO_(); let a=de||ate, b=ate||de; if(!a||!b) return ocJanelaPeriodo_(30); if(b<a){ const t=a; a=b; b=t; }
   if(b<h) return {ini:h,fim:h,antes:true}; return {ini:a<h?h:a,fim:b,recortado:a<h}; }
 function ocDadosCarga_(p){ return (PCARGA&&PCARGA[(p.email||'').toLowerCase()])||null; }
-function iaOcBase_(p){ return ocDadosCarga_(p); }
 function iaOcDias_(F,PER){ // janela do período selecionado em Carga e Risco
   if(PER&&PER.custom) return ocJanelaCustom_(F.de,F.ate);
   return ocJanelaPeriodo_(PER&&PER.N?PER.N:30); // "Todo o período" = 30 dias
@@ -7069,6 +7108,8 @@ let PE_MODO='lista'; // 'lista' | 'form'
 
 function initPortfolioEdit(){
   PE_MODO='lista';
+  if(PE_ABRIR_DIRETO){ const a=PE_ABRIR_DIRETO; PE_ABRIR_DIRETO=null; carregarProjetoParaEdicao(a.pj,a.cl); return; } // v22.4: veio do botão Editar
+  PE_VIA_DETALHE=null;
   carregarListaPortfolio();
 }
 function peFeedback(msg,ok){
@@ -7452,7 +7493,8 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
   if(secoes['Outras Informações'].length) secs.push({id:'pe-s-out',t:'Outras Informações',m:'Outras Informações',sm:'Observações',d:'Notas operacionais, premissas contratuais e observações.',b:gridHtml_(secoes['Outras Informações'])});
 
   const stCls=/conclu/i.test(hv('st'))?'ok':(/risco|paus|atras/i.test(hv('st'))?'wa':'ok');
-  let h='<div class="pe-crumb"><button type="button" class="filter-clear" id="pe-voltar-btn">← Voltar para a lista</button><span>Administração</span><span>›</span><span>Edição do Portfólio</span><span>›</span><b id="pe-h-bc">'+feEsc_(nomeProjeto)+(cliente?' ('+feEsc_(cliente)+')':'')+'</b></div>';
+  const peViaDet=!!PE_VIA_DETALHE, peAdm=peEhAdminReal_();
+  let h='<div class="pe-crumb"><button type="button" class="filter-clear" id="pe-voltar-btn">'+(peViaDet?'← Voltar ao detalhe do projeto':'← Voltar para a lista')+'</button>'+(peViaDet?'<span>Detalhamento</span><span>›</span><span>Editar projeto</span>':'<span>Administração</span><span>›</span><span>Edição do Portfólio</span>')+'<span>›</span><b id="pe-h-bc">'+feEsc_(nomeProjeto)+(cliente?' ('+feEsc_(cliente)+')':'')+'</b></div>';
   h+='<section class="pe-hero"><div class="pe-hl"><div class="pe-ini"><span id="pe-h-ini">'+feEsc_((nomeProjeto||'?').slice(0,3).toUpperCase())+'</span><small id="pe-h-tipo">'+feEsc_(hv('tipo'))+'</small></div><div>'+
     '<h2><span id="pe-h-pj">'+feEsc_(nomeProjeto)+'</span>'+(cliente?' <span class="pe-hc">· Cliente: <b id="pe-h-cli">'+feEsc_(cliente)+'</b></span>':'')+'</h2>'+
     '<div class="pe-meta">GP: <b id="pe-h-gp">'+(feEsc_(hv('gp'))||'—')+'</b> · SM: <b id="pe-h-sm">'+(feEsc_(hv('sm'))||'—')+'</b> · Líder: <b id="pe-h-lider">'+(feEsc_(hv('lider'))||'—')+'</b></div>'+
@@ -7461,13 +7503,13 @@ function renderFormularioPortfolioEdit(nomeProjeto, campos, cliente){
   h+='<div class="pe-grid"><aside class="pe-step"><h6><span>Estrutura do projeto</span><span>'+secs.length+' blocos</span></h6><nav id="pe-stepper">'+
     secs.map((x,k)=>'<a href="#" data-pe-go="'+x.id+'" class="'+(k===0?'on':'')+'"><i>'+(k+1)+'</i><div><b>'+x.m+'</b><small>'+x.sm+'</small></div></a>').join('')+'</nav></aside><div class="pe-main">'+
     secs.map((x,k)=>'<section class="pe-sec'+(x.req?' pe-req-sec':'')+'" id="'+x.id+'"'+(x.req?'':'')+'><div class="pe-sh"><div><span class="pe-num">'+(k+1)+'</span><div><h3>'+x.t+'</h3><p>'+x.d+'</p></div></div>'+(x.tag?'<span class="pe-tag">'+x.tag+'</span>':'')+'</div>'+x.b+'</section>').join('')+'</div></div>';
-  h+=uxBarHtml_('pe','<button type="button" class="sr-btn" id="pe-btn-excluir" style="border-color:var(--st-bloqueado);color:var(--st-bloqueado)">🗑️ Excluir Projeto</button>'+
+  h+=uxBarHtml_('pe',(peAdm?'<button type="button" class="sr-btn" id="pe-btn-excluir" style="border-color:var(--st-bloqueado);color:var(--st-bloqueado)">🗑️ Excluir Projeto</button>':'')+
     '<button type="button" class="sr-btn sr-btn-primary" id="pe-btn-salvar" disabled>💾 Salvar Alterações</button>');
 
   document.getElementById('pe-form-view').innerHTML=h;
-  document.getElementById('pe-voltar-btn').onclick=carregarListaPortfolio;
+  document.getElementById('pe-voltar-btn').onclick=peViaDet?peVoltarAoDetalhe_:carregarListaPortfolio;
   document.getElementById('pe-btn-salvar').onclick=salvarEdicaoPortfolio;
-  document.getElementById('pe-btn-excluir').onclick=excluirProjetoAtual;
+  { const bx=document.getElementById('pe-btn-excluir'); if(bx) bx.onclick=excluirProjetoAtual; }
   uxTrack('pe',{el:k=>document.querySelector('#pe-form-view [data-pe-idx="'+k+'"]'),getState:()=>{ const o={}; document.querySelectorAll('#pe-form-view .pe-campo').forEach(el=>{ o[el.dataset.peIdx]=el.type==='checkbox'?!!el.checked:el.value; }); return o; },btnSalvar:'pe-btn-salvar'});
   uxLigar('pe',document.getElementById('pe-form-view'));
   document.querySelectorAll('[id^="pe-equipe-mostrar-mais-"]').forEach(btn=>{
@@ -7618,6 +7660,7 @@ async function peReqSalvar_(){
       if(PE_REQ.pj) PE_REQ.pj.reqs=r.reqs||[];
       PE_REQ.lista=(r.reqs||[]).map(x=>({id:x.id,area:x.area||'',cargo:x.cargo||'',nv:x.nv||'',qtd:x.qtd,conf:!!x.conf,origem:x.origem||'Cadastro'})); PE_REQ.erros={}; PE_REQ.avisos={};
       if(typeof DA!=='undefined'){ DA.memo=null; DA.memoPorH={}; }
+      if(PE_VIA_DETALHE) PE_VIA_DETALHE.salvou=true;
       peReqDesenhar_(); mostrarSalvoOk_('Requisitos de equipe.');
     }else{
       const er={}; ((r&&r.erros)||[]).forEach(x=>{ (er[x.i]=er[x.i]||{})[x.campo]=x.msg; }); PE_REQ.erros=er; peReqDesenhar_();
@@ -7647,7 +7690,7 @@ async function salvarEdicaoPortfolio(){
     const url=DASHBOARD_API_URL+sep+'token='+encodeURIComponent(AUTH_TOKEN)+'&action=savePortfolioProjeto&projeto='+encodeURIComponent(PE_ULTIMA_LEITURA.projeto)+'&cliente='+encodeURIComponent(PE_ULTIMA_LEITURA.cliente||'')+'&payload='+encodeURIComponent(JSON.stringify(payload));
     const r=await loadDataJSONPComRetry(url,1);
     if(r && r.ok){
-      mostrarSalvoOk_();
+      mostrarSalvoOk_(); if(PE_VIA_DETALHE) PE_VIA_DETALHE.salvou=true;
       (()=>{ const ic=PE_ULTIMA_LEITURA.campos.findIndex(c=>peNormalizarHeader(c.header)==='cliente'), ip=PE_ULTIMA_LEITURA.campos.findIndex(c=>peNormalizarHeader(c.header)==='projeto'); carregarProjetoParaEdicao(String(ip<0||valores[ip]==null?PE_ULTIMA_LEITURA.projeto:valores[ip]).trim(),String(ic<0||valores[ic]==null?'':valores[ic]).trim()); })(); // recarrega (usa cliente/projeto já salvos, caso tenham sido editados) pra refletir o que foi salvo de verdade
     }else{
       falhou=true; peFeedback((r&&r.message)||'Não foi possível salvar as alterações.',false);
@@ -8606,12 +8649,6 @@ function paCapDerivados_(cps,valores){
   if(ix.md>=0) valores[ix.md]=m?(m==='Part-time Hora'?'Variável':'Fixa'):'';
   if(ix.cp>=0){ const cd=ix.cd>=0?paCapNum_(valores[ix.cd]):null, pd=PA_CAP_MODELOS.find(x=>x[0]===m); valores[ix.cp]=(cd>0||cs>0||cm>0||(m!=='Part-time Hora'&&!!pd&&pd[3]>0))?'Sim':'Não'; }
 }
-function paJornadaTxt_(p){
-  if(!p.modelo||!p.capacidade_definida) return '<span class="cap-nd" title="Sem capacidade cadastrada: os indicadores de capacidade não calculam esta pessoa">⚠ Não definida</span>';
-  const mes=p.carga_mensal>0?p.carga_mensal:null, sem=p.carga_semanal>0?p.carga_semanal:null;
-  const nome={'CLT':'CLT','PJ Full Time':'PJ FT','Part-time Fixo':'Part-time','Part-time Hora':'P-time Hora'}[p.modelo]||p.modelo;
-  return '<span class="cap-ok" title="'+paEscHtml_(p.modelo+' · '+(mes?mes+' h/mês':'—')+' · '+(sem?sem+' h/sem':'—')+' · '+(p.carga_diaria>0?p.carga_diaria+' h/dia':'—'))+'">'+paEscHtml_(nome)+' · '+(mes?mes+'h':(sem?sem+'h/sem':'—'))+'</span>';
-}
 function paExportarPendenciasCap_(){
   const L=(PA_LISTA_CACHE||[]).filter(p=>peNormalizarHeader(p.status)!=='inativo'&&!(p.modelo&&p.capacidade_definida));
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
@@ -8942,7 +8979,7 @@ function renderCliente(){
   let h='<div class="proj-grid">';
   prj.forEach((p,i)=>{
     const pct=p.tar_total>0?Math.round(p.tar_conc/p.tar_total*100):0;
-    const at=p.dd&&String(p.dd).toLowerCase().includes('atraso');
+    const at=pjAtrasado_(p);
     const pctEst=p.horas_est>0?Math.round(p.horas_apo/p.horas_est*100):null;
     const stTop=Object.entries(p.tar_status||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
     const stH=stTop.map(([s,c])=>'<span class="status-pill" style="border-left:3px solid '+(STATUS_COLOR[s]||'#64748b')+'">'+s+' · '+c+'</span>').join('');
@@ -8954,7 +8991,7 @@ function renderCliente(){
       <div class="proj-card-meta">
         <span>👤 <strong>${personLinkHtml(p.gp)}</strong></span>
         <span>👥 <strong>${p.qe}</strong> pessoas</span>
-        ${p.dd?'<span style="color:'+(at?'var(--st-bloqueado)':'var(--text-faint)')+'">'+(at?'⚠':'📅')+' '+p.dd+'</span>':''}
+        ${pjDd_(p)?'<span style="color:'+(at?'var(--st-bloqueado)':'var(--text-faint)')+'">'+(at?'⚠':'📅')+' '+pjDd_(p)+'</span>':''}
       </div>
       ${ritmoBadgeHtml(p)?'<div style="margin-bottom:10px">'+ritmoBadgeHtml(p)+'</div>':''}
       <div class="proj-card-progress">
@@ -9985,6 +10022,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
     }
   });
   document.getElementById('pd-historico-sr-btn').onclick=()=>{ if(PD_CURRENT_PJ) abrirHistoricoStatusReportModal(PD_CURRENT_PJ); };
+  document.getElementById('pd-editar-btn').onclick=()=>{ // v22.4: Administrador, GP (E-mail GP) ou Líder do projeto — o servidor confere de novo a cada leitura/gravação
+    const p=D.pj.find(x=>x.pj===PD_CURRENT_PJ); if(!p) return;
+    PE_ABRIR_DIRETO={pj:p.pj,cl:p.cl||''}; PE_VIA_DETALHE={pj:p.pj,cl:p.cl||'',salvou:false};
+    goToPage('portfolioedit');
+  };
   document.getElementById('pd-export-pdf').onclick=()=>{ window.print(); };
   document.getElementById('sr-exec-export-pdf').onclick=exportarStatusReportPdf;
 });
@@ -10444,6 +10486,26 @@ function ultimoStatusReportDoProjeto(pjName){
   if(reports.length===0) return null;
   return reports.slice().sort((a,b)=>(b.semana_fim||'').localeCompare(a.semana_fim||''))[0];
 }
+// v22.4 — botão "Editar" do Detalhamento: Administrador sempre; GP (E-mail GP = e-mail logado) e Líder Responsável só no próprio projeto.
+// Em "Visualizar como" some. A proteção real é no servidor.
+let PE_ABRIR_DIRETO=null, PE_VIA_DETALHE=null;
+function peEhAdminReal_(){ const w=document.getElementById('viewas-wrap'); return !!w && w.style.display!=='none'; }
+function pdPodeEditar_(p){
+  if(VIEW_AS_STATE) return false;
+  if(peEhAdminReal_()) return true;
+  const em=String(CURRENT_USER_EMAIL||'').trim().toLowerCase();
+  if(em && String(p.gp_email||'').trim().toLowerCase()===em) return true;
+  const nomes=[CURRENT_USER_NOME], eu=(D.p||[]).find(x=>String(x.email||'').trim().toLowerCase()===em);
+  if(eu&&eu.nomeCompleto) nomes.push(eu.nomeCompleto);
+  const ld=peNormalizarHeader(p.lider);
+  return !!ld && nomes.some(n=>n && peNormalizarHeader(n)===ld);
+}
+function pdAtualizarBotaoEditar_(p){ const b=document.getElementById('pd-editar-btn'); if(b) b.style.display=pdPodeEditar_(p)?'':'none'; }
+async function peVoltarAoDetalhe_(){
+  const v=PE_VIA_DETALHE; PE_VIA_DETALHE=null; PE_ABRIR_DIRETO=null; if(!v) return;
+  if(v.salvou){ try{ await attemptLoadWithTokenClassico(AUTH_TOKEN); }catch(e){ console.warn(e); } } // recarrega os dados para o detalhe mostrar o que foi salvo
+  openProjDetail(v.pj);
+}
 function renderProjDetail(pjName){
   SORT_RERENDER['pd-semana']=()=>renderProjDetail(pjName);
   SORT_RERENDER['pd-bloqueadas']=()=>renderProjDetail(pjName);
@@ -10451,6 +10513,7 @@ function renderProjDetail(pjName){
   SORT_RERENDER['pd-faltando']=()=>renderProjDetail(pjName);
   const p = D.pj.find(x=>x.pj===pjName);
   if(!p){ document.getElementById('projdetail-content').innerHTML='<div class="empty-state"><p>Projeto não encontrado.</p></div>'; return; }
+  pdAtualizarBotaoEditar_(p);
   const ultimoSR=ultimoStatusReportDoProjeto(pjName);
 
   let tasks = PROJ_TASKS[pjName] || [];
@@ -10505,7 +10568,7 @@ function renderProjDetail(pjName){
 
   const pct = p.tar_total>0?Math.round(p.tar_conc/p.tar_total*100):0;
   const pctEst = p.horas_est>0?Math.round(p.horas_apo/p.horas_est*100):null;
-  const at = p.dd && String(p.dd).toLowerCase().includes('atraso');
+  const at = pjAtrasado_(p);
 
   let h = '';
 
@@ -10522,7 +10585,7 @@ function renderProjDetail(pjName){
   h += '<div class="pd-hero-resumo"><span class="pd-resumo-titulo">Resumo do Projeto</span><p>';
   h += 'O projeto <b>'+p.pj+'</b> ('+p.cl+') está <b>'+p.st+'</b>, com <b>'+pct+'%</b> das tarefas concluídas ('+p.tar_conc+' de '+p.tar_total+'). ';
   h += 'Gerenciado por <b>'+personLinkHtml(p.gp)+'</b>, com equipe de <b>'+p.qe+'</b> pessoas. ';
-  if(p.dd) h += 'Prazo: <b style="color:'+(at?'var(--st-bloqueado)':'inherit')+'">'+p.dd+'</b>. ';
+  if(pjDd_(p)) h += 'Prazo: <b style="color:'+(at?'var(--st-bloqueado)':'inherit')+'">'+pjDd_(p)+'</b>. ';
   if(pctEst!=null) h += 'Consumo de horas: <b>'+pctEst+'%</b> do estimado ('+fH(p.horas_apo)+' de '+fH(p.horas_est)+'). ';
   if(bloqueadas.length>0) h += '<b style="color:var(--st-bloqueado)">'+bloqueadas.length+' tarefa(s) bloqueada(s)</b>. ';
   if(atrasadas.length>0) h += '<b style="color:var(--st-bloqueado)">'+atrasadas.length+' tarefa(s) atrasada(s)</b>. ';
@@ -10544,7 +10607,7 @@ function renderProjDetail(pjName){
 
   // 5 KPIs principais
   h += '<div class="grid grid-kpi" style="margin-bottom:16px">';
-  h += kpiHtml({label:'Prazo',value:(p.dd||'—'),icon:'calendario',bg:at?'#fef2f2':'#eff6ff',color:at?'#dc2626':'var(--primary)',valueColor:(at?'var(--st-bloqueado)':'var(--primary)'),foot:(p.dias_planejados!=null?p.dias_planejados+' dias planejados':'')});
+  h += kpiHtml({label:'Prazo',value:(pjDd_(p)||'—'),icon:'calendario',bg:at?'#fef2f2':'#eff6ff',color:at?'#dc2626':'var(--primary)',valueColor:(at?'var(--st-bloqueado)':'var(--primary)'),foot:(p.dias_planejados!=null?p.dias_planejados+' dias planejados':'')});
   h += kpiHtml({label:'Horas Previstas',value:fH(p.horas_est),icon:'horas',bg:'#f0fdfa',color:'#0f766e',foot:'planejado'});
   h += kpiHtml({label:'Horas Realizadas',value:fH(p.horas_apo),icon:'horas',bg:'#eef2ff',color:'#4f46e5',valueColor:'var(--primary)',foot:(pctEst!=null?pctEst+'% do total':'')});
   h += kpiHtml({label:'% Conclusão',value:pctBloco+'%',icon:'check',bg:'#f0fdf4',color:'#16a34a',valueColor:'#16a34a',foot:'de '+tasksStatusBloco.length+' tarefas'});
@@ -10978,7 +11041,6 @@ const CC={dados:null,seq:0,crit:'',iniciado:false,tab:'ativos'};
 function ccE(v){return paEscHtml_(v);}
 function ccData(iso){ if(!iso) return '—'; const p=String(iso).slice(0,10).split('-'); return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:ccE(iso); }
 function ccN(v){ return (+v||0).toLocaleString('pt-BR',{maximumFractionDigits:1}); }
-function ccPct(v){ return v==null?'—':v+'%'; }
 function ccVa_(){ return (VIEW_AS_STATE&&VIEW_AS_STATE.email)||''; }
 function ccUrl_(action,extra){
   const g=id=>(document.getElementById(id)||{}).value||'';
@@ -11201,7 +11263,7 @@ function renderLider(){
   let h='<div class="proj-grid">';
   prj.forEach(p=>{
     const pct=p.tar_total>0?Math.round(p.tar_conc/p.tar_total*100):0;
-    const at=p.dd&&String(p.dd).toLowerCase().includes('atraso');
+    const at=pjAtrasado_(p);
     const pctEst=p.horas_est>0?Math.round(p.horas_apo/p.horas_est*100):null;
     const stTop=Object.entries(p.tar_status||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
     const stH=stTop.map(([s,c])=>'<span class="status-pill" style="border-left:3px solid '+(STATUS_COLOR[s]||'#64748b')+'">'+s+' · '+c+'</span>').join('');
@@ -11214,7 +11276,7 @@ function renderLider(){
       <div class="proj-card-meta">
         <span>🏢 <strong>${p.cl}</strong></span>
         <span>👥 <strong>${p.qe}</strong> pessoas</span>
-        ${p.dd?'<span style="color:'+(at?'var(--st-bloqueado)':'var(--text-faint)')+'">'+(at?'⚠':'📅')+' '+p.dd+'</span>':''}
+        ${pjDd_(p)?'<span style="color:'+(at?'var(--st-bloqueado)':'var(--text-faint)')+'">'+(at?'⚠':'📅')+' '+pjDd_(p)+'</span>':''}
       </div>
       ${ritmoBadgeHtml(p)?'<div style="margin-bottom:10px">'+ritmoBadgeHtml(p)+'</div>':''}
       <div class="proj-card-progress">
@@ -11285,7 +11347,7 @@ function renderGerente(){
 
   let tT=0,tC=0,tEst=0,tApo=0;
   const clientesSet=new Set(); const equipeSet=new Set(); let atrasados=0;
-  prj.forEach(p=>{tT+=p.tar_total;tC+=p.tar_conc;tEst+=p.horas_est;tApo+=p.horas_apo;clientesSet.add(p.cl);(p.eq||[]).forEach(m=>equipeSet.add(m));if(p.dd&&String(p.dd).toLowerCase().includes('atraso'))atrasados++;});
+  prj.forEach(p=>{tT+=p.tar_total;tC+=p.tar_conc;tEst+=p.horas_est;tApo+=p.horas_apo;clientesSet.add(p.cl);(p.eq||[]).forEach(m=>equipeSet.add(m));if(pjAtrasado_(p))atrasados++;});
 
   document.getElementById('kpi-gerente').innerHTML=
     kpiHtml({label:'Projetos',value:prj.length,icon:'projetos',bg:'#eff6ff',color:'#2563eb',foot:clientesSet.size+' cliente(s)'})+
@@ -11298,7 +11360,7 @@ function renderGerente(){
   let h='<div class="proj-grid">';
   prj.forEach(p=>{
     const pct=p.tar_total>0?Math.round(p.tar_conc/p.tar_total*100):0;
-    const at=p.dd&&String(p.dd).toLowerCase().includes('atraso');
+    const at=pjAtrasado_(p);
     const pctEst=p.horas_est>0?Math.round(p.horas_apo/p.horas_est*100):null;
     const stTop=Object.entries(p.tar_status||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);
     const stH=stTop.map(([s,c])=>'<span class="status-pill" style="border-left:3px solid '+(STATUS_COLOR[s]||'#64748b')+'">'+s+' · '+c+'</span>').join('');
@@ -11311,7 +11373,7 @@ function renderGerente(){
       <div class="proj-card-meta">
         <span>🏢 <strong>${p.cl}</strong></span>
         <span>🧑‍💼 <strong>${personLinkHtml(p.lider)}</strong></span>
-        ${p.dd?'<span style="color:'+(at?'var(--st-bloqueado)':'var(--text-faint)')+'">'+(at?'⚠':'📅')+' '+p.dd+'</span>':''}
+        ${pjDd_(p)?'<span style="color:'+(at?'var(--st-bloqueado)':'var(--text-faint)')+'">'+(at?'⚠':'📅')+' '+pjDd_(p)+'</span>':''}
       </div>
       ${ritmoBadgeHtml(p)?'<div style="margin-bottom:10px">'+ritmoBadgeHtml(p)+'</div>':''}
       <div class="proj-card-progress">
@@ -11351,11 +11413,6 @@ function eqDias_(de,ate){
 }
 const EQ_OC_COR=['#2563eb','#16a34a','#ca8a04','#dc2626'];
 function eqOcKey_(o){ return o.nc?'nc':String(o.c); }
-function statusEquipe(r){
-  if(r.hExecutadoSemana!==null && r.hExecutadoSemana>r.capSem) return{key:'elevada',order:0,label:'Carga Elevada',icon:'🔴',color:'var(--st-bloqueado)',bg:'rgba(220,38,38,.12)'};
-  if(r.isOcioso) return{key:'baixa',order:2,label:'Baixa Utilização',icon:'⚪',color:'#b45309',bg:'rgba(245,158,11,.14)'};
-  return{key:'disponivel',order:1,label:'Disponível',icon:'🟢',color:'var(--st-feito)',bg:'rgba(22,163,74,.12)'};
-}
 function iniciais(nome){
   const partes=nome.trim().split(/\s+/);
   return ((partes[0]?.[0]||'')+(partes[partes.length-1]?.[0]||'')).toUpperCase();
@@ -12793,7 +12850,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v22.3', WIKI_DATA='02/12/2026';
+const WIKI_VER='v22.7', WIKI_DATA='07/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -12835,9 +12892,6 @@ WP('sis-arq','1.1','Arquitetura, componentes e integrações','Como o portal é 
   'Nos filtros Gestor e Head (Carga e Risco, Equipe, Comparativo e demais), a mesma pessoa nunca aparece duas vezes. O servidor compara os nomes sem diferenciar acento, maiúscula, espaço extra/duplo ou caractere invisível (“Antonio” = “Antônio”) e envia uma única grafia: a do cadastro (Assinatura ou Nome Completo em Pessoas_Area), quando existir; senão a mais frequente; em empate, a com acento. A planilha não é alterada.',
   '<code>canonizarNomesGestorHead_</code> e <code>nomesGestorHeadDiagnostico()</code> (<code>AppsScript_Code.gs</code>).','Pessoas_Area (colunas Gestor e Head).',
   'Rodar <code>nomesGestorHeadDiagnostico()</code> (manual, só leitura) gera a aba <b>Nomes_Duplicados_Diagnostico</b> com a grafia adotada, as grafias encontradas (espaços e caracteres invisíveis aparecem marcados) e as linhas de Pessoas_Area a corrigir na origem.','—','Filtros Gestor/Head.','Cadastrar o mesmo gestor com e sem acento e conferir que o filtro mostra um único nome.','Exige republicar o Apps Script.'),
- WR('SIS-013','Rotina de conversão de datas (administrativa)','ok','Arquitetura','Funções do Apps Script executadas <b>manualmente</b> (nunca automáticas) para levar as colunas de data dos dados do sistema ao padrão <a data-w="TRANS-025">TRANS-025</a>. Converte só abas do sistema; abas de conector (Portifolio, Tarefas, Horas) e <code>Notif_*</code> entram no diagnóstico, mas não são alteradas.','<code>AppsScript_Code.gs</code>: <code>datasDiagnostico</code>, <code>datasSimular</code>, <code>datasAutorizarConversao</code>, <code>datasConverter</code>, <code>datasValidar</code>, <code>datasRestaurarBackup</code>.','Abas: Avisos, Avisos_Leituras, Zoho_Sync_Log, Zoho_Sync_Pendencias, Log_Alteracoes, Feriados, Permissoes_Excecoes, Status_Report, Status_Report_Cronograma, Portifolio_Requisitos. Relatórios em <code>Conversao_Datas_Relatorio</code> e <code>Conversao_Datas_Log</code>; backups ocultos <code>BKP_Datas_*</code>.',
-  '1) <code>datasDiagnostico()</code> lê todas as abas (só leitura): coluna, tipo (nativa/ISO/BR), formato, contagens e fusos; 2) <code>datasSimular()</code> mostra, por coluna, quantos mudam, exemplos original → esperado e o que não converte; 3) <code>datasAutorizarConversao()</code> (vale 24 h e exige simulação); 4) <code>datasConverter()</code> faz o backup das abas afetadas, converte em blocos, formata as colunas e valida; 5) <code>datasValidar()</code>; recuperação: <code>datasRestaurarBackup(\'Aba\')</code>.',
-  'Idempotente (reexecutar não altera o que já é data nativa); para antes de ~4,5 min e continua na próxima execução; erro em um registro não interrompe os demais; cada célula convertida ou ignorada é registrada no log; valores americanos (mm/dd/aaaa), anos de 2 dígitos e inválidos NÃO são alterados e aparecem na simulação; célula só com data em coluna de data e hora continua só com data; os <b>segundos originais são preservados</b> no valor gravado (a precisão não se perde) e apenas a exibição os oculta; <code>Pessoas_Area</code> (Data de entrada, Data Distrato, último acesso) recebe só o formato padrão, sem mudar valores.','Colunas de data das abas listadas.','Rodar a simulação e conferir o relatório antes de autorizar; após converter, “ainda a converter” deve ser 0.','Antes de converter: ajustar o fuso do projeto Apps Script e da planilha para America/Sao_Paulo. Após publicar nova versão do back, a sincronização de Avisos/Zoho já grava data nativa.'),
  WR('SIS-011','Dependências e integrações externas','ok','Arquitetura',
   'Google Identity (login e <code>tokeninfo</code>), BrasilAPI (feriados nacionais), MailApp (e-mail “Novo Contratado”), CacheService, LockService e Script Properties (Modo Manutenção). No navegador: Chart.js e ExcelJS (carregado sob demanda).',
   '<code>verifyGoogleToken_</code>, <code>buscarFeriadosNacionaisBrasilApi_</code>, <code>enviarEmailNovoContratado_</code>, <code>calCarregarExcelJS_</code>.','—','—','—','Login, Feriados, Pessoas e Perfis, exportações.','—','A lista completa de bibliotecas carregadas por CDN não foi inventariada nesta revisão.')],
@@ -12941,7 +12995,7 @@ WP('port-cadastro','1.3','Cadastro, edição e identificação de projetos','Com
  WR('PORT-002','Edição do Portfólio','ok','Portfólio',
   'Os campos do formulário são descobertos do cabeçalho real da aba (linha 1); não há lista fixa. Ao salvar, o servidor compara com a leitura original e recusa se a planilha mudou entretanto. Alterações campo a campo vão ao Log de Alterações. Layout (v20.7): resumo do projeto no topo (cliente, GP, SM, Líder, status, faturamento, membros alocados, vínculo Zoho e Prev. Entrega Atual, atualizados ao digitar), menu lateral fixo com as etapas (Identificação, Cronograma, Requisitos, Equipe por frente, Outras Informações e Zoho), seções numeradas e barra fixa com Excluir e Salvar. “Ver histórico de sincronização” só aparece quando o projeto tem histórico. Papéis de equipe sem frente conhecida ficam em “Gestão do Projeto”.',
   '<code>lerProjetoParaEdicao_</code>, <code>salvarProjetoPortfolio_</code>, <code>peReqSalvar_</code>.','Portifolio.',
-  'Criar acrescenta linha; excluir remove a linha da planilha (com registro no log). Só Administrador.',
+  'Criar acrescenta linha; excluir remove a linha da planilha (com registro no log). Só Administrador. Desde a v22.4, o GP do projeto (E-mail GP = e-mail logado) e o Líder Responsável editam o próprio projeto pelo botão Editar do Detalhamento: veem só o formulário daquele projeto, não criam nem excluem, não trocam GP/E-mail GP, e o servidor confere o direito a cada leitura e gravação.',
   'Mensagem “A planilha mudou desde que este projeto foi aberto para edição” quando há conflito.','Edição do Portfólio, todas as telas que leem o portfólio.','Abrir o mesmo projeto em duas abas e salvar nas duas.','A exclusão é física (linha apagada); não há lixeira.'),
  WR('PORT-003','Projetos fora de todas as análises','ok','Portfólio',
   'Projetos cujo nome contenha “backup”/“bkp” e projetos que contenham “da venda ao faturamento” (comparação normalizada, sem acento) são descartados de tarefas, horas apontadas e horas estimadas.',
@@ -12956,8 +13010,8 @@ WP('port-status','1.3','Status, datas, criticidade e complexidade','Significado 
   '<code>STATUS_ORDER</code> (front) e <code>ativos</code> em <code>buildDashboardData_</code>.','Portifolio.',
   '—','Na Decisão de Alocação “ativo” é outra definição: sem data de entrega, não pausado, não concluído e não cancelado (<code>daProjAtivo_</code>).','Indicadores, Alocação.','—','Existem duas definições de “ativo” em módulos diferentes; ver <a data-w="ALOC-020">ALOC-020</a>.'),
  WR('PORT-021','Datas do projeto','pa','Portfólio',
-  'Início (<code>di</code>), Previsão de Entrega Inicial (<code>pei</code>), Previsão Atual (<code>pea</code>) e Data de Entrega (<code>de</code>). O prazo exibido (<code>dd</code>) é um texto calculado, ex.: “Atraso 12d”.',
-  '<code>calcularPrazoTexto_</code>, <code>parseAtrasoDias</code>.','Portifolio.','—','Projeto pausado tem tratamento próprio de prazo.','Prazos, Ritmo, Calendário.','—','A regra completa de <code>calcularPrazoTexto_</code> não foi detalhada nesta revisão.'),
+  'Início (<code>di</code>), Previsão de Entrega Inicial (<code>pei</code>), Previsão Atual (<code>pea</code>) e Data de Entrega (<code>de</code>). O prazo exibido (<code>dd</code>) é um texto calculado, ex.: “Em atraso 12 dias”. Desde a v22.5, projeto com Data Entrega preenchida (qualquer formato) ou com status Concluído mostra “Entregue” e nunca entra em atraso, em nenhuma tela.',
+  '<code>calcularPrazoTexto_</code>, <code>parseAtrasoDias</code>.','Portifolio.','—','Projeto pausado tem tratamento próprio de prazo; projeto entregue (Data Entrega ou Concluído) nunca está atrasado.','Prazos, Ritmo, Calendário, Central de Comando.','Em Andamento com previsão vencida e sem Data Entrega.','—'),
  WR('PORT-022','Criticidade','ok','Portfólio',
   'A criticidade não está no Portifolio: vem do Status Report mais recente do projeto (maior <code>semana_fim</code>). Quem não tem Status Report fica sem criticidade.',
   '<code>calMontarCriticidade_</code> (front), coluna <code>criticidade</code> de Status_Report.','Status_Report.','—','—','Calendário de Projetos.','—','—'),
@@ -13226,10 +13280,10 @@ WP('ana-horas','1.8','Análise de Horas','Indicadores de menos horas, média men
   'Entram pessoas ativas com Participa_Analises diferente de Não (inclui Heads), com ou sem apontamento — quem não apontou aparece como “Sem apontamentos”. Pessoas inativas ou fora das análises ficam de fora (as horas de inativos são avisadas na tela). O nome é só Pessoas_Area.Assinatura; sem ela, “Nome não cadastrado” (com o e-mail ao lado).',
   '<code>ahNomeP_</code>.','Pessoas_Area.','—','Todas as abas da página.','Pessoa sem Assinatura e e-mail com horas fora do cadastro.','—'),
  WR('AH-003','Horas esperadas (referência)','ok','Horas',
-  'Referência = carga diária da pessoa (8h para CLT/PJ Full Time; padrão do modelo ou cadastro; 8h provisórias sem cadastro) × dias úteis no período. Dia útil exclui sábado, domingo e feriado que se aplica à localidade da pessoa (Nacional para todos; Estadual pela UF; Municipal pela cidade; sem Estado/Cidade só Nacional). O período é limitado por Data Entrada e Data Distrato. Férias, afastamentos e licenças não existem nos dados e não são descontados. Com filtro de projeto, cliente ou tipo a referência continua a jornada completa.',
+  'Referência = carga diária da pessoa (8h para CLT/PJ Full Time; padrão do modelo ou cadastro; 8h provisórias sem cadastro) × dias úteis no período. Dia útil exclui sábado, domingo e feriado que se aplica à localidade da pessoa (Nacional para todos; Estadual pela UF; Municipal pela cidade; sem Estado/Cidade só Nacional). O período é limitado por Data Entrada e Data Distrato. Desde a v22.7 só entram os dias já fechados (até ontem): o dia corrente em aberto não conta na referência nem no percentual. Férias, afastamentos e licenças não existem nos dados e não são descontados. Com filtro de projeto, cliente ou tipo a referência continua a jornada completa.',
   '<code>ahEsperadas_</code>, <code>ahDia_</code>.','Pessoas_Area (Data Entrada/Distrato, Estado, Cidade), Feriados.','—','Indicador 1.','Pessoa com entrada no meio do mês; feriado municipal.','Pessoas sem localidade usam só feriados nacionais.'),
  WR('AH-004','Menos horas apontadas e situação','ok','Horas',
-  'Compara horas apontadas (todas as válidas) com a referência: abaixo da referência &lt; 90%; dentro de 90% a 110%; acima &gt; 110%; “Sem apontamentos” (nenhum registro) e “Sem referência” (referência zero). Nunca é usado o termo “ocioso”. Ordenável por horas, % da referência e diferença; o clique abre os registros.',
+  'Compara horas apontadas (todas as válidas) com a referência: abaixo da referência &lt; 90%; dentro de 90% a 110%; acima &gt; 110%; “Sem apontamentos” (nenhum registro), “Em andamento” (período ainda sem dia fechado, ex.: segunda-feira ou dia 1º) e “Sem referência” (referência zero). Percentual e situação usam só as horas dos dias fechados; as de hoje aparecem em Apontadas. Nunca é usado o termo “ocioso”. Ordenável por horas, % da referência e diferença; o clique abre os registros.',
   '<code>ahTabMenos_</code>.','Tarefas_Horas_Apontadas.','—','Aba Pessoas com menos horas.','Pessoas com 0h, 48%, 93% e 104%.','Limiares 90%/110% são parâmetros desta página.'),
  WR('AH-005','Média mensal por pessoa','ok','Horas',
   'Média do mês = horas válidas do mês ÷ pessoas incluídas naquele mês (ativas, nas análises, dentro da janela entrada/distrato e dos filtros), com ou sem apontamento. A média só de quem apontou aparece à parte, com seu N. A média individual divide o total pelos meses em que a pessoa esteve incluída. Mês parcial (período iniciado no meio do mês ou mês atual) usa a janela do período.',
@@ -13436,6 +13490,10 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'07/12/2026',p:'Horas · Situação da Análise de Horas respeita o dia em aberto',desc:'A referência e a situação (abaixo / dentro / acima) passam a considerar só os dias já fechados, até ontem: o dia corrente não é cobrado. Períodos sem nenhum dia fechado (segunda-feira, dia 1º) mostram “Em andamento”. As horas de hoje aparecem em Apontadas, mas não entram no percentual. Novos períodos “Esta semana” e “Semana anterior”. O mesmo critério vale para o cartão “Apontado × jornada de referência” do Desempenho por Pessoa, nos KPIs, na ordenação e na exportação Excel.',m:'Decisão da Gestão de Projetos.',o:'Ajuste v22.7',ver:'v22.7',v:'Testado: segunda-feira (em andamento), quinta com 6h no dia aberto, mês atual, semana anterior e período passado inalterado; sem alteração no servidor.'},
+ {d:'07/12/2026',p:'Visual · Novo cabeçalho padrão em todas as telas',desc:'Todas as 28 telas passam a usar o mesmo cabeçalho (Variação 1E): linha de navegação em cima (Voltar + caminho) e, embaixo, ícone, título, descrição e as ações da própria página; abas internas (Pessoas e Perfis, Avisos, Notificações) ficam dentro do bloco. Substitui a faixa fixa de Voltar e os títulos antigos; menu e barra superior não mudam. Também foi removido o selo “Dados ao vivo (Google Sheets)” — o aviso de snapshot local continua aparecendo se faltar conexão.',m:'Padronização visual pedida pela Gestão de Projetos.',o:'Ajuste v22.6',ver:'v22.6',v:'Testado em navegador: as 28 telas montam o cabeçalho, botões e abas mantêm suas funções, modo claro e escuro; sem alteração de dados ou de regras.'},
+ {d:'07/12/2026',p:'Prazo · Projeto entregue nunca aparece como atrasado',desc:'Auditoria da regra de atraso: projeto com Data Entrega preenchida, ou com status Concluído, passa a mostrar “Entregue” e sai de todas as contagens e listas de atraso (cartões de projeto, Detalhamento, Visão Geral, Central de Comando, Top Executivo, Alertas, Risco de prazo e Decisão de Alocação). A Data Entrega em texto ISO (aaaa-mm-dd) vindo do Zoho agora é reconhecida; preenchida em formato desconhecido também conta como entregue. Limpeza de código na mesma versão: removidas 14 funções sem uso na tela (datas, jornada, equipe, dropdown) e, no servidor, a rotina de correção de formato da carga horária (capCorrigirFormatoColunas), toda a rotina administrativa de conversão de datas (datasDiagnostico, datasSimular, datasAutorizarConversao, datasConverter, datasValidar, datasRestaurarBackup e auxiliares) e duas funções sem chamada. Nenhuma tela ou ação ativa foi alterada.',m:'Decisão da Gestão de Projetos.',o:'Ajuste v22.5',ver:'v22.5',v:'Testado: prazo calculado para Concluído com/sem Data Entrega, datas dd/mm/aaaa, ISO e texto livre, Em Andamento vencido (continua atrasado) e Pausado; limpeza conferida por varredura de chamadas (nenhuma função removida era referenciada) e leitura de sintaxe dos dois arquivos; produção após publicar.'},
+ {d:'03/12/2026',p:'Detalhamento do Projeto · Botão Editar',desc:'O Detalhamento do Projeto ganhou o botão Editar, ao lado de Histórico de Status Reports. Aparece para o Administrador e, nos projetos próprios, para o GP (E-mail GP igual ao e-mail do login) e para o Líder Responsável. Abre o formulário da Edição do Portfólio só daquele projeto, com tudo que não é travado liberado (inclui equipe e requisitos de equipe). GP e Líder não criam nem excluem projetos e não trocam o GP/E-mail GP; os campos do Zoho continuam travados. O servidor confere o direito de edição a cada leitura e gravação, e o Log de Alterações registra quem editou.',m:'Decisão da Gestão de Projetos: GP e Líder Responsável editam seus projetos.',o:'Ajuste v22.4',ver:'v22.4',v:'Testado: regra de permissão (Admin, GP por e-mail, Líder por nome, terceiros bloqueados), travas de GP/E-mail GP e Excluir; produção após publicar.'},
  {d:'02/12/2026',p:'Portfólio · Datas de entrega do Zoho',desc:'Prev Entrega Inicial, Prev Entrega Atual e Data Entrega passam a vir do Zoho e ficam travadas na Edição do Portfólio (em projeto com ID). O campo Dias para Entrega é ignorado (some do formulário e nunca é alterado). O topo da Edição do Portfólio mostra quantos dias faltam para a entrega a partir da Prev. Entrega Atual e, sem ela, da Prev. Entrega Inicial. Corrigido também o recarregamento após salvar, que usava a posição das colunas.',m:'Decisão da Gestão de Projetos.',o:'Ajuste v22.3',ver:'v22.3',v:'Testado: cálculo de dias (futuro, hoje, atraso, só Inicial, sem data) e trava das 3 datas; produção após publicar.'},
  {d:'02/12/2026',p:'Portfólio · Correção da leitura do Portifolio',desc:'Correção da v22.1: as funções que leem o Portifolio por nome de coluna ficaram dentro de outra função e não eram encontradas (erro “pfLayout_ is not defined”, tela de Edição do Portfólio sem carregar). Passaram para o escopo global.',m:'Erro encontrado na publicação da v22.1.',o:'Correção v22.2',ver:'v22.2',v:'Validado pelo log de execução do Apps Script; funções conferidas no escopo global e sintaxe verificada.'},
  {d:'02/12/2026',p:'Portfólio · Chave do GP e status',desc:'O gerente do projeto passa a ser identificado somente pelo E-mail GP do Portifolio (escopo de GP e Gestor, equipe e área); a coluna GP não é mais usada em nenhum vínculo. Os filtros de status (Portfólio Geral, Líder e Gerente) passam a listar os status que vêm do Zoho, e a ordenação reconhece os novos (Negociação, Planejamento, Implementação, Fechado, Abandonado, Paralisado).',m:'Auditoria da v22.0 e decisão da Gestão de Projetos.',o:'Ajuste v22.1',ver:'v22.1',v:'Testado: GP resolvido por e-mail (91 de 91 e-mails existentes); filtros dinâmicos; produção após publicar.'},
@@ -13725,7 +13783,6 @@ function eqhRender_(){
   box.innerHTML=h+'</tbody></table></div></div><p style="font-size:12px;color:var(--text-muted)">Previstas: horas estimadas por pessoa e tarefa (divididas entre os responsáveis), pela data de término. Apontadas: lançamentos da própria pessoa no projeto. Sem período, entram também as horas sem data.</p>';
 }
 function eqhDtBr_(iso){ return iso?feBr_(iso):'—'; }
-function eqhDtAny_(v){ return v?(/^\d{4}-\d\d-\d\d/.test(String(v))?feBr_(String(v).slice(0,10)):paEscHtml_(String(v))):'—'; }
 async function eqhAbrirTarefas_(pj,em,nome){
   const ov=document.getElementById('eqh-modal-overlay'), body=document.getElementById('eqh-modal-body'), ap=EH.aplic||{};
   document.getElementById('eqh-modal-title').textContent='Tarefas — '+nome+' · '+pj;
@@ -14433,6 +14490,8 @@ function ahPeriodo_(){
   const f=AH.f, h=new Date(), y=h.getFullYear(), m=h.getMonth(); let a,b,rot;
   if(f.preset==='mes'){ a=new Date(y,m,1); b=h; rot='Mês atual (até hoje)'; }
   else if(f.preset==='ant'){ a=new Date(y,m-1,1); b=new Date(y,m,0); rot='Mês anterior'; }
+  else if(f.preset==='sem'){ const w=h.getDay(); a=new Date(y,m,h.getDate()-(w===0?6:w-1)); b=h; rot='Esta semana (segunda até hoje)'; }
+  else if(f.preset==='semant'){ const w=h.getDay(); a=new Date(y,m,h.getDate()-(w===0?6:w-1)-7); b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6); rot='Semana anterior (segunda a domingo)'; }
   else if(f.preset==='3m'){ a=new Date(y,m-2,1); b=h; rot='Últimos 3 meses (mês atual + 2 anteriores, até hoje)'; }
   else if(f.preset==='6m'){ a=new Date(y,m-5,1); b=h; rot='Últimos 6 meses (mês atual + 5 anteriores, até hoje)'; }
   else return {ini:f.ini,fim:f.fim,rot:'Período personalizado'};
@@ -14458,7 +14517,6 @@ function ahDia_(p,iso){
   }
   return r;
 }
-function ahFeriadoNome_(p,iso){ const x=ahDia_(p,iso); return x.h?x.h.descricao:''; }
 function ahEsperadas_(p,a,b){ // jornada diária da pessoa (padrão provisório 8h) × dias úteis da pessoa entre a e b, limitado por Data Entrada/Distrato
   if(p.entrada&&p.entrada>a) a=p.entrada; if(p.distrato&&p.distrato<b) b=p.distrato;
   if(a>b) return {h:0,dias:0,ok:false};
@@ -14515,6 +14573,8 @@ function ahFaixaOk_(n){
 }
 function ahCalcular_(){
   const f=AH.f, per=ahPeriodo_(), meses=ahMeses_(per.ini,per.fim), notas={};
+  // v22.7: o dia corrente está em aberto — referência e situação usam só os dias já fechados (até ontem)
+  const hoje=ahIso_(new Date()), ontem=haAdd_(hoje,-1), abertoHoje=per.fim>=hoje, fimF=abertoHoje?ontem:per.fim;
   const filtraPes=!!(f.heads.size||f.area||f.cargo||f.nv), q=haN_(f.pessoa), exato=!!q&&AH.roster.some(p=>haN_(ahNomeP_(p))===q);
   const cand=AH.roster.filter(p=>{
     if(p.reg){ if(!p.ativo||!p.participa) return false; }
@@ -14550,19 +14610,22 @@ function ahCalcular_(){
     x.mes={}; let expT=0, incl=0, nm=0;
     meses.forEach(m=>{ const e=ahEsperadas_(x.p,m.ini,m.fim), inc=e.ok&&(e.dias>0||true); x.mes[m.k]={h:0,exp:e.h,inc:e.ok}; if(e.ok){ expT+=e.h; nm++; } });
     x.recs.forEach(r=>{ const m=x.mes[r.d.slice(0,7)]; if(m) m.h+=r.h; });
-    x.exp=expT; x.nMeses=nm; x.semRegistro=x.recs.length===0;
-    x.pct=x.exp>0?x.h/x.exp:null; x.dif=x.h-x.exp;
-    x.sit=x.semRegistro?'Sem apontamentos':(x.pct===null?'Sem referência':(x.pct<AH_LIM[0]?'Apontamento abaixo da referência':(x.pct<=AH_LIM[1]?'Apontamento dentro da referência':'Apontamento acima da referência')));
+    x.expTotal=expT; x.nMeses=nm; x.semRegistro=x.recs.length===0;
+    let expF=0; meses.forEach(m=>{ const fm=m.fim<fimF?m.fim:fimF; if(m.ini>fm) return; const e=ahEsperadas_(x.p,m.ini,fm); if(e.ok) expF+=e.h; });
+    x.exp=expF; x.hF=x.recs.reduce((a,r)=>a+(r.d<=fimF?r.h:0),0); x.hHoje=x.h-x.hF;
+    x.emAndamento=(expF===0&&expT>0&&abertoHoje);
+    x.pct=x.exp>0?x.hF/x.exp:null; x.dif=x.hF-x.exp;
+    x.sit=x.emAndamento?'Em andamento':x.semRegistro?'Sem apontamentos':(x.pct===null?'Sem referência':(x.pct<AH_LIM[0]?'Apontamento abaixo da referência':(x.pct<=AH_LIM[1]?'Apontamento dentro da referência':'Apontamento acima da referência')));
     x.mediaMes=x.nMeses?x.h/x.nMeses:null;
   });
   const M=meses.map(m=>{ let tot=0,exp=0,nInc=0,nAp=0,hAp=0;
     pessoas.forEach(x=>{ const mm=x.mes[m.k]; if(!mm||!mm.inc) return; nInc++; tot+=mm.h; exp+=mm.exp; if(mm.h>0){ nAp++; } });
     return {k:m.k,rot:ahMesRot_(m.k),tot,exp,nInc,nAp,media:nInc?tot/nInc:null,mediaAp:nAp?tot/nAp:null,refMedia:nInc?exp/nInc:null}; });
-  const K={h:0,exp:0,exc:0,fs:0,hol:0,sem:0,abaixo:0,n:pessoas.length};
-  pessoas.forEach(x=>{ K.h+=x.h; K.exp+=x.exp; K.exc+=x.exc; K.fs+=x.fs; K.hol+=x.hol; if(x.semRegistro) K.sem++; if(x.pct!==null&&x.pct<AH_LIM[0]&&!x.semRegistro) K.abaixo++; });
+  const K={h:0,hF:0,exp:0,exc:0,fs:0,hol:0,sem:0,abaixo:0,emAnd:0,n:pessoas.length};
+  pessoas.forEach(x=>{ K.h+=x.h; K.hF+=x.hF; K.exp+=x.exp; if(x.emAndamento) K.emAnd++; K.exc+=x.exc; K.fs+=x.fs; K.hol+=x.hol; if(x.semRegistro&&!x.emAndamento) K.sem++; if(x.pct!==null&&x.pct<AH_LIM[0]&&!x.semRegistro) K.abaixo++; });
   const semLoc=pessoas.filter(x=>!x.p.loc).length, semDatas=pessoas.filter(x=>x.p.reg&&!x.p.entrada&&!x.p.distrato).length;
   const desc=(AH.dados&&AH.dados.descartados)||{}; 
-  return {per,meses,pessoas,M,K,notas:{semCorresp,inativosH,semLoc,desc,naoCad:pessoas.filter(x=>!x.p.reg).length,semDatas}};
+  return {per,meses,pessoas,M,K,hoje,ontem,fimF,abertoHoje,notas:{semCorresp,inativosH,semLoc,desc,naoCad:pessoas.filter(x=>!x.p.reg).length,semDatas}};
 }
 // ---------- ordenação ----------
 const AH_COLS={
@@ -14580,25 +14643,25 @@ function ahTh_(tab,cols,def){
   const s=AH.sort[tab]||{k:def.k,d:def.d};
   return '<thead><tr>'+cols.map(c=>c.k?'<th class="'+(c.n?'ha-n ':'')+'ah-sort" data-ah-s="'+tab+'|'+c.k+'" aria-sort="'+(s.k===c.k?(s.d==='asc'?'ascending':'descending'):'none')+'">'+c.t+(s.k===c.k?(s.d==='asc'?' ▲':' ▼'):'')+'</th>':'<th'+(c.n?' class="ha-n"':'')+'>'+c.t+'</th>').join('')+'</tr></thead>';
 }
-function ahMais_(tab,n){ return (AH.mais[tab]||100); }
 // ---------- telas ----------
 function ahPesLink_(x,modo){ return '<a href="#" class="ah-pl" data-ah-d="'+feEsc_(x.p.e)+'|'+(modo||'all')+'">'+feEsc_(ahNomeP_(x.p))+'</a>'+(x.p.a?'':' <small class="ha-mut" title="Sem Assinatura em Pessoas_Area (ou e-mail fora do cadastro): '+feEsc_(x.p.e)+'">('+feEsc_(x.p.e)+')</small>'); }
 function ahKpis_(C){
   const K=C.K, k=(o)=>kpiHtml(o);
-  const pct=K.exp>0?K.h/K.exp:null;
+  const pct=K.exp>0?K.hF/K.exp:null;
   document.getElementById('ah-kpis').innerHTML=
     k({label:'Horas apontadas (válidas)',value:fHM_(K.h),foot:K.n+' pessoa(s) no escopo',icon:'horas',color:'#0c4a6e',bg:'#e0f2fe'})+
-    k({label:'Horas esperadas (referência)',value:fHM_(K.exp),foot:'carga diária × dias úteis de cada pessoa',icon:'calendario',color:'#4f46e5',bg:'#eef2ff'})+
-    k({label:'Apontado ÷ esperado',value:ahPct_(pct),foot:'dentro: 90% a 110%',icon:'relogio',color:'#0d9488',bg:'#ccfbf1'})+
+    k({label:'Horas esperadas (referência)',value:fHM_(K.exp),foot:C.abertoHoje?('dias fechados, até '+haBr_(C.ontem)+' · hoje em aberto'):'carga diária × dias úteis de cada pessoa',icon:'calendario',color:'#4f46e5',bg:'#eef2ff'})+
+    k({label:'Apontado ÷ esperado',value:ahPct_(pct),foot:C.abertoHoje?'dias fechados · dentro: 90% a 110%':'dentro: 90% a 110%',icon:'relogio',color:'#0d9488',bg:'#ccfbf1'})+
     k({label:'Média por pessoa',value:K.n?fHM_(K.h/K.n):'—',foot:'÷ '+K.n+' pessoa(s) incluída(s)',icon:'pessoas',color:'#2563eb',bg:'#dbeafe'})+
     k({label:'Excedente em dias úteis',value:fHM_(K.exc),foot:'acima de 8h por dia útil',icon:'alerta',color:'#d97706',bg:'#fef3c7'})+
     k({label:'Fins de semana',value:fHM_(K.fs),foot:'sábados e domingos',icon:'calendario',color:'#7c3aed',bg:'#ede9fe'})+
     k({label:'Feriados',value:fHM_(K.hol),foot:'em dias úteis que são feriado',icon:'calendario',color:'#0d9488',bg:'#ccfbf1'})+
-    k({label:'Sem apontamentos',value:String(K.sem),foot:K.abaixo+' abaixo da referência',icon:'pessoas',color:'#64748b',bg:'#f1f5f9'});
+    k({label:'Sem apontamentos',value:String(K.sem),foot:K.abaixo+' abaixo da referência'+(K.emAnd?' · '+K.emAnd+' em andamento':''),icon:'pessoas',color:'#64748b',bg:'#f1f5f9'});
 }
 function ahAvisos_(C){
   const n=C.notas, a=[], d=n.desc||{};
   a.push('<b>Férias, afastamentos e licenças não constam nos dados.</b> “Abaixo da referência” não significa ociosidade; a referência considera só dias úteis, feriados da localidade e as datas de entrada/distrato.');
+  if(C.abertoHoje) a.push('<b>Hoje ('+haBr_(C.hoje)+') está em aberto.</b> A referência e a situação consideram só os dias já fechados (até '+haBr_(C.ontem)+'); as horas de hoje aparecem em Apontadas, mas não entram no percentual. Pessoa sem nenhum dia fechado no período aparece como “Em andamento”.');
   if(AH.f.proj!=='todos'||AH.f.cliente||AH.f.tipo!=='') a.push('Há filtro de projeto, cliente ou tipo ativo: a referência de horas continua sendo a jornada <b>completa</b>, então o percentual compara só as horas filtradas.');
   if(n.inativosH>0) a.push(fHM_(n.inativosH)+' apontadas por pessoas <b>inativas</b> ficam fora da análise (só pessoas ativas entram).');
   if(n.semCorresp>0) a.push(n.semCorresp+' apontamento(s) de projetos sem correspondência no Portifolio ficaram fora do filtro “em andamento”.');
@@ -14616,16 +14679,16 @@ function ahTabMenos_(C){
   const modo=AH.mn||'h'; const def={h:['h','asc'],pct:['pct','asc'],dif:['dif','asc']}[modo];
   if(!AH.sort.menos) AH.sort.menos={k:def[0],d:def[1]};
   const lin=ahOrdenar_('menos',C.pessoas,'h','asc'), lim=AH.mais.menos||100;
-  const cols=[{t:'#'},{t:'Pessoa',k:'pessoa'},{t:'Head',k:'head'},{t:'Área',k:'area'},{t:'Cargo',k:'cargo'},{t:'Senioridade',k:'nv'},{t:'Apontadas',k:'h',n:1},{t:'Esperadas',k:'exp',n:1},{t:'% da ref.',k:'pct',n:1},{t:'Diferença',k:'dif',n:1},{t:'Projetos',k:'nproj',n:1},{t:'Situação',k:'sit'}];
+  const cols=[{t:'#'},{t:'Pessoa',k:'pessoa'},{t:'Head',k:'head'},{t:'Área',k:'area'},{t:'Cargo',k:'cargo'},{t:'Senioridade',k:'nv'},{t:'Apontadas',k:'h',n:1},{t:'Esperadas'+(C.abertoHoje?' (até ontem)':''),k:'exp',n:1},{t:'% da ref.',k:'pct',n:1},{t:'Diferença',k:'dif',n:1},{t:'Projetos',k:'nproj',n:1},{t:'Situação',k:'sit'}];
   let h='<div class="ah-sw"><small>Ordenar por:</small> '+[['h','Menos horas'],['pct','% da referência'],['dif','Diferença']].map(o=>'<button type="button" class="ha-btn sm'+(AH.sort.menos.k===o[0]?' pri':'')+'" data-ah-mn="'+o[0]+'">'+o[1]+'</button>').join(' ')+'</div>'+
     '<div class="table-wrap"><table>'+ahTh_('menos',cols,{k:'h',d:'asc'})+'<tbody>';
   if(!lin.length) h+='<tr><td colspan="12" class="ha-vazio">Nenhuma pessoa no escopo com esses filtros.</td></tr>';
   lin.slice(0,lim).forEach((x,i)=>{
-    const cls=x.semRegistro?'in':(x.pct===null?'in':(x.pct<AH_LIM[0]?'er':(x.pct<=AH_LIM[1]?'ok':'wa')));
-    h+='<tr><td>'+(i+1)+'</td><td>'+ahPesLink_(x,'all')+'</td><td>'+feEsc_(x.p.head||'—')+'</td><td>'+feEsc_(x.p.area||'—')+'</td><td>'+feEsc_(x.p.cargo||'—')+'</td><td>'+feEsc_(x.p.nv||'—')+'</td><td class="ha-n">'+fHM_(x.h)+'</td><td class="ha-n">'+(x.exp?fHM_(x.exp):'—')+'</td><td class="ha-n">'+ahPct_(x.pct)+'</td><td class="ha-n">'+(x.exp?ahDif_(x.dif):'—')+'</td><td class="ha-n">'+x.nproj+'</td><td><span class="ah-sit '+cls+'">'+feEsc_(x.sit)+'</span></td></tr>';
+    const cls=x.emAndamento?'an':x.semRegistro?'in':(x.pct===null?'in':(x.pct<AH_LIM[0]?'er':(x.pct<=AH_LIM[1]?'ok':'wa')));
+    h+='<tr><td>'+(i+1)+'</td><td>'+ahPesLink_(x,'all')+'</td><td>'+feEsc_(x.p.head||'—')+'</td><td>'+feEsc_(x.p.area||'—')+'</td><td>'+feEsc_(x.p.cargo||'—')+'</td><td>'+feEsc_(x.p.nv||'—')+'</td><td class="ha-n">'+fHM_(x.h)+(x.hHoje>0?'<div class="ha-hint">inclui '+fHM_(x.hHoje)+' de hoje (em aberto)</div>':'')+'</td><td class="ha-n">'+(x.exp?fHM_(x.exp):'—')+'</td><td class="ha-n">'+ahPct_(x.pct)+'</td><td class="ha-n">'+(x.exp?ahDif_(x.dif):'—')+'</td><td class="ha-n">'+x.nproj+'</td><td><span class="ah-sit '+cls+'">'+feEsc_(x.sit)+'</span></td></tr>';
   });
   h+='</tbody></table></div>'+(lin.length>lim?'<button type="button" class="ha-btn" data-ah-mais="menos">Mostrar mais ('+(lin.length-lim)+')</button>':'')+
-    '<p class="ha-mut" style="font-size:12px">Situação: abaixo &lt; 90% · dentro de 90% a 110% · acima &gt; 110% da referência. “Sem apontamentos” = nenhum registro nos filtros; “0h” só aparece quando há registros. Clique no nome para ver os apontamentos.</p>';
+    '<p class="ha-mut" style="font-size:12px">Situação: abaixo &lt; 90% · dentro de 90% a 110% · acima &gt; 110% da referência dos dias fechados (hoje em aberto não entra). “Em andamento” = ainda sem dia fechado no período. “Sem apontamentos” = nenhum registro nos filtros; “0h” só aparece quando há registros. Clique no nome para ver os apontamentos.</p>';
   return h;
 }
 function ahTabMedia_(C){
@@ -14689,7 +14752,7 @@ function ahDrill_(email,modo){
   const tot=dias.reduce((a,d)=>a+d.h,0), exc=dias.reduce((a,d)=>a+d.exc,0);
   const valor=modo==='all'?x.h:(modo==='exc'?x.exc:(modo==='fs'?x.fs:x.hol)), soma=modo==='exc'?exc:tot;
   const tit={all:'Apontamentos',exc:'Excedente em dias úteis',fs:'Horas em fins de semana',hol:'Horas em feriados'}[modo];
-  let h='<div class="ha-sum"><span class="ha-tg info">'+feEsc_(C.per.ini?haBr_(C.per.ini)+' a '+haBr_(C.per.fim):'')+'</span><span class="ha-tg g">'+feEsc_(x.p.head||'sem Head')+'</span><span class="ha-tg g">Esperadas no período: '+fHM_(x.exp)+'</span></div>'+
+  let h='<div class="ha-sum"><span class="ha-tg info">'+feEsc_(C.per.ini?haBr_(C.per.ini)+' a '+haBr_(C.per.fim):'')+'</span><span class="ha-tg g">'+feEsc_(x.p.head||'sem Head')+'</span><span class="ha-tg g">Esperadas (dias fechados): '+fHM_(x.exp)+'</span></div>'+
     '<div class="table-wrap" style="max-height:55vh"><table><thead><tr><th>Data</th><th>Classificação</th><th>Projeto</th><th>Tarefa / descrição</th><th>Tipo</th><th class="ha-n">Horas</th><th class="ha-n">Ref. diária</th><th class="ha-n">Excedente do dia</th><th>Origem</th></tr></thead><tbody>';
   if(!dias.length) h+='<tr><td colspan="9" class="ha-vazio">Nenhum apontamento nesta visão.</td></tr>';
   dias.forEach(d=>{
@@ -14713,11 +14776,11 @@ async function ahExportar_(btn){
     const f=AH.f, K=C.K, nome=x=>ahNomeP_(x.p);
     const ws0=wb.addWorksheet('Indicadores e filtros'); ws0.columns=[{width:46},{width:70}];
     [['Período',haBr_(C.per.ini)+' a '+haBr_(C.per.fim)+' ('+C.per.rot+')'],['Projetos',f.proj==='andamento'?'Somente em andamento (Em Andamento e Sustentação)':(f.proj==='sel'?[...f.projSel].join('; '):'Todos')],['Head',f.heads.size?[...f.heads].join('; '):'Todos'],['Projetos com apontamento',f.faixa||'Qualquer'],['Área / Cargo / Senioridade',[f.area||'todas',f.cargo||'todos',f.nv||'todas'].join(' / ')],['Cliente',f.cliente||'Todos'],['Tipo de apontamento',f.tipo===''?'Todos':HA_TIPO_ORIG[+f.tipo]||'Outros'],['Pessoa (texto)',f.pessoa||'—'],
-      ['Pessoas no escopo',K.n],['Horas apontadas',fHM_(K.h)],['Horas esperadas',fHM_(K.exp)],['Apontado ÷ esperado',ahPct_(K.exp>0?K.h/K.exp:null)],['Média por pessoa',K.n?fHM_(K.h/K.n):'—'],['Excedente em dias úteis',fHM_(K.exc)],['Fins de semana',fHM_(K.fs)],['Feriados',fHM_(K.hol)],['Pessoas sem apontamentos',K.sem],
-      ['Regra',"Referência = carga diária da pessoa × dias úteis (feriados pela localidade), limitada por Data Entrada/Distrato. Excedente = horas do dia útil acima da carga diária. Fim de semana e feriado não entram no excedente. Fim de semana que é feriado conta como fim de semana. Férias e afastamentos não constam nos dados."],['Gerado em',new Date().toLocaleString('pt-BR')]].forEach(r=>ws0.addRow(r));
+      ['Pessoas no escopo',K.n],['Horas apontadas',fHM_(K.h)],['Horas esperadas',fHM_(K.exp)],['Apontado ÷ esperado (dias fechados)',ahPct_(K.exp>0?K.hF/K.exp:null)],['Média por pessoa',K.n?fHM_(K.h/K.n):'—'],['Excedente em dias úteis',fHM_(K.exc)],['Fins de semana',fHM_(K.fs)],['Feriados',fHM_(K.hol)],['Pessoas sem apontamentos',K.sem],
+      ['Regra',"Referência (só dias já fechados; o dia corrente em aberto não entra) = carga diária da pessoa × dias úteis (feriados pela localidade), limitada por Data Entrada/Distrato. Excedente = horas do dia útil acima da carga diária. Fim de semana e feriado não entram no excedente. Fim de semana que é feriado conta como fim de semana. Férias e afastamentos não constam nos dados."],['Gerado em',new Date().toLocaleString('pt-BR')]].forEach(r=>ws0.addRow(r));
     ws0.getColumn(1).font={bold:true};
     add('Menos horas',[['#',6],['Pessoa',30],['Head',24],['Área',24],['Cargo',22],['Senioridade',16],['Horas apontadas',16,HMM],['Horas esperadas',16,HMM],['% da referência',14,'0%'],['Diferença (h)',14,'0.00'],['Projetos',10],['Situação',32]],
-      ahOrdenar_('menos',C.pessoas,'h','asc').map((x,i)=>[i+1,nome(x),x.p.head,x.p.area,x.p.cargo,x.p.nv,hx(x.h),hx(x.exp),x.pct===null?'':x.pct,Math.round((x.h-x.exp)*100)/100,x.nproj,x.sit]));
+      ahOrdenar_('menos',C.pessoas,'h','asc').map((x,i)=>[i+1,nome(x),x.p.head,x.p.area,x.p.cargo,x.p.nv,hx(x.h),hx(x.exp),x.pct===null?'':x.pct,Math.round(x.dif*100)/100,x.nproj,x.sit]));
     add('Média mensal',[['Pessoa',30],['Head',24]].concat(C.M.map(m=>[m.rot,14,HMM])).concat([['Média mensal',16,HMM],['Total',16,HMM],['Projetos',10]]),
       ahOrdenar_('media',C.pessoas,'pessoa','asc').map(x=>[nome(x),x.p.head].concat(C.M.map(m=>{const mm=x.mes[m.k];return mm&&mm.inc?hx(mm.h):'';})).concat([x.mediaMes===null?'':hx(x.mediaMes),hx(x.h),x.nproj])));
     add('Média por mês',[['Mês',12],['Total de horas',16,HMM],['Pessoas incluídas',16],['Média por pessoa',16,HMM],['Média só de quem apontou',20,HMM],['Pessoas que apontaram',18],['Referência média',16,HMM]],C.M.map(m=>[m.rot,hx(m.tot),m.nInc,m.media===null?'':hx(m.media),m.mediaAp===null?'':hx(m.mediaAp),m.nAp,m.refMedia===null?'':hx(m.refMedia)]));
@@ -14998,7 +15061,6 @@ function chPessoasEstado_(){
   document.getElementById('ch-ps').textContent=sel.size?('Pessoas: '+sel.size+' selecionada'+(sel.size>1?'s':'')+(cheio?' (máx.)':'')):'Pessoas: todas ('+chPessoasEscopo_().length+')';
   chChips_();
 }
-function chSlotDe_(e){ return CH.slot[e]; }
 function chAtribuiSlot_(e){ const usados=new Set(CH.f.pess.filter(x=>x!==e).map(x=>CH.slot[x])); let i=0; while(usados.has(i)) i++; CH.slot[e]=i; }
 // nome clicável → Desempenho por Pessoa (só pessoas cadastradas; perfis não viram link)
 function chPodeIr_(k){ const p=CH.pes[k]; return !!(p&&p.reg&&p.n&&!PLACEHOLDER_NOMES.has(p.n)&&(D.p||[]).some(x=>x.a===p.n)); }
