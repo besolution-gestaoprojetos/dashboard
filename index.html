@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbxGeBD1Dm79fSOJxtTh6cj6fgx3_UmIiiRykqmA0jz4ytQYyzQoQAKSLXYr7VBT_z7idA/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbx2rHZ58k8a1Wlr-LyLK9PELimHKTW5cEu8NqoxLyrUl4fyttWbkpegkiIi5PY8hTLGAw/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1081,6 +1081,50 @@ body .dt-wrap input.dt-native{position:absolute!important;left:0;bottom:0;width:
 .top5-row:last-child{border-bottom:none}
 .top5-row strong{color:var(--text)}
 .top5-row span{color:var(--text-muted)}
+/* v22.8 — Destaques (Projetos / Pessoas) */
+#page-topexec{--ds-ok:#15803D;--ds-okb:#DCFCE7;--ds-w:#B45309;--ds-wb:#FEF3C7;--ds-e:#B91C1C;--ds-eb:#FEE2E2;--ds-in:#0369A1;--ds-inb:#E0F2FE;--ds-v:#5B21B6;--ds-vb:#EDE9FE;--ds-b:var(--accent)}
+html[data-theme="dark"] #page-topexec{--ds-ok:#4ADE80;--ds-okb:#12301F;--ds-w:#FBBF24;--ds-wb:#3a2c0b;--ds-e:#F87171;--ds-eb:#3b1517;--ds-in:#7DD3FC;--ds-inb:#12304a;--ds-v:#C4B5FD;--ds-vb:#2a2150}
+#ds-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ds-tab{padding:7px 14px;border-radius:8px;font:600 12px Inter,sans-serif;color:var(--text-muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center;border:0;background:none}
+.ds-tab.a{background:var(--primary);color:#fff}html[data-theme="dark"] .ds-tab.a{color:#0A1220}
+.ds-sp{flex:1}
+.ds-segb{display:flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.ds-segb button{border:0;background:none;padding:6px 10px;font:600 12px Inter,sans-serif;color:var(--text-muted);cursor:pointer}
+.ds-segb button.a{background:var(--primary);color:#fff}html[data-theme="dark"] .ds-segb button.a{color:#0A1220}
+#ds-mes{border:1px solid var(--border-strong);background:var(--surface);color:var(--text);border-radius:8px;padding:6px 10px;font:600 12px Inter,sans-serif}
+#ds-ctx{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:var(--text-muted);align-items:center}
+.ds-tag{font:500 10px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em;border-radius:4px;padding:2px 6px;background:var(--ds-inb);color:var(--ds-in);white-space:nowrap}
+.ds-tag.v{background:var(--ds-vb);color:var(--ds-v)}.ds-tag.w{background:var(--ds-wb);color:var(--ds-w)}.ds-tag.o{background:var(--ds-okb);color:var(--ds-ok)}.ds-tag.e{background:var(--ds-eb);color:var(--ds-e)}
+.ds-dec{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--ds-e);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.ds-dec h3{margin:0 0 8px;font:700 14px Archivo,sans-serif;display:flex;gap:8px;align-items:center;color:var(--text)}.ds-dec h3 i{color:var(--ds-e)}
+.ds-dec ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ds-dec li{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;cursor:pointer;padding:6px 8px;border-radius:8px;color:var(--text)}.ds-dec li:hover{background:var(--surface-alt)}
+.ds-ac{color:var(--primary);font-weight:600;white-space:nowrap;margin-left:auto}html[data-theme="dark"] .ds-ac{color:var(--accent)}
+.ds-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.ds-k{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}.ds-k:hover{border-color:var(--primary)}
+.ds-kl{font-size:11.5px;color:var(--text-muted);display:flex;justify-content:space-between;gap:6px}.ds-kl i{color:var(--primary);font-size:16px}
+.ds-kv1{font:800 26px Archivo,sans-serif;margin:2px 0;color:var(--text)}.ds-kd{font-size:11.5px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--text-muted)}
+.ds-up{color:var(--ds-ok);font-weight:700}.ds-dn{color:var(--ds-e);font-weight:700}.ds-eq{color:var(--text-faint);font-weight:700}
+.ds-g2{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-bottom:12px}.ds-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.ds-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:0}
+.ds-ch{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface-alt)}.ds-ch i{color:var(--primary);font-size:16px}.ds-ch h3{margin:0;font:700 13px Archivo,sans-serif;flex:1;color:var(--text)}
+.ds-cb{padding:12px 14px}
+.ds-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)}.ds-row:last-child{border:0}.ds-row.clic{cursor:pointer}.ds-row.clic:hover .ds-n{color:var(--primary)}
+.ds-n{font-weight:600;color:var(--text)}.ds-s{font-size:11.5px;color:var(--text-muted)}.ds-r{white-space:nowrap;color:var(--text)}
+.ds-lim{background:var(--surface-alt);border:1px dashed var(--border-strong);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--text-muted);margin-bottom:12px;display:flex;gap:8px;align-items:flex-start}
+.ds-foot{font-size:11.5px;color:var(--text-faint);margin-top:8px}
+.ds-vazio{padding:14px;text-align:center;color:var(--text-faint);font-size:12.5px}
+.ds-cap{display:grid;grid-template-columns:170px 1fr 56px;gap:10px;align-items:center;padding:6px 0;font-size:12px;color:var(--text)}
+.ds-bar{height:12px;border-radius:99px;background:var(--border);position:relative;overflow:hidden}.ds-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--primary);border-radius:99px}.ds-bar i.w{background:#D97706}.ds-bar i.e{background:#DC2626}
+html[data-theme="dark"] .ds-bar i{background:var(--accent)}
+.ds-t{width:100%;border-collapse:collapse;font-size:12px}.ds-t th{text-align:left;color:var(--text-faint);font:500 10.5px 'IBM Plex Mono',monospace;text-transform:uppercase;padding:6px;border-bottom:1px solid var(--border)}.ds-t td{padding:7px 6px;border-bottom:1px solid var(--border);color:var(--text)}.ds-t .num{text-align:right;font-variant-numeric:tabular-nums}.ds-t td.num,.ds-t td:last-child{white-space:nowrap}.ds-t td:first-child{min-width:130px}
+#ds-corpo svg text{fill:var(--text-muted);font:11px Inter,sans-serif}#ds-corpo svg .ds-bv{fill:var(--text);font-weight:600}.ds-ax{stroke:var(--border)}
+.ds-lista .ds-li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text)}
+#ds-drawer{position:fixed;top:var(--topbar-h,59px);right:0;bottom:0;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--border);box-shadow:-12px 0 32px rgba(0,0,0,.18);transform:translateX(105%);transition:.22s;z-index:900;display:flex;flex-direction:column}#ds-drawer.o{transform:none}
+#ds-drawer header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:center}#ds-drawer h4{margin:0;font:700 16px Archivo,sans-serif;flex:1;color:var(--text)}#ds-db{padding:14px 16px;overflow:auto}
+#ds-x{border:1px solid var(--border-strong);background:var(--surface);border-radius:8px;width:30px;height:30px;color:var(--primary);cursor:pointer}
+.ds-kv{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;font-size:12.5px;margin:6px 0;color:var(--text)}.ds-kv span{color:var(--text-faint)}
+@media(max-width:1000px){.ds-kpis{grid-template-columns:repeat(2,1fr)}.ds-g2,.ds-g3{grid-template-columns:1fr}.ds-cap{grid-template-columns:110px 1fr 50px}}
 .top5-rank{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
 .status-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;background:var(--surface-alt);color:var(--text);margin:2px}
 
@@ -1543,7 +1587,11 @@ html[data-theme=dark] #page-futuristic::after{background:radial-gradient(circle,
 .cc-card h2{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .cc-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--c-bd);flex:none}
 .cc-badge{font:800 9.5px 'Rajdhani',sans-serif;padding:2px 7px;border-radius:6px;border:1px solid;white-space:nowrap}
-.cc-b-ro{color:var(--c-ro);background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.35)}.cc-b-am{color:var(--c-am);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}.cc-b-cy{color:var(--c-cy);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}.cc-b-em{color:var(--c-em);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3)}
+.cc-b-ro{color:var(--c-ro);background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.35)}.cc-b-am{color:var(--c-am);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}.cc-b-cy{color:var(--c-cy);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}.cc-sit{display:inline-flex;align-items:center;gap:5px;border:1px solid;border-radius:99px;padding:2px 10px 2px 7px;font:700 11px 'Inter',sans-serif;white-space:nowrap}.cc-sit i{font-style:normal;font-size:11px;line-height:1}.cc-sit.ro{color:var(--c-ro);background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.35)}.cc-sit.am{color:var(--c-am);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}.cc-sit.em{color:var(--c-em);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3)}.cc-sit.cy{color:var(--c-cy);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}.cc-sit.nt{color:var(--c-mut);background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.35)}
+.cc-t tr.sr-ro td:first-child{box-shadow:inset 3px 0 0 var(--c-ro)}.cc-t tr.sr-am td:first-child{box-shadow:inset 3px 0 0 var(--c-am)}.cc-t tr.sr-em td:first-child{box-shadow:inset 3px 0 0 var(--c-em)}.cc-t tr.sr-nt td:first-child{box-shadow:inset 3px 0 0 var(--c-fa)}
+.cc-pctb{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}.cc-mini{width:50px;height:6px;border-radius:99px;background:rgba(148,163,184,.28);position:relative;overflow:hidden;flex:none}.cc-mini i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.cc-mini u{position:absolute;top:0;bottom:0;width:1px;background:var(--c-mut);opacity:.8}
+.cc-sitres{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.cc-sitres button{background:none;border:0;padding:0;cursor:pointer;font:inherit}.cc-sitres button.off{opacity:.4}
+.cc-b-em{color:var(--c-em);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3)}
 .cc-list{flex:1;min-height:0;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .cc-it{background:var(--c-row);border:1px solid var(--c-bd);border-radius:11px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer}.cc-it:hover{border-color:var(--c-ro)}.cc-it.am:hover{border-color:var(--c-am)}
 .cc-it b{font-size:12px}.cc-it p{margin:1px 0 0;font-size:10.5px;color:var(--c-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cc-it .tx{min-width:0}
@@ -2983,18 +3031,17 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
     <!-- PAGE TOP5 -->
     <!-- PAGE TOP EXECUTIVO -->
     <section class="page" id="page-topexec">
-      <div class="page-header"><div><h1>Destaques</h1><p>Rankings de impacto para tomada de decisão: reconhecimento e pontos de atenção do portfólio.</p></div></div>
-      <div class="filter-bar">
-        <div class="filter-field"><label>Selecione o Período</label>
-          <div class="seg-control" id="topexec-periodo-seg">
-            <button type="button" class="seg-btn active" data-val="todos">Todos</button><button type="button" class="seg-btn" data-val="hoje">Hoje</button><button type="button" class="seg-btn" data-val="semana">Esta semana</button><button type="button" class="seg-btn" data-val="mes">Este mês</button><button type="button" class="seg-btn" data-val="mes_passado">Mês passado</button>
-          </div>
-        </div>
-        <div class="filter-field"><label>De</label><input type="date" id="f-topexec-de"></div>
-        <div class="filter-field"><label>Até</label><input type="date" id="f-topexec-ate"></div>
+      <div class="page-header"><div><h1>Destaques</h1><p>O que está indo bem, o que está fora do esperado e onde a gestão precisa decidir.</p></div></div>
+      <div id="ds-tabs">
+        <button type="button" class="ds-tab a" data-v="pj"><i class="ti ti-briefcase"></i>Destaques por Projetos</button>
+        <button type="button" class="ds-tab" data-v="pe"><i class="ti ti-users"></i>Destaques por Pessoas</button>
+        <span class="ds-sp"></span>
+        <div class="ds-segb" id="ds-seg"><button type="button" data-p="mes">Mês atual</button><button type="button" data-p="ant" class="a">Mês passado</button><button type="button" data-p="3m">Últimos 3 meses</button><button type="button" data-p="6m">Últimos 6 meses</button><button type="button" data-p="ano">Ano atual</button></div>
+        <select id="ds-mes" aria-label="Mês específico"></select>
       </div>
-      <div class="fut-scope-note" style="margin:-6px 0 16px;color:var(--text-faint)" id="topexec-scope-note"></div>
-      <div id="topexec-content"></div>
+      <div id="ds-ctx"></div>
+      <div id="ds-corpo"></div>
+      <aside id="ds-drawer" aria-hidden="true"><header><h4 id="ds-dt"></h4><button type="button" id="ds-x" aria-label="Fechar"><i class="ti ti-x"></i></button></header><div id="ds-db"></div></aside>
     </section>
 
     <!-- PAGE PENDÊNCIAS DE DATAS -->
@@ -3085,7 +3132,7 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
     <section class="page" id="page-futuristic">
       <div class="cc-root">
         <div class="cc-top">
-          <div><div class="cc-ttl">CENTRAL DE COMANDO · <span id="cc-visao">VISÃO EXECUTIVA</span></div><div class="cc-sub" id="cc-sub">Be Solution</div></div>
+          
           <div class="cc-filtros">
             <select id="cc-mes" aria-label="Mês"></select>
             <select id="cc-f-cliente" aria-label="Cliente"><option value="">TODOS OS CLIENTES</option></select>
@@ -3334,7 +3381,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v22.7';
+const APP_VERSION='v22.8';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -3564,7 +3611,7 @@ async function attemptLoadWithToken(token, viewAsEmail){
 // v18.7: a data do card "Última atualização" é CALCULADA: a mais recente entre os itens deste array (data),
 // as linhas do Histórico da Wiki (WIKI_HISTORICO.d) e esta constante (reserva). Toda atualização do sistema deve
 // registrar uma linha no Histórico e/ou um item aqui — isso basta para a data acompanhar sozinha.
-const NOVIDADES_ATUALIZADO_EM='10/11/2026';
+const NOVIDADES_ATUALIZADO_EM='08/12/2026';
 function novidadesUltimaAtualizacao_(){
   const br=v=>{const m=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v||'');return m?m[3]+'-'+m[2]+'-'+m[1]:''};
   const iso=[br(NOVIDADES_ATUALIZADO_EM)];
@@ -3574,18 +3621,19 @@ function novidadesUltimaAtualizacao_(){
   return mx?mx.slice(8,10)+'/'+mx.slice(5,7)+'/'+mx.slice(0,4):NOVIDADES_ATUALIZADO_EM;
 }
 const NOVIDADES=[
+  {icone:'🏆', bg:'#eff6ff', cor:'#2563eb', titulo:'Destaques reconstruído: visão por Projetos e por Pessoas', descricao:'A página Destaques agora tem duas abas e um filtro de período único (mês atual, mês passado, 3 e 6 meses, ano ou mês específico). Em Projetos: pontos que exigem decisão, entregas e tarefas concluídas por mês, atraso, bloqueio e risco separados, destaques positivos com justificativa, esforço estimado × apontado com selo de cobertura e projetos que podem precisar de reforço. Em Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências e dependência de pessoas-chave — sem ranking de desempenho individual. Onde não há base suficiente aparece Dados insuficientes. Os antigos Top 5 foram substituídos. Exclusiva do Administrador.', paginas:['topexec'], data:'2026-12-08', tag:'Novo', tagCor:'nova'},
   {icone:'🗂️', bg:'#eff6ff', cor:'#2563eb', titulo:'Portfólio agora é a única tabela de projetos', descricao:'A aba Projetos e a sincronização com o Portfólio foram descontinuadas. O Portfólio recebe os dados do Zoho direto, com ID Projeto, Status / Estágio e E-mail GP, e o ID passa a ligar tarefas e horas ao projeto. Na Edição do Portfólio, os campos que vêm do Zoho aparecem travados (⟳) e a aba Sincronização Zoho deixou de existir.', paginas:['portfolioedit'], data:'2026-12-02', tag:'Novidade'},
   {icone:'🗓️', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade em dias úteis, com confiança dos dados', descricao:'A ociosidade agora distribui as horas previstas de cada tarefa apenas em dias úteis (descontando feriados) entre o início e o término, e a capacidade também usa dias úteis. Cada pessoa mostra a Confiança do cálculo; com poucos dados aparece “Dados insuficientes”. Tarefas vencidas, sem data e Backlog ficam sinalizadas à parte. Pessoas inativas saem de todas as estatísticas. Vale para Carga e Risco, Minha Equipe, Decisão de Alocação e Central de Comando.', paginas:['inteligencia','equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🔤', bg:'#eff6ff', cor:'#2563eb', titulo:'Menu em ordem alfabética', descricao:'As páginas de cada categoria do menu lateral agora aparecem em ordem alfabética, e a lista de páginas em Permissões segue a mesma ordem. Fica mais fácil encontrar o que você procura.', paginas:[], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'👥', bg:'#eff6ff', cor:'#2563eb', titulo:'Minha Equipe com novo visual e Ociosidade', descricao:'A página ganhou cards compactos, busca por pessoa, cargo ou área, indicadores clicáveis e filtros rápidos. O selo de status foi trocado pela Ociosidade da pessoa no período selecionado (Ocupação alta, Baixa, Moderada ou Elevada) e o percentil saiu dos cards.', paginas:['equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🔋', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade na Carga e Risco de Alocação', descricao:'A listagem Análise por Pessoa ganhou Área, Capacidade mensal, Horas alocadas, Horas disponíveis e a Ociosidade (%) com barra e classificação: Ocupação alta, Baixa, Moderada ou Elevada. Dá para ordenar pela maior ociosidade e ver o cálculo no tooltip. Sem capacidade cadastrada aparece “Não calculado”.', paginas:['inteligencia'], data:'2026-11-19', tag:'Novo', tagCor:'nova'},
-  {icone:'🧹', bg:'#f1f5f9', cor:'#475569', titulo:'Páginas Visão por Área, Gestão da Área e Pessoas Disponíveis removidas', descricao:'As três páginas saíram do menu e das permissões. Os dados continuam nas planilhas e a análise de capacidade está em Carga e Risco de Alocação.', paginas:[], data:'2026-11-19', tag:'Mudança', tagCor:'mudanca'},
-  {icone:'🎯', bg:'#eff6ff', cor:'#2563eb', titulo:'Decisão de Alocação com filtros em cascata', descricao:'A aba ganhou os filtros Head, Gestor, Pessoa, Área, Cliente, Projeto, Senioridade e Período (7, 15, 30 dias ou De–Até). Cada filtro só mostra opções que existem na combinação escolhida e nada é carregado até clicar em Filtrar.', paginas:['inteligencia'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
 ];
 // v20.1: a página Novidades exibe só os 6 cards mais recentes (os 6 primeiros acima, tomados ANTES do filtro por perfil).
 // Os anteriores ficam aqui e são exibidos na Wiki (1.15 · Novidades anteriores). Ao lançar uma novidade nova, inclua-a no topo de
 // NOVIDADES e mova o 7º card (o mais antigo) para o topo de NOVIDADES_ARQUIVO.
 const NOVIDADES_ARQUIVO=[
+  {icone:'🧹', bg:'#f1f5f9', cor:'#475569', titulo:'Páginas Visão por Área, Gestão da Área e Pessoas Disponíveis removidas', descricao:'As três páginas saíram do menu e das permissões. Os dados continuam nas planilhas e a análise de capacidade está em Carga e Risco de Alocação.', paginas:[], data:'2026-11-19', tag:'Mudança', tagCor:'mudanca'},
+  {icone:'🎯', bg:'#eff6ff', cor:'#2563eb', titulo:'Decisão de Alocação com filtros em cascata', descricao:'A aba ganhou os filtros Head, Gestor, Pessoa, Área, Cliente, Projeto, Senioridade e Período (7, 15, 30 dias ou De–Até). Cada filtro só mostra opções que existem na combinação escolhida e nada é carregado até clicar em Filtrar.', paginas:['inteligencia'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'📊', bg:'#eff6ff', cor:'#2563eb', titulo:'Carga e Risco com filtros por Head e Período', descricao:'Novos filtros Head e Período (7, 15, 30 dias, Todo o período ou De–Até), na ordem Head, Gestor, Pessoa, Período, Qtd. de Projetos e Situação, com efeito cascata entre eles. A página só carrega ao clicar em Aplicar filtro. Saem os filtros de Complexidade, Prioridade e Status da Tarefa.', paginas:['inteligencia'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🗂️', bg:'#eff6ff', cor:'#2563eb', titulo:'Edição do Portfólio com novo visual', descricao:'A tela de edição de projeto agora tem um resumo do projeto no topo, menu lateral com as etapas e seções numeradas (Identificação, Cronograma, Requisitos, Equipe por frente, Outras Informações e Zoho). A barra fixa mostra as alterações pendentes e traz Excluir e Salvar. Os campos e o salvamento continuam os mesmos.', paginas:['portfolioedit'], data:'2026-11-18', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🧭', bg:'#eff6ff', cor:'#2563eb', titulo:'Central de Comando em painel único', descricao:'A Central de Comando agora cabe numa tela só, sem rolagem da página: 4 cartões-resumo, decisões que exigem atenção, gráfico de horas dos últimos 6 meses, capacidade por área, Radar de alertas e projetos com tendência de atraso. Tudo que tem detalhe abre em janela (modal), e “Tratar” abre um painel lateral para registrar a decisão.', paginas:['futuristic'], data:'2026-11-18', tag:'Melhoria', tagCor:'melhoria'},
@@ -5303,7 +5351,7 @@ function montarCabecalhos_(){
     main.querySelector('h1').textContent=titulo; const pp=main.querySelector('p'); if(desc) pp.textContent=desc; else pp.remove();
     if(acoes.length){ const a=document.createElement('div'); a.className='hd-acts'; acoes.forEach(b=>{ const ic={'pd-editar-btn':['pencil','Editar'],'pd-historico-sr-btn':['history','Histórico de Status Reports'],'pd-export-pdf':['file-download','Exportar PDF'],'cal-export':['download','Exportar Excel']}[b.id]; if(ic) b.innerHTML='<i class="ti ti-'+ic[0]+'"></i> '+ic[1]; if(b.id==='pd-editar-btn') b.style.cssText='display:none'; else if(b.tagName==='BUTTON') b.removeAttribute('style'); a.appendChild(b); }); main.appendChild(a); }
     hd.appendChild(top); hd.appendChild(main);
-    const tabs=sec.querySelector('#pa-tabs, #nt-tabs, #page-avisos .av-tabs')||(name==='avisos'?sec.querySelector('.av-tabs'):null);
+    const tabs=sec.querySelector('#pa-tabs, #nt-tabs, #ds-tabs, #page-avisos .av-tabs')||(name==='avisos'?sec.querySelector('.av-tabs'):null);
     if(tabs){ const w=document.createElement('div'); w.className='hd-tabs'; w.appendChild(tabs); tabs.style.margin='0'; hd.appendChild(w); }
     if(ph) { if(eq) eq.remove(); else ph.remove(); }
     if(fh) fh.remove();
@@ -10793,226 +10841,99 @@ function renderProjDetail(pjName){
   renderGanttChart(tasks);
 }
 
-// === TOP EXECUTIVO ===
-function rankRow(i,label,value,sub){
-  return '<div class="top5-row"><div class="top5-rank">'+(i+1)+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:2px"><strong>'+label+'</strong><span>'+value+'</span></div>'+(sub?'<div style="font-size:11px;color:var(--text-faint)">'+sub+'</div>':'')+'</div></div>';
+// === DESTAQUES (v22.8): duas visões executivas (Projetos / Pessoas), cálculo no servidor (ação "destaques"), só Administrador ===
+const DS={aba:'pj',per:'ant',mes:'',seq:0,dados:null,iniciado:false,det:[]};
+const DS_KPI_PJ={ativos:['Projetos ativos','briefcase','Em Andamento + Sustentação, posição de hoje.',0],entregas:['Entregas no período','package','Projetos com Data Entrega dentro do período.',1],risco:['Em risco','shield-exclamation','Ativos com Risco Alto no último Status Report ou ritmo de horas abaixo do esperado.',0],atrasados:['Atrasados','clock-exclamation','Ativos com previsão vencida e sem Data Entrega (Pausado fora). Tarefa bloqueada não conta como atraso.',0],exec:['Esforço acumulado','gauge','Horas apontadas ÷ estimadas do projeto (acumulado), só ativos com pelo menos 50% das tarefas estimadas.',0]};
+const DS_KPI_PE={consideradas:['Pessoas consideradas','users','Ativas e que participam das análises.',0],comConcl:['Com tarefas concluídas','circle-check','Pessoas com participação em tarefa concluída no período (tarefa com 2+ responsáveis conta para cada um).',1],ocupacao:['Ocupação média','chart-donut-3','(Apontadas + horas previstas restantes) ÷ capacidade contratual individual no período.',0],sobrecarga:['Possível sobrecarga','flame','Ocupação acima de 100% da capacidade.',0],disponiveis:['Com disponibilidade','user-check','Capacidade livre acima de 25%, com alocação conhecida.',0]};
+function dsE(v){return paEscHtml_(v);}
+function dsMesRot_(ym){const p=String(ym).split('-');return (ML[p[1]]||p[1])+'/'+p[0].slice(2);}
+function dsTagCls_(t){t=String(t||'').toLowerCase();if(/^(alto|intervenção)$/.test(t))return 'e';if(/(médio|avaliar|ritmo)/.test(t))return 'w';if(/(sem sr)/.test(t))return 'v';if(/(baixo|no prazo|^\+)/.test(t))return 'o';return '';}
+function dsIniciar_(){
+  if(DS.iniciado) return; DS.iniciado=true;
+  const sel=document.getElementById('ds-mes'), now=new Date(), o=['<option value="">Mês específico…</option>'];
+  for(let i=1;i<=12;i++){ const d=new Date(now.getFullYear(),now.getMonth()-i,1), m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); o.push('<option value="'+m+'">'+ML[m.slice(5)]+'/'+m.slice(0,4)+'</option>'); }
+  sel.innerHTML=o.join('');
+  document.querySelectorAll('#ds-tabs .ds-tab').forEach(b=>b.addEventListener('click',()=>{ DS.aba=b.dataset.v; document.querySelectorAll('#ds-tabs .ds-tab').forEach(x=>x.classList.toggle('a',x===b)); dsFechar_(); if(DS.dados) dsDesenhar_(); }));
+  document.querySelectorAll('#ds-seg button').forEach(b=>b.addEventListener('click',()=>{ DS.per=b.dataset.p; DS.mes=''; sel.value=''; document.querySelectorAll('#ds-seg button').forEach(x=>x.classList.toggle('a',x===b)); dsCarregar_(); }));
+  sel.addEventListener('change',()=>{ if(!sel.value) return; DS.per='esp'; DS.mes=sel.value; document.querySelectorAll('#ds-seg button').forEach(x=>x.classList.remove('a')); dsCarregar_(); });
+  document.getElementById('ds-x').addEventListener('click',dsFechar_);
+  document.getElementById('page-topexec').addEventListener('click',e=>{ const r=e.target.closest('[data-dd]'); if(r) dsAbrir_(+r.dataset.dd); const k=e.target.closest('[data-dk]'); if(k) dsKpi_(k.dataset.dk); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') dsFechar_(); });
 }
-function initTopExec(){
-  initPeriodSeg('topexec-periodo-seg','f-topexec-de','f-topexec-ate',renderTopExec);
-  renderTopExec();
+function dsFechar_(){ const d=document.getElementById('ds-drawer'); if(d){ d.classList.remove('o'); d.setAttribute('aria-hidden','true'); } }
+function dsAbrirHtml_(t,html){ document.getElementById('ds-dt').textContent=t; document.getElementById('ds-db').innerHTML=html; const d=document.getElementById('ds-drawer'); d.classList.add('o'); d.setAttribute('aria-hidden','false'); }
+function dsKv_(a){ return '<div class="ds-kv">'+a.map(x=>'<span>'+dsE(x[0])+'</span><div>'+dsE(x[1])+'</div>').join('')+'</div>'; }
+function dsAbrir_(i){ const x=DS.det[i]; if(!x) return; dsAbrirHtml_(x.t,dsKv_(x.d)+(x.pj?'<div class="ds-foot">'+projetoLinkHtml(x.t,'Abrir o projeto')+'</div>':'')); }
+function dsLista_(arr,vazio){ return arr&&arr.length?'<div class="ds-lista">'+arr.map(r=>'<div class="ds-li"><div><b>'+dsE(r.n)+'</b><div class="ds-s">'+dsE(r.s||'')+'</div></div>'+(r.r?'<b class="ds-r">'+dsE(r.r)+'</b>':'')+'</div>').join('')+'</div>':'<div class="ds-vazio">'+(vazio||'Nada a listar neste período.')+'</div>'; }
+function dsKpi_(id){
+  const r=DS.dados; if(!r) return; const isPj=DS.aba==='pj', def=(isPj?DS_KPI_PJ:DS_KPI_PE)[id]; if(!def) return;
+  const k=(isPj?r.projetos:r.pessoas).kpis.find(x=>x.id===id)||{}; let corpo='';
+  if(isPj){ const L=r.projetos.listas; corpo=id==='ativos'?dsLista_(L.ativos):id==='entregas'?dsLista_(L.entregas,'Nenhuma entrega no período.'):id==='risco'?dsLista_(L.risco):id==='atrasados'?dsLista_(L.atrasados,'Nenhum projeto atrasado.'):dsLista_(r.projetos.esforco.map(e=>({n:e.projeto,s:e.est===null?'Dados insuficientes (cobertura '+(e.cob===null?'—':e.cob+'%')+')':'Estimadas '+fHM_(e.est)+' · apontadas '+fHM_(e.apo),r:e.desvio===null?'':(e.desvio>0?'+':'')+e.desvio+'%'})));
+  } else { const L=r.pessoas.listas; corpo=id==='comConcl'?dsLista_(L.comConcl):id==='sobrecarga'?dsLista_(L.sobrecarga,'Ninguém acima de 100%.'):id==='disponiveis'?dsLista_(L.disponiveis):id==='ocupacao'?dsLista_(L.areas.map(a=>({n:a.area,s:a.pessoas+' pessoa(s)'+(a.sobre?' · '+a.sobre+' acima de 100%':''),r:a.pct===null?'Dados insuficientes':a.pct+'%'}))):'<div class="ds-vazio">Total de pessoas ativas que participam das análises.</div>'; }
+  dsAbrirHtml_(def[0],dsKv_([['Definição',def[2]],['Tipo',k.tipo||''],['Valor',k.v===null||k.v===undefined?'Dados insuficientes':String(k.v)+(id==='exec'||id==='ocupacao'?'%':'')]])+'<div style="margin-top:10px"></div>'+corpo);
 }
-function computeTopExecPeriod(de,ate){
-  const ativos=D.pj.filter(p=>p.st==='Em Andamento'||p.st==='Sustentação');
-
-  // Saúde de Entrega (no período): tarefas vencendo no período vs concluídas no período
-  const saude=[];
-  ativos.forEach(p=>{
-    const tasks=PROJ_TASKS[p.pj]||[];
-    let vencem=0,concluidas=0,bloq=0;
-    tasks.forEach(t=>{
-      if(t.dt_venc_iso && inRange(t.dt_venc_iso,de,ate)) vencem++;
-      const concIso=t.dt_conc?brToIso(t.dt_conc):null;
-      if(concIso && inRange(concIso,de,ate)) concluidas++;
-      if((t.status||'').toLowerCase().indexOf('block')!==-1) bloq++;
-    });
-    if(vencem>=1||concluidas>=1){
-      const pct=vencem>0?Math.round(concluidas/vencem*100):(concluidas>0?100:0);
-      saude.push({pj:p.pj,cl:p.cl,pct,vencem,concluidas,bloq});
-    }
-  });
-  saude.sort((a,b)=>b.pct-a.pct || b.concluidas-a.concluidas);
-
-  // Áreas Mais Produtivas (no período): concluídas na área / horas na área, ambos no período
-  const areaConclPeriod={};
-  getFutAllTasks().forEach(t=>{
-    const concIso=t.dt_conc?brToIso(t.dt_conc):null;
-    if(concIso && inRange(concIso,de,ate) && t.resp){
-      const info=D.p.find(pp=>pp.a===t.resp);
-      if(info && info.area) areaConclPeriod[info.area]=(areaConclPeriod[info.area]||0)+1;
-    }
-  });
-  const areaProd=[];
-  Object.entries(AREAS).forEach(([areaName,d])=>{
-    let hrs=0;
-    Object.entries(d.ad||{}).forEach(([dt,v])=>{ if(inRange(dt,de,ate)) hrs+=v[0]; });
-    const concl=areaConclPeriod[areaName]||0;
-    if(hrs>1) areaProd.push({n:areaName,ratio:Math.round(concl/hrs*1000)/1000,concl,hrs:Math.round(hrs*10)/10});
-  });
-  areaProd.sort((a,b)=>b.ratio-a.ratio);
-
-  // Clientes com Portfólio Mais Saudável (no período)
-  const cliPeriodPcts={};
-  ativos.forEach(p=>{
-    const tasks=PROJ_TASKS[p.pj]||[];
-    let vencem=0,concluidas=0;
-    tasks.forEach(t=>{
-      if(t.dt_venc_iso && inRange(t.dt_venc_iso,de,ate)) vencem++;
-      const concIso=t.dt_conc?brToIso(t.dt_conc):null;
-      if(concIso && inRange(concIso,de,ate)) concluidas++;
-    });
-    if(vencem>=1){ (cliPeriodPcts[p.cl]=cliPeriodPcts[p.cl]||[]).push(concluidas/vencem*100); }
-  });
-  const cliSaude=[];
-  Object.entries(cliPeriodPcts).forEach(([c,arr])=>{
-    const avg=arr.reduce((s,v)=>s+v,0)/arr.length;
-    cliSaude.push({n:c,pct:Math.round(avg*10)/10,proj:arr.length});
-  });
-  cliSaude.sort((a,b)=>b.pct-a.pct);
-
-  // Pessoas com Maior Risco de Sobrecarga (no período): horas do período + tarefas em aberto vencendo no período
-  const nameToEmailMap={}; D.p.forEach(pp=>{ if(pp.a && pp.email) nameToEmailMap[pp.a]=pp.email.toLowerCase(); });
-  const horasPeriodPerson={},tarefasAbertasPerson={};
-  Object.entries(PM).forEach(([person,days])=>{
-    Object.entries(days).forEach(([d,v])=>{
-      if(d==='sem-data') return; if(!inRange(d,de,ate)) return;
-      horasPeriodPerson[person]=(horasPeriodPerson[person]||0)+v[0];
-    });
-  });
-  getFutAllTasks().forEach(t=>{
-    if(t.resp && t.dt_venc_iso && inRange(t.dt_venc_iso,de,ate) && !t.dt_conc){
-      const ek=nameToEmailMap[t.resp]||t.resp; // chave por e-mail (mesma base do PM)
-      tarefasAbertasPerson[ek]=(tarefasAbertasPerson[ek]||0)+1;
-    }
-  });
-  const maxH=Math.max(1,...Object.values(horasPeriodPerson),0);
-  const maxT=Math.max(1,...Object.values(tarefasAbertasPerson),0);
-  const overloadKeys=new Set([...Object.keys(horasPeriodPerson),...Object.keys(tarefasAbertasPerson)]);
-  const overload=[];
-  overloadKeys.forEach(person=>{
-    const h=horasPeriodPerson[person]||0, tk=tarefasAbertasPerson[person]||0;
-    if(h>0||tk>0){
-      const score=(h/maxH*0.6+tk/maxT*0.4)*100;
-      const pInfo=D.p.find(pp=>(pp.email||'').toLowerCase()===person);
-      overload.push({n:pInfo?pInfo.a:person,score:Math.round(score*10)/10,horas:Math.round(h*10)/10,tarefas_abertas:tk});
-    }
-  });
-  overload.sort((a,b)=>b.score-a.score);
-
-  return{saude:saude.slice(0,5),area_prod:areaProd.slice(0,5),cli_saude:cliSaude.slice(0,5),overload:overload.slice(0,5)};
-}
-async function renderTopExec(){
-  const[de,ate]=getDateRange('f-topexec-de','f-topexec-ate');
-  const periodoAtivo = !!(de||ate);
-  // v14.7 — SOB DEMANDA POR CAMPO: EXECTOP, PM e PPREVISTO são necessários
-  // sempre que esta página é aberta (o ranking "Ociosidade Semanal" mais
-  // abaixo usa PM/PPREVISTO mesmo sem nenhum período selecionado — achado ao
-  // auditar a função linha por linha, não fazia parte da lista original de
-  // campos por página). PROJ_TASKS só é buscado quando um período é
-  // efetivamente selecionado (computeTopExecPeriod), nunca na abertura
-  // simples da página — igual pedido. Campos já carregados não geram nova
-  // chamada de rede (ver garantirCampos_).
-  const camposTopExec=['EXECTOP','PM','PPREVISTO'].concat(periodoAtivo?['PROJ_TASKS']:[]);
+async function dsCarregar_(){
+  const corpo=document.getElementById('ds-corpo'), seq=++DS.seq;
+  corpo.innerHTML=loadingInlineHtml('Calculando os Destaques…');
   try{
-    await garantirCampos_(camposTopExec);
-  }catch(e){
-    console.warn('Falha ao carregar dados de Destaques/Top Executivo.',e);
-    const detalhe=(e&&e.message)?' ('+e.message+')':'';
-    mostrarErroLoadingGlobal('Não foi possível carregar os dados desta página.'+detalhe, ()=>renderTopExec());
-    return;
-  }
-  const P=EXECTOP.positivos, N=EXECTOP.negativos;
-  const PP = periodoAtivo ? computeTopExecPeriod(de,ate) : null;
-  const tagPeriodo = periodoAtivo ? ' (no período)' : ' (geral)';
-  const tagGeral = ' (geral)';
-
-  document.getElementById('topexec-scope-note').innerHTML = periodoAtivo
-    ? '📅 <b>Saúde de Entrega</b>, <b>Áreas Produtivas</b>, <b>Clientes Saudáveis</b> e <b>Sobrecarga</b> recalculados para o período selecionado · os demais rankings (atrasos, bloqueios, zumbi, etc.) são sempre em tempo real (estado atual do portfólio)'
-    : '📅 Selecione um período acima para recalcular Saúde de Entrega, Áreas Produtivas, Clientes Saudáveis e Sobrecarga apenas com a atividade desse intervalo';
-
-  let h='';
-
-  h+='<h2 style="font-size:16px;margin-bottom:12px;color:var(--st-feito,#22c55e)">🟢 Lado Positivo — Reconhecimento e Eficiência</h2>';
-  h+='<div class="grid grid-2b" style="margin-bottom:20px">';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>✅ Projetos com Melhor Saúde de Entrega<span class="sub">'+tagPeriodo+'</span></h3></div>';
-  if(periodoAtivo){
-    h+=PP.saude.map((x,i)=>rankRow(i,projetoLinkHtml(x.pj),x.pct+'% concluído',x.cl+' · '+x.concluidas+'/'+x.vencem+' tarefa(s) no período'+(x.bloq>0?' · '+x.bloq+' bloqueada(s)':''))).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem tarefas vencendo/concluídas no período.</p>';
-  }else{
-    h+=P.saude.map((x,i)=>rankRow(i,projetoLinkHtml(x.pj),x.pct+'% concluído',x.cl+(x.bloq>0?' · '+x.bloq+' bloqueada(s)':'')+(x.pct_est!=null?' · '+x.pct_est+'% do estimado':''))).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes.</p>';
-  }
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>🎯 Gerentes com Melhor Índice de Entrega no Prazo<span class="sub">'+tagGeral+'</span></h3></div>';
-  h+=P.ger_prazo.map((x,i)=>rankRow(i,personLinkHtml(x.n),x.pct+'%',x.no_atraso+' de '+x.total+' projeto(s) no prazo')).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes.</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>📐 Pessoas com Melhor Aderência ao Estimado<span class="sub">'+tagGeral+'</span></h3></div>';
-  h+=P.aderencia.map((x,i)=>rankRow(i,personLinkHtml(x.n),x.ratio+'% do estimado',fH(x.hest)+' est. · '+fH(x.hap)+' real.')).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes.</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>⚙️ Áreas Mais Produtivas<span class="sub">'+tagPeriodo+' · tarefas concluídas / hora</span></h3></div>';
-  if(periodoAtivo){
-    h+=PP.area_prod.map((x,i)=>rankRow(i,x.n,x.ratio+' tar/h',x.concl+' concluídas em '+fH(x.hrs)+' no período')).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes no período.</p>';
-  }else{
-    h+=P.area_prod.map((x,i)=>rankRow(i,x.n,x.ratio+' tar/h',x.concl+' concluídas em '+fH(x.hrs))).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes.</p>';
-  }
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>💚 Clientes com Portfólio Mais Saudável<span class="sub">'+tagPeriodo+'</span></h3></div>';
-  if(periodoAtivo){
-    h+=PP.cli_saude.map((x,i)=>rankRow(i,x.n,x.pct+'% conclusão no período',x.proj+' projeto(s) com atividade')).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes no período.</p>';
-  }else{
-    h+=P.cli_saude.map((x,i)=>rankRow(i,x.n,x.pct+'% conclusão média',x.proj+' projeto(s)')).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes.</p>';
-  }
-  h+='</div>';
-
-  h+='</div>';
-
-  h+='<h2 style="font-size:16px;margin-bottom:12px;color:var(--st-bloqueado,#ef4444)">🔴 Lado Negativo — Risco e Atenção</h2>';
-  h+='<div class="grid grid-2b">';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>⏰ Projetos Mais Atrasados<span class="sub"> (atual)</span></h3></div>';
-  h+=N.atrasados.map((x,i)=>rankRow(i,projetoLinkHtml(x.pj),x.dias+' dia(s) de atraso',x.cl+' · GP: '+personLinkHtml(x.gp))).join('')||'<p style="color:var(--text-faint);font-size:13px">Nenhum projeto atrasado. 🎉</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>🐌 Projetos Represados<span class="sub"> (atual)</span></h3><span class="sub">ritmo de consumo de horas abaixo do cronograma</span></div>';
-  const represados=D.pj.filter(p=>p.st==='Em Andamento'||p.st==='Sustentação').map(p=>({p,r:computeRitmoProjeto(p)})).filter(x=>x.r&&x.r.diff<=-20).sort((a,b)=>a.r.diff-b.r.diff).slice(0,5);
-  h+=represados.map((x,i)=>rankRow(i,x.p.pj,x.r.pctConsumo+'% das horas ('+x.r.pctCronograma+'% do prazo)',x.p.cl+' · '+(x.r.diff)+'pp de diferença')).join('')||'<p style="color:var(--text-faint);font-size:13px">Nenhum projeto represado. 🎉</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>💸 Projetos com Maior Estouro de Horas<span class="sub">'+tagGeral+'</span></h3></div>';
-  h+=N.estouro.map((x,i)=>rankRow(i,projetoLinkHtml(x.pj),x.pct+'% do estimado',x.cl+' · '+fH(x.apo)+' de '+fH(x.est)+' previstas')).join('')||'<p style="color:var(--text-faint);font-size:13px">Nenhum projeto com estouro. 🎉</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>🧟 Projetos "Zumbi"<span class="sub"> (atual)</span></h3><span class="sub">sem apontamento há 30+ dias</span></div>';
-  h+=N.zumbi.map((x,i)=>rankRow(i,projetoLinkHtml(x.pj),x.nunca?'Nunca apontado':x.dias_sem+' dias sem apontamento',x.cl+' · GP: '+personLinkHtml(x.gp))).join('')||'<p style="color:var(--text-faint);font-size:13px">Nenhum projeto zumbi. 🎉</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>🔥 Pessoas com Maior Risco de Sobrecarga<span class="sub">'+tagPeriodo+'</span></h3></div>';
-  if(periodoAtivo){
-    h+=PP.overload.map((x,i)=>rankRow(i,personLinkHtml(x.n),'Score '+x.score,fH(x.horas)+' no período · '+x.tarefas_abertas+' tarefa(s) vencendo no período')).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes no período.</p>';
-  }else{
-    h+=N.overload.map((x,i)=>rankRow(i,personLinkHtml(x.n),'Score '+x.score,fH(x.horas)+' · '+x.tarefas_abertas+' tarefa(s) em aberto')).join('')||'<p style="color:var(--text-faint);font-size:13px">Sem dados suficientes.</p>';
-  }
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>💤 Pessoas com Maior Ociosidade Semanal<span class="sub"> (atual)</span></h3><span class="sub">horas previstas x executadas nesta semana</span></div>';
-  const [ociMon,ociSun]=getMondaySunday(new Date());
-  const ociosidadeRanking=PESA_().filter(p=>p.a).map(p=>{
-    const ek=(p.email||'').toLowerCase();
-    const hPrev=Object.entries(PPREVISTO[ek]||{}).filter(([d])=>d>=ociMon&&d<=ociSun).reduce((s,[,v])=>s+v,0);
-    const hExec=Object.entries(PM[ek]||{}).filter(([d])=>d!=='sem-data'&&d>=ociMon&&d<=ociSun).reduce((s,[,v])=>s+v[0],0);
-    const pct=hPrev>0?Math.max(0,Math.round((1-hExec/hPrev)*100)):null;
-    return{n:p.a,pct,hPrev,hExec};
-  }).filter(x=>x.pct!==null&&x.pct>=25).sort((a,b)=>b.pct-a.pct).slice(0,5);
-  h+=ociosidadeRanking.map((x,i)=>rankRow(i,personLinkHtml(x.n),x.pct+'% ocioso',fH(x.hExec)+' de '+fH(x.hPrev)+' previstas nesta semana')).join('')||'<p style="color:var(--text-faint);font-size:13px">Ninguém com ociosidade relevante esta semana. 🎉</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>📅 Gerentes com Mais Projetos Atrasados<span class="sub"> (atual)</span></h3></div>';
-  h+=N.ger_atraso.map((x,i)=>rankRow(i,personLinkHtml(x.n),x.v+' projeto(s)','')).join('')||'<p style="color:var(--text-faint);font-size:13px">Nenhum gerente com projetos atrasados. 🎉</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>🚫 Projetos com Mais Tarefas Bloqueadas<span class="sub"> (atual)</span></h3></div>';
-  h+=N.bloqueados.map((x,i)=>rankRow(i,projetoLinkHtml(x.pj),x.bloq+' bloqueada(s)',x.cl)).join('')||'<p style="color:var(--text-faint);font-size:13px">Nenhuma tarefa bloqueada. 🎉</p>';
-  h+='</div>';
-
-  h+='<div class="top5-card"><div class="card-title"><h3>⚠️ Clientes em Risco<span class="sub"> (atual)</span></h3><span class="sub">atraso + baixa conclusão</span></div>';
-  h+=N.cli_risco.map((x,i)=>rankRow(i,x.n,'Score '+x.score,x.atraso_count+' atrasado(s) · '+x.avg_pct+'% conclusão média')).join('')||'<p style="color:var(--text-faint);font-size:13px">Nenhum cliente em risco. 🎉</p>';
-  h+='</div>';
-
-  h+='</div>';
-  document.getElementById('topexec-content').innerHTML=h;
+    const r=await loadDataJSONPComRetry(feUrl_('destaques','&periodo='+encodeURIComponent(DS.per)+(DS.mes?'&mes='+encodeURIComponent(DS.mes):'')),1);
+    if(seq!==DS.seq) return;
+    if(!r||r.ok===false){ corpo.innerHTML='<div class="ds-vazio">'+(r&&r.semPermissao?'Seu perfil não tem acesso a esta página.':dsE((r&&r.message)||'Não foi possível carregar.'))+'</div>'; return; }
+    DS.dados=r; dsDesenhar_();
+  }catch(err){ if(seq===DS.seq) corpo.innerHTML='<div class="ds-vazio">Erro ao carregar os Destaques. Tente novamente.</div>'; }
 }
+function dsKpiRow_(kpis,defs,pj){
+  return '<div class="ds-kpis">'+kpis.map(k=>{
+    const d=defs[k.id], t=k.tend||{}, v=k.v===null||k.v===undefined?'—':(k.id==='exec'||k.id==='ocupacao'?k.v+'%':k.v);
+    let cmp='<span class="ds-eq">● sem comparação</span>';
+    if(t.dir&&t.dir!=='sem'&&t.delta!==null){ const seta=t.dir==='sobe'?'▲':(t.dir==='desce'?'▼':'●'), bom=d[3]?(t.dir==='sobe'?'up':(t.dir==='desce'?'dn':'eq')):'eq'; cmp='<span class="ds-'+bom+'">'+seta+' '+(t.delta>0?'+':'')+String(t.delta).replace('.',',')+'%</span>'+(k.ant!==undefined&&k.ant!==null?'<span class="ds-s">antes: '+k.ant+'</span>':''); }
+    return '<button type="button" class="ds-k" data-dk="'+k.id+'"><div class="ds-kl"><span>'+dsE(d[0])+'</span><i class="ti ti-'+d[1]+'"></i></div><div class="ds-kv1">'+dsE(v)+'</div><div class="ds-kd">'+cmp+'<span class="ds-tag">'+dsE(k.tipo||'')+'</span></div>'+(k.nota&&k.v===null?'<div class="ds-s">'+dsE(k.nota)+'</div>':'')+'</button>';
+  }).join('')+'</div>';
+}
+function dsBars_(serie,hl){
+  const W=520,H=150,m=26,n=serie.length,mx=Math.max(1,...serie.map(s=>s.v)),bw=Math.min(46,(W-m*2)/n-14); let s='<svg viewBox="0 0 '+W+' '+(H+24)+'" width="100%" role="img" aria-label="Gráfico de barras por mês"><line class="ds-ax" x1="'+m+'" x2="'+(W-m)+'" y1="'+H+'" y2="'+H+'"/>';
+  serie.forEach((it,i)=>{ const x=m+(i+.5)*(W-m*2)/n-bw/2, h=Math.round(it.v/mx*(H-26)), ativo=i===hl; s+='<g><title>'+dsMesRot_(it.mes)+': '+it.v+'</title><rect x="'+x+'" y="'+(H-h)+'" width="'+bw+'" height="'+h+'" rx="4" fill="var(--ds-b)" opacity="'+(ativo?1:.5)+'"/><text x="'+(x+bw/2)+'" y="'+(H-h-5)+'" text-anchor="middle" class="ds-bv">'+it.v+'</text><text x="'+(x+bw/2)+'" y="'+(H+16)+'" text-anchor="middle">'+ML[it.mes.slice(5)]+'</text></g>'; });
+  return s+'</svg>';
+}
+function dsCard_(ico,tit,tag,corpo,cor){ return '<div class="ds-card"><div class="ds-ch"><i class="ti ti-'+ico+'"'+(cor?' style="color:var(--ds-'+cor+')"':'')+'></i><h3>'+dsE(tit)+'</h3>'+(tag?'<span class="ds-tag '+(cor||'')+'">'+dsE(tag)+'</span>':'')+'</div><div class="ds-cb">'+corpo+'</div></div>'; }
+function dsRows_(arr,pj,vazio){
+  if(!arr||!arr.length) return '<div class="ds-vazio">'+(vazio||'Nada a destacar neste período.')+'</div>';
+  return arr.map(r=>{ let at=''; if(r.d){ DS.det.push({t:r.n,d:r.d,pj:!!pj}); at=' data-dd="'+(DS.det.length-1)+'"'; }
+    return '<div class="ds-row'+(at?' clic':'')+'"'+at+'><div><div class="ds-n">'+dsE(r.n)+'</div><div class="ds-s">'+dsE(r.s||'')+'</div></div>'+(r.tag?'<span class="ds-tag '+(r.cor||dsTagCls_(r.tag))+'">'+dsE(r.tag)+'</span>':(r.r?'<b class="ds-r">'+dsE(r.r)+'</b>':''))+'</div>'; }).join('');
+}
+function dsDesenhar_(){
+  const r=DS.dados, p=r.periodo, c=document.getElementById('ds-corpo'); DS.det=[];
+  document.getElementById('ds-ctx').innerHTML='<span class="ds-tag"><i class="ti ti-calendar"></i> '+dsE(p.rotulo)+'</span><span>'+dsE(p.comparacao)+'</span><span class="ds-tag w">'+dsE(p.base)+'</span><span class="ds-tag">posição atual = situação de hoje, mesmo ao olhar meses passados</span>';
+  c.innerHTML=DS.aba==='pj'?dsProjetos_(r):dsPessoas_(r);
+}
+function dsProjetos_(r){
+  const P=r.projetos, ult=P.serieEntregas.length-1;
+  let h='';
+  if(P.decisoes.length){ h+='<div class="ds-dec"><h3><i class="ti ti-alert-triangle"></i>'+P.decisoes.length+' ponto(s) exigem decisão da gestão</h3><ul>'+P.decisoes.map(d=>{ DS.det.push({t:d.tag,d:d.d,pj:false}); return '<li data-dd="'+(DS.det.length-1)+'"><span class="ds-tag '+d.cor+'">'+dsE(d.tag)+'</span><span>'+d.txt+'</span><span class="ds-ac">'+dsE(d.ac)+' <i class="ti ti-chevron-right"></i></span></li>'; }).join('')+'</ul></div>'; }
+  h+=dsKpiRow_(P.kpis,DS_KPI_PJ,true);
+  h+='<div class="ds-g2">'+dsCard_('chart-bar','Entregas por mês','movimentação',dsBars_(P.serieEntregas,ult))+dsCard_('circle-check','Tarefas concluídas por mês','movimentação',dsBars_(P.serieTarefas,ult)+'<div class="ds-foot">Tarefas cadastradas desde 01/06/2026, sem Backlog, Reuniões e Cancelado.</div>')+'</div>';
+  h+='<div class="ds-g3">'+dsCard_('clock-exclamation','Atraso','previsão vencida',dsRows_(P.atraso,true,'Nenhum projeto atrasado.')+(P.totais.atraso>P.atraso.length?'<div class="ds-foot">Mostrando '+P.atraso.length+' de '+P.totais.atraso+'. Veja todos no cartão “Atrasados”.</div>':''),'e')
+    +dsCard_('ban','Bloqueio','tarefas Blocked',dsRows_(P.bloqueio,true,'Nenhuma tarefa bloqueada em projeto ativo.'),'w')
+    +dsCard_('shield-exclamation','Risco','último Status Report',dsRows_(P.risco,true,'Nenhum projeto em risco.'),'v')+'</div>';
+  h+='<div class="ds-lim"><i class="ti ti-info-circle"></i><span><b>Atraso, bloqueio e risco são medidos separadamente.</b> Tarefa bloqueada não torna o projeto atrasado; projeto com Data Entrega nunca aparece como atrasado.</span></div>';
+  const esf=P.esforco.length?'<table class="ds-t"><thead><tr><th>Projeto</th><th class="num">Estim.</th><th class="num">Apont.</th><th class="num">No período</th><th class="num">Desvio</th><th>Cobertura</th></tr></thead><tbody>'+P.esforco.map(e=>'<tr><td>'+dsE(e.projeto)+'</td><td class="num">'+(e.est===null?'—':fHM_(e.est))+'</td><td class="num">'+fHM_(e.apo)+'</td><td class="num">'+fHM_(e.noPeriodo)+'</td><td class="num">'+(e.desvio===null?'<span class="ds-tag e">dados insuficientes</span>':(e.desvio>0?'+':'')+e.desvio+'%')+'</td><td><span class="ds-tag '+(e.cob===null?'e':e.cob>=70?'o':e.cob>=50?'w':'e')+'">'+(e.cob===null?'—':e.cob+'%')+'</span></td></tr>').join('')+'</tbody></table>':'<div class="ds-vazio">Sem horas apontadas no período.</div>';
+  h+='<div class="ds-g2">'+dsCard_('thumb-up','Destaques positivos','',dsRows_(P.positivos,false,'Nenhum destaque positivo no período.'),'o')+dsCard_('hourglass','Esforço: estimadas × apontadas','acumulado',esf+'<div class="ds-foot">Estimadas e apontadas são o total do projeto; “No período” é só o que foi apontado nele. O desvio só é calculado com pelo menos 50% das tarefas estimadas; abaixo disso aparece <b>Dados insuficientes</b>, nunca zero.</div>')+'</div>';
+  h+=dsCard_('users-plus','Projetos que podem exigir reforço de equipe','',dsRows_(P.reforco,true,'Nenhum projeto com sinais combinados de pressão e dependência.'));
+  return h;
+}
+function dsPessoas_(r){
+  const P=r.pessoas, ult=P.seriePessoas.length-1, conf={alta:'o',média:'w',baixa:'e'}[r.confianca]||'w';
+  let h='<div class="ds-lim"><i class="ti ti-scale"></i><span><b>Sem ranking de desempenho individual.</b> Esta visão mostra contribuição, ocupação e distribuição. Onde a base é insuficiente (estimativas, responsável), o indicador mostra o selo de confiança e <b>Dados insuficientes</b>.</span></div>';
+  h+=dsKpiRow_(P.kpis,DS_KPI_PE,false);
+  const areas=P.areas.map(a=>'<div class="ds-cap"><span>'+dsE(a.area)+'</span><div class="ds-bar" title="'+(a.pct===null?'Dados insuficientes':a.pct+'% da capacidade')+'"><i class="'+(a.pct>100?'e':a.pct>85?'w':'')+'" style="width:'+Math.min(100,a.pct||0)+'%"></i></div><b>'+(a.pct===null?'—':a.pct+'%')+'</b></div>').join('')+'<div class="ds-foot">Comprometido = apontadas + horas previstas restantes ÷ capacidade contratual individual (dias úteis, feriados e entrada/saída respeitados). Visão por área, não por indivíduo.'+(P.semCapacidade?' '+P.semCapacidade+' pessoa(s) sem capacidade definida ficam fora do percentual.':'')+'</div>';
+  h+='<div class="ds-g2">'+dsCard_('chart-donut-3','Ocupação da capacidade por área','confiança '+r.confianca,areas)+dsCard_('trending-up','Pessoas com entrega por mês','movimentação',dsBars_(P.seriePessoas,ult))+'</div>';
+  h+='<div class="ds-g3">'+dsCard_('flame','Possível sobrecarga','> 100% da capacidade',dsRows_(P.sobrecarga,false,'Ninguém acima de 100%.')+(P.totais.sobrecarga>P.sobrecarga.length?'<div class="ds-foot">Mostrando '+P.sobrecarga.length+' de '+P.totais.sobrecarga+'. Lista completa no cartão “Possível sobrecarga”.</div>':'')+'<div class="ds-foot"><span class="ds-tag '+conf+'">confiança '+dsE(r.confianca)+'</span> estimativas cobrem '+(r.coberturaEstimativa===null?'—':r.coberturaEstimativa+'%')+' das tarefas dos projetos ativos.</div>','e')
+    +dsCard_('user-check','Disponíveis para novos projetos','capacidade livre',dsRows_(P.disponiveis,false,'Ninguém com folga confirmada.')+'<div class="ds-foot">Só aparece quem tem alocação conhecida (estimativa ou horas previstas).</div>','o')
+    +dsCard_('list-check','Pendências e bloqueios','posição atual',dsRows_(P.pendencias,false))+'</div>';
+  h+='<div class="ds-g2">'+dsCard_('affiliate','Concentração e dependência de pessoas-chave','horas de tarefas no período',dsRows_(P.dependencia,true,'Sem concentração relevante no período.'))+dsCard_('stars','Destaques de contribuição','por área',dsRows_(P.contribuicao,false,'Sem tarefas concluídas no período.')+'<div class="ds-foot">Participação em tarefa com 2+ responsáveis conta para cada um — não é nota de desempenho.</div>','o')+'</div>';
+  return h;
+}
+function initTopExec(){ dsIniciar_(); dsCarregar_(); }
 
 // === PAINEL EXECUTIVO FUTURISTA ===
 let FUT_ALL_TASKS=null;
@@ -11079,9 +11000,28 @@ function ccPopularFiltros_(r){
   const tem=['cc-f-cliente','cc-f-projeto','cc-f-area'].some(id=>document.getElementById(id).value);
   document.getElementById('cc-limpar').style.display=tem?'':'none';
   document.getElementById('cc-hora').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('cc-visao').textContent=r.visao==='Executiva'?'VISÃO EXECUTIVA':'VISÃO HEAD / GESTOR';
-  document.getElementById('cc-sub').textContent='Be Solution · '+(r.escopo==='total'?'Escopo: toda a carteira':'Escopo: sua área e sua equipe')+' · dados em cache (até 30 min)';
 }
+function ccSitMap_(t){
+  const k=String(t||'').toLowerCase();
+  if(k==='sobrecarga') return ['ro','▲'];
+  if(k==='adequada') return ['em','✔'];
+  if(k==='baixa alocação') return ['am','▼'];
+  if(k==='aberto') return ['am','●'];
+  if(k==='em tratativa') return ['cy','◔'];
+  if(k==='resolvido') return ['em','✔'];
+  if(k==='descartado') return ['nt','✕'];
+  if(k==='represado') return ['ro','▼'];
+  if(k==='abaixo do ritmo') return ['am','▼'];
+  if(k==='no ritmo') return ['em','✔'];
+  if(k==='ritmo acelerado') return ['cy','▲'];
+  return ['nt','?'];
+}
+function ccSit_(t,rotulo){ const m=ccSitMap_(t); return '<span class="cc-sit '+m[0]+'"><i aria-hidden="true">'+m[1]+'</i>'+ccE(rotulo||t||'—')+'</span>'; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-sitf]'); if(!b) return; const box=b.closest('.cc-md')||document, k=b.dataset.sitf;
+  const atual=b.classList.contains('sel'); box.querySelectorAll('[data-sitf]').forEach(x=>x.classList.remove('sel','off'));
+  const rows=box.querySelectorAll('tr[data-sit]');
+  if(atual){ rows.forEach(r=>r.style.display=''); return; }
+  b.classList.add('sel'); box.querySelectorAll('[data-sitf]').forEach(x=>{ if(x!==b) x.classList.add('off'); }); rows.forEach(r=>r.style.display=r.dataset.sit===k?'':'none'); });
 function ccCritCls(c){ return c==='Crítico'?'cc-b-ro':(c==='Alto'?'cc-b-am':'cc-b-cy'); }
 function ccKpi_(id){ return ((CC.dados||{}).kpis||[]).find(k=>k.id===id)||{}; }
 function ccTend_(k,bomSobe){
@@ -11166,9 +11106,14 @@ async function ccDetalhe_(tipo,titulo){
 }
 function ccDetalheHtml_(r){
   const L=r.linhas||[]; if(!L.length) return '<div class="cc-vazio">Nenhum item.</div>';
-  if(r.tipo==='projetos') return ccTab_([['Cliente'],['Projeto'],['Status'],['GP'],['Área'],['Prazo / previsto']],p=>'<tr><td>'+ccE(p.cliente)+'</td><td>'+ccE(p.projeto)+'</td><td>'+ccE(p.status)+(p.ritmo?' · '+ccE(p.ritmo):'')+'</td><td>'+ccE(p.gp||'—')+'</td><td>'+ccE(p.area||'—')+'</td><td>'+(p.previsto?ccData(p.previsto)+' → '+ccData(p.entrega)+(p.noPrazo?' ✓ no prazo':' ✗ fora do prazo'):ccE(p.prazo||'—'))+'</td></tr>',L);
+  if(r.tipo==='projetos') return ccTab_([['Cliente'],['Projeto'],['Status'],['GP'],['Área'],['Prazo / previsto']],p=>'<tr><td>'+ccE(p.cliente)+'</td><td>'+ccE(p.projeto)+'</td><td>'+ccE(p.status)+(p.ritmo?' '+ccSit_(p.ritmo):'')+'</td><td>'+ccE(p.gp||'—')+'</td><td>'+ccE(p.area||'—')+'</td><td>'+(p.previsto?ccData(p.previsto)+' → '+ccData(p.entrega)+(p.noPrazo?' ✓ no prazo':' ✗ fora do prazo'):ccE(p.prazo||'—'))+'</td></tr>',L);
   if(r.tipo==='projetosTarefas') return ccTab_([['Cliente'],['Projeto'],['Concluídas',1],['Total',1]],p=>'<tr><td>'+ccE(p.cliente)+'</td><td>'+ccE(p.projeto)+'</td><td class="n">'+p.concl+'</td><td class="n">'+p.total+'</td></tr>',L);
-  if(r.tipo==='pessoas') return ccTab_([['Pessoa'],['Área'],['Modelo'],['Capacidade',1],['Apontadas',1],['Restante',1],['Comprometida',1],['%',1],['Situação']],o=>'<tr class="clk" data-pes="'+ccE(o.email)+'"><td>'+ccE(o.nome)+'</td><td>'+ccE(o.area||'—')+'</td><td>'+ccE(o.modelo||'—')+(o.origem==='integral-padrao'?' <small title="Contrato integral sem carga cadastrada: 160 h">(160 h padrão)</small>':'')+'</td><td class="n">'+(o.capacidade?fH(o.capacidade):'—')+'</td><td class="n">'+fH(o.apontadas)+'</td><td class="n">'+fH(o.restante)+'</td><td class="n">'+fH(o.comprometida)+'</td><td class="n">'+(o.pct==null?'—':o.pct+'%')+'</td><td>'+ccE(o.status)+'</td></tr>',L);
+  if(r.tipo==='pessoas'){
+    const cnt={}; L.forEach(o=>{ const k=ccSitMap_(o.status)[0]; cnt[k]=(cnt[k]||0)+1; });
+    const rot={ro:'Sobrecarga',em:'Adequada',am:'Baixa alocação',nt:'Sem capacidade'};
+    const resumo='<div class="cc-sitres">'+['ro','em','am','nt'].filter(k=>cnt[k]).map(k=>'<button type="button" data-sitf="'+k+'" title="Filtrar por situação">'+ccSit_(rot[k]==='Sem capacidade'?'—':rot[k],rot[k]+' · '+cnt[k])+'</button>').join('')+'</div>';
+    return resumo+ccTab_([['Pessoa'],['Área'],['Modelo'],['Capacidade',1],['Apontadas',1],['Restante',1],['Comprometida',1],['% da capacidade',1],['Situação']],o=>{ const k=ccSitMap_(o.status)[0], bar=o.pct==null?'':'<span class="cc-mini" title="'+o.pct+'%"><i style="width:'+Math.min(100,o.pct/1.5)+'%;background:var(--c-'+(k==='nt'?'fa':k)+')"></i><u style="left:'+(100/1.5)+'%"></u></span>'; return '<tr class="clk sr-'+k+'" data-sit="'+k+'" data-pes="'+ccE(o.email)+'"><td>'+ccE(o.nome)+'</td><td>'+ccE(o.area||'—')+'</td><td>'+ccE(o.modelo||'—')+(o.origem==='integral-padrao'?' <small title="Contrato integral sem carga cadastrada: 160 h">(160 h padrão)</small>':'')+'</td><td class="n">'+(o.capacidade?fH(o.capacidade):'—')+'</td><td class="n">'+fH(o.apontadas)+'</td><td class="n">'+fH(o.restante)+'</td><td class="n">'+fH(o.comprometida)+'</td><td class="n"><span class="cc-pctb">'+bar+'<b>'+(o.pct==null?'—':o.pct+'%')+'</b></span></td><td>'+ccSit_(o.pct==null?'—':o.status,o.pct==null?'Sem capacidade':o.status)+'</td></tr>'; },L)+'<p class="cc-def">Sobrecarga acima de 100% · Adequada de 50% a 100% · Baixa alocação abaixo de 50% · Sem capacidade quando a carga não está cadastrada. A barra marca 100%.</p>';
+  }
   if(r.tipo==='pessoaProjetos') return '<p class="cc-def">'+ccE(r.titulo)+' · apontadas e estimadas por projeto no mês.</p>'+ccTab_([['Projeto'],['Estimadas',1],['Apontadas',1]],p=>'<tr><td>'+ccE(p.projeto)+'</td><td class="n">'+fH(p.est)+'</td><td class="n">'+fH(p.apo)+'</td></tr>',L);
   return '';
 }
@@ -11202,10 +11147,10 @@ function ccAlertaModal_(chave){
 function ccRadarModal_(){
   const R=CC.dados.radar||{}, pc=R.porCriticidade||{}, L=(R.alertas||[]).filter(a=>!CC.crit||a.crit===CC.crit);
   ccModal_('Radar de alertas (R1–R8) — '+(R.total||0)+' abertos','<div class="cc-chips"><button class="cc-chip'+(CC.crit?'':' on')+'" data-critf="">Todos ('+(R.total||0)+')</button>'+['Crítico','Alto','Atenção','Informativo'].filter(c=>pc[c]).map(c=>'<button class="cc-chip'+(CC.crit===c?' on':'')+'" data-critf="'+c+'">'+c+' ('+pc[c]+')</button>').join('')+'</div><p class="cc-def">Limiares: '+R.limiares.semApontDias+' dias sem apontamento · bloqueio &gt;'+R.limiares.bloqueioDias+' dias · desvio &gt;'+R.limiares.desvioPct+'% · sobrecarga &gt;'+R.limiares.sobrecargaPct+'% · baixa &lt;'+R.limiares.baixaPct+'% · Status Report &gt;'+R.limiares.srDias+' dias.</p>'
-    +(L.length?'<div class="cc-wide-tw">'+ccTab_([['Criticidade'],['Cliente'],['Projeto / Pessoa'],['Área'],['GP'],['Head'],['Ocorrência'],['Identificado'],['Dias',1],['Próxima ação'],['Prazo'],['Situação'],['']],a=>'<tr><td><span class="cc-badge '+ccCritCls(a.crit)+'">'+ccE(a.crit)+'</span></td><td>'+ccE(a.cliente||'—')+'</td><td>'+ccE(a.pessoa||a.projeto)+'</td><td>'+ccE(a.area||'—')+'</td><td>'+ccE(a.gp||'—')+'</td><td>'+ccE(a.head||'—')+'</td><td style="min-width:220px"><b>'+ccE(a.regra)+'</b> · '+ccE(a.ocorrencia)+'</td><td>'+ccData(a.ident)+'</td><td class="n">'+(a.dias==null?'—':a.dias)+'</td><td style="min-width:140px">'+ccE(a.proxAcao||'—')+'</td><td>'+ccData(a.prazo)+'</td><td>'+ccE(a.situacao)+'</td><td><button class="cc-btn" type="button" data-trat="'+ccE(a.chave)+'">Tratar</button></td></tr>',L,null,[7,5.5,11,7,7,6.5,17,7.5,3.5,9,6,6,6.5])+'</div><div class="cc-rcards">'+L.map(ccRadarCard_).join('')+'</div>':'<div class="cc-vazio">Nenhum alerta aberto neste recorte.</div>')+((R.total||0)>(R.alertas||[]).length?'<p class="cc-def">Mostrando os '+(R.alertas||[]).length+' primeiros de '+R.total+', por criticidade.</p>':''),'',false,'cc-wide');
+    +(L.length?'<div class="cc-wide-tw">'+ccTab_([['Criticidade'],['Cliente'],['Projeto / Pessoa'],['Área'],['GP'],['Head'],['Ocorrência'],['Identificado'],['Dias',1],['Próxima ação'],['Prazo'],['Situação'],['']],a=>'<tr><td><span class="cc-badge '+ccCritCls(a.crit)+'">'+ccE(a.crit)+'</span></td><td>'+ccE(a.cliente||'—')+'</td><td>'+ccE(a.pessoa||a.projeto)+'</td><td>'+ccE(a.area||'—')+'</td><td>'+ccE(a.gp||'—')+'</td><td>'+ccE(a.head||'—')+'</td><td style="min-width:220px"><b>'+ccE(a.regra)+'</b> · '+ccE(a.ocorrencia)+'</td><td>'+ccData(a.ident)+'</td><td class="n">'+(a.dias==null?'—':a.dias)+'</td><td style="min-width:140px">'+ccE(a.proxAcao||'—')+'</td><td>'+ccData(a.prazo)+'</td><td>'+ccSit_(a.situacao)+'</td><td><button class="cc-btn" type="button" data-trat="'+ccE(a.chave)+'">Tratar</button></td></tr>',L,null,[7,5.5,11,7,7,6.5,17,7.5,3.5,9,6,6,6.5])+'</div><div class="cc-rcards">'+L.map(ccRadarCard_).join('')+'</div>':'<div class="cc-vazio">Nenhum alerta aberto neste recorte.</div>')+((R.total||0)>(R.alertas||[]).length?'<p class="cc-def">Mostrando os '+(R.alertas||[]).length+' primeiros de '+R.total+', por criticidade.</p>':''),'',false,'cc-wide');
 }
 function ccRadarCard_(a){
-  return '<div class="cc-rcard"><div class="ct"><span class="cc-badge '+ccCritCls(a.crit)+'">'+ccE(a.crit)+'</span><b>'+ccE(a.pessoa||a.projeto)+'</b></div><div class="oc"><b>'+ccE(a.regra)+'</b> · '+ccE(a.ocorrencia)+'</div><dl><dt>Cliente</dt><dd>'+ccE(a.cliente||'—')+'</dd><dt>Área</dt><dd>'+ccE(a.area||'—')+'</dd><dt>GP</dt><dd>'+ccE(a.gp||'—')+'</dd><dt>Head</dt><dd>'+ccE(a.head||'—')+'</dd><dt>Identificado</dt><dd>'+ccData(a.ident)+' · '+(a.dias==null?'—':a.dias)+' dia(s)</dd><dt>Próxima ação</dt><dd>'+ccE(a.proxAcao||'—')+'</dd><dt>Prazo</dt><dd>'+ccData(a.prazo)+'</dd><dt>Situação</dt><dd>'+ccE(a.situacao)+'</dd></dl><button class="cc-btn" type="button" data-trat="'+ccE(a.chave)+'">Tratar</button></div>';
+  return '<div class="cc-rcard"><div class="ct"><span class="cc-badge '+ccCritCls(a.crit)+'">'+ccE(a.crit)+'</span><b>'+ccE(a.pessoa||a.projeto)+'</b></div><div class="oc"><b>'+ccE(a.regra)+'</b> · '+ccE(a.ocorrencia)+'</div><dl><dt>Cliente</dt><dd>'+ccE(a.cliente||'—')+'</dd><dt>Área</dt><dd>'+ccE(a.area||'—')+'</dd><dt>GP</dt><dd>'+ccE(a.gp||'—')+'</dd><dt>Head</dt><dd>'+ccE(a.head||'—')+'</dd><dt>Identificado</dt><dd>'+ccData(a.ident)+' · '+(a.dias==null?'—':a.dias)+' dia(s)</dd><dt>Próxima ação</dt><dd>'+ccE(a.proxAcao||'—')+'</dd><dt>Prazo</dt><dd>'+ccData(a.prazo)+'</dd><dt>Situação</dt><dd>'+ccSit_(a.situacao)+'</dd></dl><button class="cc-btn" type="button" data-trat="'+ccE(a.chave)+'">Tratar</button></div>';
 }
 function ccTratar_(chave){
   const a=((CC.dados||{}).radar||{}).alertas.find(x=>x.chave===chave); if(!a) return;
@@ -12792,10 +12737,8 @@ async function excluirStatusReportPainel_(id,btn){
 // Meus Projetos, Gestão Transversal, Status Report, Painel de Status
 // Report), ou têm ações dedicadas próprias e nunca leem fullData (Edição do
 // Portfólio, Log de Alterações, Permissões, Administração de Pessoas).
-// "topexec" (Destaques/Top Executivo) NÃO está aqui de propósito: os campos
-// que precisa dependem de um filtro de período aplicado em tempo real (não
-// só de abrir a página) — tratado direto dentro de renderTopExec, não por
-// este mapa (ver comentário lá).
+// "topexec" (Destaques) NÃO está aqui de propósito: desde a v22.8 não lê campos pesados
+// do navegador — o servidor calcula tudo na ação "destaques" (dsCarregar_).
 const PAGINA_CAMPOS_NECESSARIOS={
   cliente:['PROJ_TASKS'],
   inteligencia:['PROJ_TASKS','PSTAT','PHEST','PHAP','PALOC','PCARGA','FER','PM'],
@@ -12850,7 +12793,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v22.7', WIKI_DATA='07/12/2026';
+const WIKI_VER='v22.8', WIKI_DATA='08/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13082,14 +13025,14 @@ WP('cmd-kpis','1.4','Central de Comando: cartões e medidores','Fórmulas dos in
 
 ''),
 
-WP('cmd-destaques','1.4','Destaques (ranking executivo)','Como cada lista Top 5 do Destaques é calculada.',[
- WR('CMD-010','Destaques positivos','ok','Destaques',
-  `<ul><li><b>Saúde do projeto</b>: % de tarefas concluídas − penalidade, onde penalidade = 5 × tarefas bloqueadas + 0,3 × (% das horas estimadas consumidas − 100) quando &gt; 100%. Só projetos ativos com pelo menos 3 tarefas.</li><li><b>Gerentes no prazo</b>: % de projetos ativos sem atraso; só gerentes com 2+ projetos ativos.</li><li><b>Aderência à estimativa</b>: pessoas com mais de 10 h estimadas e algum apontamento; ordena por |horas apontadas ÷ estimadas − 100%|, do menor para o maior.</li><li><b>Produtividade por área</b>: tarefas concluídas ÷ horas apontadas da área; só áreas com mais de 10 h.</li><li><b>Saúde por cliente</b>: média do % de conclusão dos projetos ativos (com 3+ tarefas).</li></ul>`,
-  '<code>buildDashboardData_</code> (bloco TOP EXECUTIVO).','Portifolio, Tarefas, Tarefas_Horas_*.','—','Pessoas fora das análises e gerentes “#N/T/#N/A” são ignorados. Cada lista mostra no máximo 5.','Destaques.','—','Pontuação não é normalizada entre listas diferentes.'),
- WR('CMD-011','Destaques negativos','ok','Destaques',
-  `<ul><li><b>Atrasados</b>: dias de atraso extraídos do texto de prazo.</li><li><b>Estouro de horas</b>: horas estimadas &gt; 5 e apontadas &gt; estimadas.</li><li><b>Zumbi</b>: projeto ativo sem apontamento há 30 dias ou mais (ou nunca).</li><li><b>Sobrecarga</b>: nota = (horas da pessoa ÷ maior total de horas × 0,6 + tarefas abertas ÷ maior total de tarefas × 0,4) × 100.</li><li><b>Gerentes com mais atrasos</b>, <b>Projetos com tarefas bloqueadas</b>.</li><li><b>Clientes em risco</b>: nota = 10 × projetos atrasados + (100 − média de % de conclusão); entra quem tem atraso ou média abaixo de 70%.</li></ul>`,
-  '<code>buildDashboardData_</code>.','Mesmas do CMD-010.','—','Mesmas de CMD-010.','Destaques, Central de Comando (Alertas Críticos).','—','Pesos 0,6/0,4 e 10 são constantes do código, sem justificativa documentada.'),
- WR('CMD-012','Acesso ao Destaques','ok','Destaques','Página exclusiva do Administrador. Para os demais perfis o servidor devolve as listas vazias.','<code>restrictDataForRole_</code>, <code>PERM_MENU</code>.','—','—','—','Destaques.','—','—')],
+WP('cmd-destaques','1.4','Destaques (Projetos e Pessoas)','Como cada indicador das duas visões do Destaques é calculado.',[
+ WR('CMD-010','Destaques por Projetos','ok','Destaques',
+  `<ul><li><b>Período único</b> para as duas abas: mês atual (até ontem), mês passado, 3 ou 6 meses fechados, ano atual ou mês específico. A comparação usa o período anterior de mesmo tamanho; no ano atual não há comparação.</li><li><b>Projetos ativos</b> (Em Andamento + Sustentação), <b>Em risco</b> e <b>Atrasados</b> são <i>posição atual</i> (situação de hoje); <b>Entregas</b>, tarefas concluídas e esforço no período são <i>movimentação</i>.</li><li><b>Entrega</b> = projeto com Data Entrega no período. <b>Atrasado</b> = ativo com previsão vencida e sem Data Entrega (Pausado fora). <b>Bloqueio</b> = tarefas Blocked de projetos ativos; não tornam o projeto atrasado. <b>Risco</b> = Risco Alto no último Status Report ou ritmo de horas abaixo do esperado; “Sem SR” = Em Andamento sem report há mais de 14 dias.</li><li><b>Esforço</b> = horas apontadas ÷ estimadas do projeto (acumulado), só com pelo menos 50% das tarefas com estimativa positiva; abaixo disso, “Dados insuficientes”. Reuniões e General não entram nas horas de tarefa.</li><li><b>Reforço de equipe</b> = pressão (atrasado ou 3+ bloqueios) combinada com fragilidade (uma pessoa concentra 60%+ das horas ou há pessoa da equipe acima de 100% da capacidade).</li><li><b>Destaques positivos</b> sempre trazem a justificativa (volume de tarefas concluídas sem bloqueio e sem atraso; entregas dentro da previsão).</li></ul>`,
+  '<code>destaquesCalcular_</code>, <code>destPeriodo_</code>.','Portifolio, Tarefas, Tarefas_Horas_*, Status_Report, Pessoas_Area.','—','Sem base: “Dados insuficientes”, nunca zero. Tarefas cadastradas desde 01/06/2026; sem Backlog, Reuniões e Cancelado.','Destaques.','—','A estimativa do Zoho é por janela de datas da tarefa; por isso o esforço é acumulado do projeto e o período mostra só o apontado.'),
+ WR('CMD-011','Destaques por Pessoas','ok','Destaques',
+  `<ul><li>Sem ranking de desempenho individual: a visão mostra contribuição, ocupação e distribuição.</li><li><b>Ocupação</b> = (horas apontadas + horas previstas restantes do mês) ÷ capacidade contratual individual no período (dias úteis, feriados e entrada/distrato respeitados; nunca 160 h fixas). Sem capacidade definida fica fora do percentual.</li><li><b>Possível sobrecarga</b> &gt; 100%. <b>Disponíveis</b> = ocupação &lt; 75% e alocação conhecida (estimativa ou horas previstas).</li><li><b>Com tarefas concluídas</b> e <b>contribuição por área</b>: tarefa com 2+ responsáveis conta uma vez para cada pessoa; a tarefa em si é contada uma vez nos totais.</li><li><b>Pendências</b>: vencidas abertas (sem Blocked, Backlog e Reuniões), Blocked e sem responsável — este último é um grupo à parte.</li><li><b>Dependência</b> = parcela das horas de tarefas do projeto feita por uma só pessoa (alto ≥ 60%, médio ≥ 45%).</li><li><b>Selo de confiança</b> (alta ≥ 70%, média ≥ 40%, baixa) = % das tarefas dos projetos ativos com estimativa positiva.</li></ul>`,
+  '<code>destaquesCalcular_</code>, <code>ccCapacidadeMensal_</code>.','Pessoas_Area, HPEP (rateio individual do Zoho), PROJ_TASKS, PCARGA.','—','Fora: Inativo e Participa_Analises = Não. Horas de tarefa com vários responsáveis não são duplicadas.','Destaques.','—','Com poucas estimativas a ocupação subestima a carga futura; o selo de confiança sinaliza isso.'),
+ WR('CMD-012','Acesso ao Destaques','ok','Destaques','Página exclusiva do Administrador: a ação <code>destaques</code> checa a permissão da página no servidor; os demais perfis recebem “sem permissão”. “Visualizar como” é somente leitura.','<code>exigirPagina_</code>, <code>PAGINAS_POR_PERFIL</code>.','—','—','—','Destaques.','—','—')],
 ''),
 
 WP('cmd-outros','1.4','Páginas executivas ainda não detalhadas','Andamento dos Projetos e demais telas, com a lacuna declarada.',[
@@ -13490,6 +13433,8 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'08/12/2026',p:'Central de Comando · Situação com indicadores coloridos',desc:'Nas listas da Central de Comando, a coluna Situação passou a usar selos coloridos com ícone e texto: Sobrecarga (vermelho), Adequada (verde), Baixa alocação (âmbar) e Sem capacidade (cinza), com barra de % (marca em 100%), faixa colorida na linha e resumo clicável por situação. O mesmo padrão vale para a Situação do Radar de alertas (Aberto, Em tratativa, Resolvido, Descartado) e para o ritmo na lista de projetos. Só muda a apresentação; regras e limites continuam os mesmos.',m:'Pedido da Gestão de Projetos, após mockup aprovado.',o:'Ajuste v22.8',ver:'v22.8',v:'Testado em navegador, claro e escuro.'},
+ {d:'08/12/2026',p:'Destaques · Nova página com visão por Projetos e por Pessoas',desc:'A página Destaques foi reconstruída em duas abas (Projetos e Pessoas) com um período único: mês atual, mês passado, últimos 3 ou 6 meses, ano atual ou mês específico, com comparação com o período anterior equivalente. Projetos: pontos que exigem decisão, KPIs (ativos, entregas, em risco, atrasados, esforço acumulado), entregas e tarefas concluídas por mês, atraso × bloqueio × risco separados, destaques positivos com justificativa, esforço estimado × apontado com cobertura e projetos que podem exigir reforço. Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências (vencidas, Blocked, sem responsável), dependência de pessoas-chave e contribuição por área, sem ranking de desempenho individual. Cada indicador abre o detalhe em painel lateral. Os rankings Top 5 antigos (saúde, gerentes, aderência, zumbi etc.) deixaram de ser exibidos e o cálculo passa a ser feito no servidor (nova ação destaques).',m:'Decisão da Gestão de Projetos, após mockup aprovado.',o:'Nova página v22.8',ver:'v22.8',v:'Cálculo testado no servidor com os dados reais da planilha (5 períodos); tela testada em navegador, claro e escuro. Horas por pessoa seguem o rateio individual do Zoho; capacidade individual; só o Administrador acessa.'},
  {d:'07/12/2026',p:'Horas · Situação da Análise de Horas respeita o dia em aberto',desc:'A referência e a situação (abaixo / dentro / acima) passam a considerar só os dias já fechados, até ontem: o dia corrente não é cobrado. Períodos sem nenhum dia fechado (segunda-feira, dia 1º) mostram “Em andamento”. As horas de hoje aparecem em Apontadas, mas não entram no percentual. Novos períodos “Esta semana” e “Semana anterior”. O mesmo critério vale para o cartão “Apontado × jornada de referência” do Desempenho por Pessoa, nos KPIs, na ordenação e na exportação Excel.',m:'Decisão da Gestão de Projetos.',o:'Ajuste v22.7',ver:'v22.7',v:'Testado: segunda-feira (em andamento), quinta com 6h no dia aberto, mês atual, semana anterior e período passado inalterado; sem alteração no servidor.'},
  {d:'07/12/2026',p:'Visual · Novo cabeçalho padrão em todas as telas',desc:'Todas as 28 telas passam a usar o mesmo cabeçalho (Variação 1E): linha de navegação em cima (Voltar + caminho) e, embaixo, ícone, título, descrição e as ações da própria página; abas internas (Pessoas e Perfis, Avisos, Notificações) ficam dentro do bloco. Substitui a faixa fixa de Voltar e os títulos antigos; menu e barra superior não mudam. Também foi removido o selo “Dados ao vivo (Google Sheets)” — o aviso de snapshot local continua aparecendo se faltar conexão.',m:'Padronização visual pedida pela Gestão de Projetos.',o:'Ajuste v22.6',ver:'v22.6',v:'Testado em navegador: as 28 telas montam o cabeçalho, botões e abas mantêm suas funções, modo claro e escuro; sem alteração de dados ou de regras.'},
  {d:'07/12/2026',p:'Prazo · Projeto entregue nunca aparece como atrasado',desc:'Auditoria da regra de atraso: projeto com Data Entrega preenchida, ou com status Concluído, passa a mostrar “Entregue” e sai de todas as contagens e listas de atraso (cartões de projeto, Detalhamento, Visão Geral, Central de Comando, Top Executivo, Alertas, Risco de prazo e Decisão de Alocação). A Data Entrega em texto ISO (aaaa-mm-dd) vindo do Zoho agora é reconhecida; preenchida em formato desconhecido também conta como entregue. Limpeza de código na mesma versão: removidas 14 funções sem uso na tela (datas, jornada, equipe, dropdown) e, no servidor, a rotina de correção de formato da carga horária (capCorrigirFormatoColunas), toda a rotina administrativa de conversão de datas (datasDiagnostico, datasSimular, datasAutorizarConversao, datasConverter, datasValidar, datasRestaurarBackup e auxiliares) e duas funções sem chamada. Nenhuma tela ou ação ativa foi alterada.',m:'Decisão da Gestão de Projetos.',o:'Ajuste v22.5',ver:'v22.5',v:'Testado: prazo calculado para Concluído com/sem Data Entrega, datas dd/mm/aaaa, ISO e texto livre, Em Andamento vencido (continua atrasado) e Pausado; limpeza conferida por varredura de chamadas (nenhuma função removida era referenciada) e leitura de sintaxe dos dois arquivos; produção após publicar.'},
