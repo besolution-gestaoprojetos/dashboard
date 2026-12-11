@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbx2rHZ58k8a1Wlr-LyLK9PELimHKTW5cEu8NqoxLyrUl4fyttWbkpegkiIi5PY8hTLGAw/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbyNxs4JgX3OZ_3rYELsZf4yfEXfv05vjTkVIbgsrrmwyjykXzcYCy-SCL68HiuyI7XOOw/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1477,15 +1477,6 @@ body.imprimindo-sr-exec #loading-global{display:none !important;}
   font-family:'Rajdhani',sans-serif;
   color:#d4ecfa;
 }
-#page-futuristic::before{
-  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
-  background-image:
-    linear-gradient(rgba(56,189,248,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56,189,248,.07) 1px, transparent 1px);
-  background-size:36px 36px;
-  animation:gridmove 20s linear infinite;
-}
-@keyframes gridmove{ 0%{background-position:0 0;} 100%{background-position:36px 36px;} }
 #page-futuristic::after{
   content:'';position:absolute;top:-20%;left:50%;transform:translateX(-50%);
   width:1000px;height:1000px;border-radius:50%;pointer-events:none;z-index:0;
@@ -1559,10 +1550,8 @@ body.imprimindo-sr-exec #loading-global{display:none !important;}
 html[data-theme=dark] #page-futuristic{--c-tx:#e2e8f0;--c-mut:#94a3b8;--c-fa:#64748b;--c-card:rgba(10,16,34,.9);--c-bd:#1e293b;--c-ctl:#0F172E;--c-row:#0E162E;--c-cy:#22d3ee;--c-ro:#fb7185;--c-am:#fbbf24;--c-em:#34d399}
 .cc-lnk{white-space:nowrap}.cc-hd h2{min-width:0}
 #page-futuristic{min-height:0;background:#eef3f9;color:var(--c-tx)}
-#page-futuristic::before{background-image:linear-gradient(rgba(14,116,144,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(14,116,144,.06) 1px,transparent 1px)}
 #page-futuristic::after{background:radial-gradient(circle,rgba(56,189,248,.16) 0%,rgba(14,165,233,.05) 40%,transparent 70%)}
 html[data-theme=dark] #page-futuristic{background:#040b16;color:#d4ecfa}
-html[data-theme=dark] #page-futuristic::before{background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px)}
 html[data-theme=dark] #page-futuristic::after{background:radial-gradient(circle,rgba(56,189,248,.14) 0%,rgba(14,165,233,.06) 40%,transparent 70%)}
 .cc-root{display:flex;flex-direction:column;gap:10px;color:var(--c-tx);height:calc(100vh - 280px);min-height:520px;font-size:13px}
 .cc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;flex:none}
@@ -1589,8 +1578,21 @@ html[data-theme=dark] #page-futuristic::after{background:radial-gradient(circle,
 .cc-badge{font:800 9.5px 'Rajdhani',sans-serif;padding:2px 7px;border-radius:6px;border:1px solid;white-space:nowrap}
 .cc-b-ro{color:var(--c-ro);background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.35)}.cc-b-am{color:var(--c-am);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}.cc-b-cy{color:var(--c-cy);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}.cc-sit{display:inline-flex;align-items:center;gap:5px;border:1px solid;border-radius:99px;padding:2px 10px 2px 7px;font:700 11px 'Inter',sans-serif;white-space:nowrap}.cc-sit i{font-style:normal;font-size:11px;line-height:1}.cc-sit.ro{color:var(--c-ro);background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.35)}.cc-sit.am{color:var(--c-am);background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}.cc-sit.em{color:var(--c-em);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3)}.cc-sit.cy{color:var(--c-cy);background:rgba(34,211,238,.1);border-color:rgba(34,211,238,.3)}.cc-sit.nt{color:var(--c-mut);background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.35)}
 .cc-t tr.sr-ro td:first-child{box-shadow:inset 3px 0 0 var(--c-ro)}.cc-t tr.sr-am td:first-child{box-shadow:inset 3px 0 0 var(--c-am)}.cc-t tr.sr-em td:first-child{box-shadow:inset 3px 0 0 var(--c-em)}.cc-t tr.sr-nt td:first-child{box-shadow:inset 3px 0 0 var(--c-fa)}
-.cc-pctb{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}.cc-mini{width:50px;height:6px;border-radius:99px;background:rgba(148,163,184,.28);position:relative;overflow:hidden;flex:none}.cc-mini i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.cc-mini u{position:absolute;top:0;bottom:0;width:1px;background:var(--c-mut);opacity:.8}
+.cc-pctb{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}.cc-pbar{width:50px;height:6px;border-radius:99px;background:rgba(148,163,184,.28);position:relative;overflow:hidden;flex:none}.cc-pbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.cc-pbar u{position:absolute;top:0;bottom:0;width:1px;background:var(--c-mut);opacity:.8}
 .cc-sitres{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.cc-sitres button{background:none;border:0;padding:0;cursor:pointer;font:inherit}.cc-sitres button.off{opacity:.4}
+.cap-ctx{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:9px 14px;margin:0 0 10px;color:var(--text)}
+.cap-ctx .cb{display:flex;flex-direction:column}.cap-ctx .cl{font:500 10px 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--text-faint)}.cap-ctx .cv{font:800 17px Archivo,sans-serif}
+.cap-tag{display:inline-flex;align-items:center;gap:5px;border:1px solid;border-radius:99px;padding:2px 10px 2px 7px;font:700 11px 'Inter',sans-serif;white-space:nowrap}
+.cap-tag.w{color:#B45309;background:#FEF3C7;border-color:#FCD34D}.cap-tag.i{color:#0369A1;background:#E0F2FE;border-color:#7DD3FC}.cap-tag.n{color:#475569;background:#F1F5F9;border-color:#CBD5E1}
+html[data-theme="dark"] .cap-tag.w{color:#FBBF24;background:#3a2c0b;border-color:#92400E}html[data-theme="dark"] .cap-tag.i{color:#7DD3FC;background:#12304a;border-color:#0369A1}html[data-theme="dark"] .cap-tag.n{color:#9FB0C6;background:#1b2740;border-color:#334155}
+.cap-nota{font-size:11.5px;color:var(--text-faint);margin:0 0 10px}
+.cap-tira{margin:0 0 12px}.cap-tira h4{margin:0 0 8px;font:700 12px Archivo,sans-serif;color:var(--text-muted)}
+.cap-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:84px;position:relative;margin-bottom:20px}
+.cap-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.cap-bar i{display:block;width:68%;border-radius:5px 5px 0 0;background:var(--border-strong)}.cap-bar.lg i{background:#38bdf8}.cap-bar.sh i{background:#f59e0b}.cap-bar.cur i{outline:2px solid var(--primary);outline-offset:1px}
+.cap-bar b{font:600 10px 'Inter',sans-serif;margin-bottom:2px;color:var(--text)}.cap-bar span{position:absolute;bottom:-16px;font-size:10px;color:var(--text-faint)}
+.cap-ref{position:absolute;left:0;right:0;border-top:1px dashed var(--text-faint);pointer-events:none}.cap-ref em{position:absolute;right:0;top:-14px;font:500 10px 'IBM Plex Mono',monospace;color:var(--text-faint);font-style:normal}
+.cap-hint{border-bottom:1px dotted var(--text-faint);cursor:help}
 .cc-b-em{color:var(--c-em);background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3)}
 .cc-list{flex:1;min-height:0;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px}
 .cc-it{background:var(--c-row);border:1px solid var(--c-bd);border-radius:11px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center;cursor:pointer}.cc-it:hover{border-color:var(--c-ro)}.cc-it.am:hover{border-color:var(--c-am)}
@@ -2741,14 +2743,15 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
     <!-- v17.7 — GERENCIADOR DE NOTIFICAÇÕES (Administração, só Administrador) -->
     <section class="page" id="page-notificacoes">
       <div class="fe-panel">
-        <div class="fe-head"><h2>✉️ Gerenciador de Notificações</h2><p>Regras de e-mail disparadas pelo Status Report. Destinatários vêm somente de Pessoas e Perfis. “Enviada” significa que o serviço de e-mail do Google aceitou o envio — o portal não confirma entrega nem leitura.</p></div>
+        <div class="fe-head"><h2>✉️ Gerenciador de Notificações</h2><p>Regras de e-mail disparadas pelo Status Report e o aviso semanal de horas apontadas aos Heads. Destinatários vêm somente de Pessoas e Perfis. “Enviada” significa que o serviço de e-mail do Google aceitou o envio — o portal não confirma entrega nem leitura.</p></div>
         <div id="nt-feedback" style="display:none"></div>
-        <div class="av-tabs" id="nt-tabs"><button type="button" class="on" data-nt-tab="geral">Visão geral</button><button type="button" data-nt-tab="regras">Regras</button><button type="button" data-nt-tab="dest">Destinatários</button><button type="button" data-nt-tab="hist">Histórico</button><button type="button" data-nt-tab="sim">Simulação e teste</button></div>
+        <div class="av-tabs" id="nt-tabs"><button type="button" class="on" data-nt-tab="geral">Visão geral</button><button type="button" data-nt-tab="regras">Regras</button><button type="button" data-nt-tab="dest">Destinatários</button><button type="button" data-nt-tab="hist">Histórico</button><button type="button" data-nt-tab="sim">Simulação e teste</button><button type="button" data-nt-tab="hs">Horas da semana</button></div>
         <div id="nt-t-geral"></div>
         <div id="nt-t-regras" style="display:none"></div>
         <div id="nt-t-dest" style="display:none"></div>
         <div id="nt-t-hist" style="display:none"></div>
         <div id="nt-t-sim" style="display:none"></div>
+        <div id="nt-t-hs" style="display:none"></div>
       </div>
     </section>
 
@@ -3381,7 +3384,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // PRÓXIMA versão vira o número inteiro seguinte com .0 (ex: v6.1, v6.2, ...,
 // v6.9, v7.0, v7.1, ...) — nunca v6.10. Precisa ficar sincronizada com
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
-const APP_VERSION='v22.8';
+const APP_VERSION='v22.9';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -3621,17 +3624,20 @@ function novidadesUltimaAtualizacao_(){
   return mx?mx.slice(8,10)+'/'+mx.slice(5,7)+'/'+mx.slice(0,4):NOVIDADES_ATUALIZADO_EM;
 }
 const NOVIDADES=[
+  {icone:'🛠️', bg:'#f0fdf4', cor:'#16a34a', titulo:'Versão 22.9: ajustes e correções', descricao:'Central de Comando com fundo liso (sem as linhas cruzadas) e modais de resumo corrigidos (Horas, Capacidade, Execução, Portfólio e Radar voltam a mostrar os quadros completos). Edição do Portfólio com a lista de pessoas estável em todos os campos de nome. Capacidade do mês com contexto de dias úteis na Central de Comando e no Destaques. Novo aviso semanal de horas apontadas aos Heads em Notificações.', paginas:['cliente','area','setorial','analisehoras','topexec','equipehoras','portfolioedit','notificacoes','futuristic'], data:'2026-12-11', tag:'Melhoria', tagCor:'melhoria'},
+  {icone:'⏱️', bg:'#e0f2fe', cor:'#0284c7', titulo:'Aviso semanal de horas apontadas aos Heads', descricao:'Nova aba “Horas da semana” no Gerenciador de Notificações: toda semana, os Heads escolhidos recebem por e-mail a lista das pessoas da área que apontaram menos que o limite definido (padrão 80% da capacidade da semana). Você configura o limite, o dia e a hora, escolhe quais Heads recebem, vê a prévia, envia um teste e acompanha o histórico de envios.', paginas:['notificacoes'], data:'2026-12-11', tag:'Nova funcionalidade', tagCor:'nova'},
+  {icone:'📅', bg:'#fffbeb', cor:'#b45309', titulo:'Capacidade do mês mais clara na Central de Comando e no Destaques', descricao:'A capacidade de cada pessoa varia conforme os dias úteis do mês (jornada × dias úteis, feriados descontados). Agora a Central de Comando e o Destaques por Pessoas mostram o contexto: mês, dias úteis, capacidade, selo de mês curto ou longo em relação a 160 h, a tira com a capacidade dos 12 meses, a dica com o cálculo em cada pessoa e a coluna Horas por dia útil, que permite comparar meses de tamanhos diferentes. No mês em andamento aparecem os dias úteis decorridos. As regras de cálculo não mudaram.', paginas:['futuristic'], data:'2026-12-08', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🏆', bg:'#eff6ff', cor:'#2563eb', titulo:'Destaques reconstruído: visão por Projetos e por Pessoas', descricao:'A página Destaques agora tem duas abas e um filtro de período único (mês atual, mês passado, 3 e 6 meses, ano ou mês específico). Em Projetos: pontos que exigem decisão, entregas e tarefas concluídas por mês, atraso, bloqueio e risco separados, destaques positivos com justificativa, esforço estimado × apontado com selo de cobertura e projetos que podem precisar de reforço. Em Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências e dependência de pessoas-chave — sem ranking de desempenho individual. Onde não há base suficiente aparece Dados insuficientes. Os antigos Top 5 foram substituídos. Exclusiva do Administrador.', paginas:['topexec'], data:'2026-12-08', tag:'Novo', tagCor:'nova'},
   {icone:'🗂️', bg:'#eff6ff', cor:'#2563eb', titulo:'Portfólio agora é a única tabela de projetos', descricao:'A aba Projetos e a sincronização com o Portfólio foram descontinuadas. O Portfólio recebe os dados do Zoho direto, com ID Projeto, Status / Estágio e E-mail GP, e o ID passa a ligar tarefas e horas ao projeto. Na Edição do Portfólio, os campos que vêm do Zoho aparecem travados (⟳) e a aba Sincronização Zoho deixou de existir.', paginas:['portfolioedit'], data:'2026-12-02', tag:'Novidade'},
   {icone:'🗓️', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade em dias úteis, com confiança dos dados', descricao:'A ociosidade agora distribui as horas previstas de cada tarefa apenas em dias úteis (descontando feriados) entre o início e o término, e a capacidade também usa dias úteis. Cada pessoa mostra a Confiança do cálculo; com poucos dados aparece “Dados insuficientes”. Tarefas vencidas, sem data e Backlog ficam sinalizadas à parte. Pessoas inativas saem de todas as estatísticas. Vale para Carga e Risco, Minha Equipe, Decisão de Alocação e Central de Comando.', paginas:['inteligencia','equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
-  {icone:'🔤', bg:'#eff6ff', cor:'#2563eb', titulo:'Menu em ordem alfabética', descricao:'As páginas de cada categoria do menu lateral agora aparecem em ordem alfabética, e a lista de páginas em Permissões segue a mesma ordem. Fica mais fácil encontrar o que você procura.', paginas:[], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
-  {icone:'👥', bg:'#eff6ff', cor:'#2563eb', titulo:'Minha Equipe com novo visual e Ociosidade', descricao:'A página ganhou cards compactos, busca por pessoa, cargo ou área, indicadores clicáveis e filtros rápidos. O selo de status foi trocado pela Ociosidade da pessoa no período selecionado (Ocupação alta, Baixa, Moderada ou Elevada) e o percentil saiu dos cards.', paginas:['equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
-  {icone:'🔋', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade na Carga e Risco de Alocação', descricao:'A listagem Análise por Pessoa ganhou Área, Capacidade mensal, Horas alocadas, Horas disponíveis e a Ociosidade (%) com barra e classificação: Ocupação alta, Baixa, Moderada ou Elevada. Dá para ordenar pela maior ociosidade e ver o cálculo no tooltip. Sem capacidade cadastrada aparece “Não calculado”.', paginas:['inteligencia'], data:'2026-11-19', tag:'Novo', tagCor:'nova'},
 ];
 // v20.1: a página Novidades exibe só os 6 cards mais recentes (os 6 primeiros acima, tomados ANTES do filtro por perfil).
 // Os anteriores ficam aqui e são exibidos na Wiki (1.15 · Novidades anteriores). Ao lançar uma novidade nova, inclua-a no topo de
 // NOVIDADES e mova o 7º card (o mais antigo) para o topo de NOVIDADES_ARQUIVO.
 const NOVIDADES_ARQUIVO=[
+  {icone:'🔤', bg:'#eff6ff', cor:'#2563eb', titulo:'Menu em ordem alfabética', descricao:'As páginas de cada categoria do menu lateral agora aparecem em ordem alfabética, e a lista de páginas em Permissões segue a mesma ordem. Fica mais fácil encontrar o que você procura.', paginas:[], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
+  {icone:'👥', bg:'#eff6ff', cor:'#2563eb', titulo:'Minha Equipe com novo visual e Ociosidade', descricao:'A página ganhou cards compactos, busca por pessoa, cargo ou área, indicadores clicáveis e filtros rápidos. O selo de status foi trocado pela Ociosidade da pessoa no período selecionado (Ocupação alta, Baixa, Moderada ou Elevada) e o percentil saiu dos cards.', paginas:['equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
+  {icone:'🔋', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade na Carga e Risco de Alocação', descricao:'A listagem Análise por Pessoa ganhou Área, Capacidade mensal, Horas alocadas, Horas disponíveis e a Ociosidade (%) com barra e classificação: Ocupação alta, Baixa, Moderada ou Elevada. Dá para ordenar pela maior ociosidade e ver o cálculo no tooltip. Sem capacidade cadastrada aparece “Não calculado”.', paginas:['inteligencia'], data:'2026-11-19', tag:'Novo', tagCor:'nova'},
   {icone:'🧹', bg:'#f1f5f9', cor:'#475569', titulo:'Páginas Visão por Área, Gestão da Área e Pessoas Disponíveis removidas', descricao:'As três páginas saíram do menu e das permissões. Os dados continuam nas planilhas e a análise de capacidade está em Carga e Risco de Alocação.', paginas:[], data:'2026-11-19', tag:'Mudança', tagCor:'mudanca'},
   {icone:'🎯', bg:'#eff6ff', cor:'#2563eb', titulo:'Decisão de Alocação com filtros em cascata', descricao:'A aba ganhou os filtros Head, Gestor, Pessoa, Área, Cliente, Projeto, Senioridade e Período (7, 15, 30 dias ou De–Até). Cada filtro só mostra opções que existem na combinação escolhida e nada é carregado até clicar em Filtrar.', paginas:['inteligencia'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'📊', bg:'#eff6ff', cor:'#2563eb', titulo:'Carga e Risco com filtros por Head e Período', descricao:'Novos filtros Head e Período (7, 15, 30 dias, Todo o período ou De–Até), na ordem Head, Gestor, Pessoa, Período, Qtd. de Projetos e Situação, com efeito cascata entre eles. A página só carrega ao clicar em Aplicar filtro. Saem os filtros de Complexidade, Prioridade e Status da Tarefa.', paginas:['inteligencia'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
@@ -7418,56 +7424,78 @@ function peConstruirInputHtml(c,i,opcoesConhecidas){
 // position:fixed calculado por JS) ----------
 let PE_PESSOA_ATIVO=null;
 function peNomesPessoasArea(){ return [...new Set(D.p.filter(p=>p.a&&pessoaEstaAtiva(p)).map(p=>p.a))].sort((a,b)=>a.localeCompare(b,'pt-BR')); }
-function peAbrirComboPessoa(inputVisivel, inputOculto){
-  PE_PESSOA_ATIVO={inputVisivel, inputOculto};
-  const rect=inputVisivel.getBoundingClientRect();
-  const pop=document.getElementById('pe-pessoa-popover');
-  pop.style.top=(rect.bottom+4)+'px';
-  pop.style.left=rect.left+'px';
-  pop.style.width=Math.max(rect.width,220)+'px';
-  pop.classList.add('show');
-  peFiltrarComboPessoa(inputVisivel.value);
+function pePessoaPosiciona_(){
+  // v22.8: o popover é position:fixed; acompanha o campo ao rolar/redimensionar e abre pra cima quando falta espaço
+  const a=PE_PESSOA_ATIVO, pop=document.getElementById('pe-pessoa-popover'); if(!a||!pop.classList.contains('show')) return;
+  if(!a.inputVisivel.isConnected){ peFecharPopoverPessoa_(); return; }
+  const r=a.inputVisivel.getBoundingClientRect(), vh=window.innerHeight, abaixo=vh-r.bottom-12, acima=r.top-12;
+  const baixo=abaixo>=Math.min(pop.scrollHeight+8,220)||abaixo>=acima, esp=Math.max(120,Math.min(280,baixo?abaixo:acima));
+  pop.style.left=r.left+'px'; pop.style.width=Math.max(r.width,220)+'px'; pop.style.maxHeight=esp+'px';
+  if(baixo){ pop.style.top=(r.bottom+4)+'px'; pop.style.bottom='auto'; } else { pop.style.top='auto'; pop.style.bottom=(vh-r.top+4)+'px'; }
 }
-function peFiltrarComboPessoa(termo){
-  const termoNorm=peNormalizarHeader(termo);
+function peFecharPopoverPessoa_(){
+  document.getElementById('pe-pessoa-popover').classList.remove('show');
+  window.removeEventListener('resize',pePessoaPosiciona_); window.removeEventListener('scroll',pePessoaPosiciona_,true);
+  PE_PESSOA_ATIVO=null;
+}
+function peAbrirComboPessoa(inputVisivel, inputOculto){
+  if(PE_PESSOA_ATIVO&&PE_PESSOA_ATIVO.inputVisivel!==inputVisivel) peValidarPessoa_(PE_PESSOA_ATIVO); // campo anterior: valida e solta, sem fechar o popover do novo
+  PE_PESSOA_ATIVO={inputVisivel, inputOculto};
+  const pop=document.getElementById('pe-pessoa-popover');
+  pop.classList.add('show');
+  peFiltrarComboPessoa(inputVisivel.value,true);
+  window.removeEventListener('resize',pePessoaPosiciona_); window.removeEventListener('scroll',pePessoaPosiciona_,true);
+  window.addEventListener('resize',pePessoaPosiciona_); window.addEventListener('scroll',pePessoaPosiciona_,true);
+  pePessoaPosiciona_();
+}
+function peFiltrarComboPessoa(termo,todos){
+  const a=PE_PESSOA_ATIVO; if(!a) return;
+  const termoNorm=todos?'':peNormalizarHeader(termo);
   const nomes=peNomesPessoasArea();
   const filtrados=termoNorm?nomes.filter(n=>peNormalizarHeader(n).indexOf(termoNorm)!==-1):nomes;
   const pop=document.getElementById('pe-pessoa-popover');
+  const atual=(a.inputOculto.value||'').trim();
   if(filtrados.length===0){
-    pop.innerHTML='<div style="padding:8px 10px;color:var(--text-faint);font-size:12.5px">Nenhuma pessoa encontrada.</div>';
-    return;
+    pop.innerHTML='<div style="padding:8px 10px;color:var(--text-faint);font-size:12.5px">'+(nomes.length?'Nenhuma pessoa encontrada.':'Lista de pessoas ainda não carregada. Recarregue a página.')+'</div>';
+  } else {
+    pop.innerHTML='<div style="padding:2px 6px 4px;font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.03em">Pessoas_Area'+(filtrados.length>80?' — mostrando 80 de '+filtrados.length:'')+'</div>'+
+      filtrados.slice(0,80).map(n=>'<div class="pe-pessoa-opcao" data-nome="'+n.replace(/"/g,'&quot;')+'"'+(n===atual?' style="font-weight:700;color:var(--primary)"':'')+'>'+n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div>').join('')+
+      (atual?'<div class="pe-pessoa-opcao" data-nome="" style="color:var(--text-muted)">— Limpar —</div>':'');
   }
-  pop.innerHTML='<div style="padding:2px 6px 4px;font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.03em">Pessoas_Area'+(filtrados.length>80?' — mostrando 80 de '+filtrados.length:'')+'</div>'+
-    filtrados.slice(0,80).map(n=>'<div class="pe-pessoa-opcao" data-nome="'+n.replace(/"/g,'&quot;')+'">'+n+'</div>').join('');
+  pePessoaPosiciona_();
 }
 function peSelecionarPessoa(nome){
-  if(!PE_PESSOA_ATIVO) return;
-  PE_PESSOA_ATIVO.inputVisivel.value=nome;
-  PE_PESSOA_ATIVO.inputOculto.value=nome;
-  document.getElementById('pe-pessoa-popover').classList.remove('show');
-  PE_PESSOA_ATIVO=null;
+  const a=PE_PESSOA_ATIVO; if(!a) return;
+  a.inputVisivel.value=nome;
+  if(a.inputOculto.value!==nome){ a.inputOculto.value=nome; a.inputOculto.dispatchEvent(new Event('input',{bubbles:true})); a.inputOculto.dispatchEvent(new Event('change',{bubbles:true})); }
+  peFecharPopoverPessoa_();
 }
-function peFecharComboSemSelecao(){
-  // Perdeu o foco sem clicar numa opção: só aceita o texto se bater EXATAMENTE
-  // com uma pessoa existente em Pessoas_Area; senão reverte pro último valor
-  // válido — é isso que impede digitar um nome inválido/com erro de digitação.
-  if(!PE_PESSOA_ATIVO) return;
-  const {inputVisivel, inputOculto}=PE_PESSOA_ATIVO;
-  const digitado=inputVisivel.value.trim();
-  const nomesValidos=new Set(peNomesPessoasArea());
-  if(digitado===''){ inputOculto.value=''; }
-  else if(nomesValidos.has(digitado)){ inputOculto.value=digitado; }
-  else { inputVisivel.value=inputOculto.value; }
-  document.getElementById('pe-pessoa-popover').classList.remove('show');
-  PE_PESSOA_ATIVO=null;
+function peValidarPessoa_(a){
+  // Sem clique numa opção: só aceita o texto se bater EXATAMENTE com uma pessoa de Pessoas_Area; senão volta ao último valor válido
+  const digitado=a.inputVisivel.value.trim(), validos=new Set(peNomesPessoasArea());
+  if(digitado===''){ if(a.inputOculto.value!==''){ a.inputOculto.value=''; a.inputOculto.dispatchEvent(new Event('input',{bubbles:true})); } }
+  else if(validos.has(digitado)){ if(a.inputOculto.value!==digitado){ a.inputOculto.value=digitado; a.inputOculto.dispatchEvent(new Event('input',{bubbles:true})); } }
+  else a.inputVisivel.value=a.inputOculto.value;
+}
+function peFecharComboSemSelecao(inputVisivel){
+  // v22.8: fecha só se o campo que perdeu o foco ainda é o ativo (antes, o blur do campo anterior fechava a lista do campo seguinte)
+  const a=PE_PESSOA_ATIVO; if(!a||(inputVisivel&&a.inputVisivel!==inputVisivel)) return;
+  peValidarPessoa_(a); peFecharPopoverPessoa_();
 }
 function peInicializarCombosPessoa(){
+  const pop=document.getElementById('pe-pessoa-popover');
+  if(!pop.dataset.pe){ pop.dataset.pe='1'; // seleção no mousedown (sem esperar o blur/click, que perdia a corrida); o foco do campo é mantido
+    pop.addEventListener('mousedown',e=>{ e.preventDefault(); const o=e.target.closest('.pe-pessoa-opcao'); if(o&&o.dataset.nome!==undefined) peSelecionarPessoa(o.dataset.nome); });
+  }
   document.querySelectorAll('#pe-form-view .pe-pessoa-wrap').forEach(wrap=>{
     const inputVisivel=wrap.querySelector('.pe-pessoa-busca');
     const inputOculto=wrap.querySelector('input[type=hidden]');
-    inputVisivel.addEventListener('focus',()=>peAbrirComboPessoa(inputVisivel,inputOculto));
-    inputVisivel.addEventListener('input',debounce(()=>peFiltrarComboPessoa(inputVisivel.value), 200));
-    inputVisivel.addEventListener('blur',()=>setTimeout(peFecharComboSemSelecao,150));
+    const abrir=()=>{ if(!PE_PESSOA_ATIVO||PE_PESSOA_ATIVO.inputVisivel!==inputVisivel||!pop.classList.contains('show')) peAbrirComboPessoa(inputVisivel,inputOculto); };
+    inputVisivel.addEventListener('focus',()=>{ inputVisivel.select(); abrir(); });
+    inputVisivel.addEventListener('click',abrir);
+    inputVisivel.addEventListener('input',()=>{ if(!PE_PESSOA_ATIVO||PE_PESSOA_ATIVO.inputVisivel!==inputVisivel||!pop.classList.contains('show')) peAbrirComboPessoa(inputVisivel,inputOculto); peFiltrarComboPessoa(inputVisivel.value); });
+    inputVisivel.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pop.classList.contains('show')){ e.stopPropagation(); inputVisivel.value=inputOculto.value; peFecharPopoverPessoa_(); } else if(e.key==='Enter'&&pop.classList.contains('show')){ e.preventDefault(); const o=pop.querySelector('.pe-pessoa-opcao[data-nome]:not([data-nome=""])'); if(o&&inputVisivel.value.trim()) peSelecionarPessoa(o.dataset.nome); } });
+    inputVisivel.addEventListener('blur',()=>peFecharComboSemSelecao(inputVisivel));
   });
 }
 
@@ -10164,8 +10192,6 @@ document.addEventListener('click', (e)=>{
   const infoBtn = e.target.closest('.info-tip');
   if(infoBtn && infoBtn.dataset.infoText!==undefined){ abrirInfoPopover(infoBtn); return; }
   if(e.target.id==='info-popover-close'){ document.getElementById('info-popover').classList.remove('show'); return; }
-  const pessoaOpcao=e.target.closest('.pe-pessoa-opcao');
-  if(pessoaOpcao && pessoaOpcao.dataset.nome!==undefined){ peSelecionarPessoa(pessoaOpcao.dataset.nome); return; }
   const infoPop=document.getElementById('info-popover');
   if(infoPop && infoPop.classList.contains('show') && !e.target.closest('#info-popover') && !e.target.closest('.info-tip')){
     infoPop.classList.remove('show');
@@ -10924,6 +10950,7 @@ function dsProjetos_(r){
 function dsPessoas_(r){
   const P=r.pessoas, ult=P.seriePessoas.length-1, conf={alta:'o',média:'w',baixa:'e'}[r.confianca]||'w';
   let h='<div class="ds-lim"><i class="ti ti-scale"></i><span><b>Sem ranking de desempenho individual.</b> Esta visão mostra contribuição, ocupação e distribuição. Onde a base é insuficiente (estimativas, responsável), o indicador mostra o selo de confiança e <b>Dados insuficientes</b>.</span></div>';
+  h+=capPeriodoHtml_(r.periodo.meses,r.periodo.parcial);
   h+=dsKpiRow_(P.kpis,DS_KPI_PE,false);
   const areas=P.areas.map(a=>'<div class="ds-cap"><span>'+dsE(a.area)+'</span><div class="ds-bar" title="'+(a.pct===null?'Dados insuficientes':a.pct+'% da capacidade')+'"><i class="'+(a.pct>100?'e':a.pct>85?'w':'')+'" style="width:'+Math.min(100,a.pct||0)+'%"></i></div><b>'+(a.pct===null?'—':a.pct+'%')+'</b></div>').join('')+'<div class="ds-foot">Comprometido = apontadas + horas previstas restantes ÷ capacidade contratual individual (dias úteis, feriados e entrada/saída respeitados). Visão por área, não por indivíduo.'+(P.semCapacidade?' '+P.semCapacidade+' pessoa(s) sem capacidade definida ficam fora do percentual.':'')+'</div>';
   h+='<div class="ds-g2">'+dsCard_('chart-donut-3','Ocupação da capacidade por área','confiança '+r.confianca,areas)+dsCard_('trending-up','Pessoas com entrega por mês','movimentação',dsBars_(P.seriePessoas,ult))+'</div>';
@@ -11001,6 +11028,32 @@ function ccPopularFiltros_(r){
   document.getElementById('cc-limpar').style.display=tem?'':'none';
   document.getElementById('cc-hora').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 }
+
+// === v22.8: contexto da capacidade mensal (jornada × dias úteis do mês, já com feriados). Referência: 8 h/dia; 160 h = média usada só como régua ===
+const CAP_MESES_=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+function capCtxMes_(ym){
+  const a=+ym.slice(0,4), m=+ym.slice(5,7), ini=ym+'-01', fim=new Date(Date.UTC(a,m,0)).toISOString().slice(0,10), fer=ocFerSet_(null);
+  const du=ocDiasUteis_(ini,fim,fer), hoje=hojeISO_(), parcial=hoje.slice(0,7)===ym, ontem=ocAddDias_(hoje,-1);
+  const decor=parcial?(ontem>=ini?ocDiasUteis_(ini,ontem,fer):0):du;
+  return {ym,du,cap:du*8,dif:du*8-160,parcial,decor,ontem};
+}
+function capSelo_(dif){ return dif<0?'<span class="cap-tag w" title="Menos dias úteis que a média de 20 dias (160 h)">▼ mês curto · '+dif+' h vs 160 h</span>':(dif>0?'<span class="cap-tag i" title="Mais dias úteis que a média de 20 dias (160 h)">▲ mês longo · +'+dif+' h vs 160 h</span>':'<span class="cap-tag n">= referência de 160 h</span>'); }
+function capRotuloMes_(ym){ return CAP_MESES_[+ym.slice(5,7)-1]+'/'+ym.slice(0,4); }
+function capBannerHtml_(ym){
+  const c=capCtxMes_(ym);
+  return '<div class="cap-ctx"><div class="cb"><span class="cl">Mês</span><span class="cv">'+capRotuloMes_(ym)+'</span></div><div class="cb"><span class="cl">Dias úteis</span><span class="cv">'+c.du+'</span></div><div class="cb"><span class="cl">Capacidade (8 h/dia)</span><span class="cv">'+c.cap+' h</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+capSelo_(c.dif)+(c.parcial?'<span class="cap-tag i" title="O dia corrente em aberto não conta">◔ em andamento: '+c.decor+' de '+c.du+' dias úteis (até '+feBr_(c.ontem)+')</span>':'')+'</div></div>'
+    +'<p class="cap-nota">'+(c.parcial?'<b>Mês em andamento:</b> a comprometida soma as horas apontadas até ontem e as horas previstas dos dias úteis restantes, e é comparada com a capacidade do mês inteiro.':'A capacidade é a jornada de cada pessoa × os dias úteis do mês (feriados descontados); por isso o 100% varia de mês para mês.')+' <b>100% neste mês = '+c.cap+' h</b> (8 h/dia), não 160 h.</p>';
+}
+function capPeriodoHtml_(meses,parcial){
+  if(!meses||!meses.length) return '';
+  if(meses.length===1) return capBannerHtml_(meses[0])+capTiraHtml_(meses[0]);
+  const cs=meses.map(capCtxMes_), tot=cs.reduce((a,c)=>a+c.cap,0), ref=160*meses.length;
+  return '<div class="cap-ctx"><div class="cb"><span class="cl">Período</span><span class="cv">'+capRotuloMes_(meses[0])+' a '+capRotuloMes_(meses[meses.length-1])+'</span></div><div class="cb"><span class="cl">Capacidade (8 h/dia)</span><span class="cv">'+tot+' h</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">'+cs.map(c=>'<span class="cap-tag '+(c.dif<0?'w':c.dif>0?'i':'n')+'" title="'+c.du+' dias úteis">'+(c.dif<0?'▼ ':c.dif>0?'▲ ':'')+CAP_MESES_[+c.ym.slice(5,7)-1]+' '+c.cap+' h'+(c.parcial?' ◔':'')+'</span>').join('')+'</div></div><p class="cap-nota">A capacidade do período soma a de cada mês (jornada × dias úteis, feriados descontados): '+tot+' h contra '+ref+' h pela referência de 160 h/mês ('+(tot-ref>0?'+':'')+(tot-ref)+' h).'+(parcial?' ◔ = mês em andamento (dia corrente em aberto não conta).':'')+'</p>'+capTiraHtml_(meses[meses.length-1]);
+}
+function capTiraHtml_(ymSel){
+  const ano=(ymSel||hojeISO_()).slice(0,4), meses=Array.from({length:12},(_,i)=>ano+'-'+String(i+1).padStart(2,'0')), cs=meses.map(capCtxMes_), mx=Math.max(200,...cs.map(c=>c.cap));
+  return '<div class="cap-tira"><h4>Capacidade de cada mês em '+ano+' (8 h × dias úteis)</h4><div class="cap-bars"><div class="cap-ref" style="bottom:'+Math.round(160/mx*66)+'px"><em>160 h</em></div>'+cs.map((c,i)=>'<div class="cap-bar '+(c.cap>160?'lg':c.cap<160?'sh':'')+(meses[i]===ymSel?' cur':'')+'" title="'+CAP_MESES_[i]+': '+c.du+' dias úteis = '+c.cap+' h"><b>'+c.cap+'</b><i style="height:'+Math.round(c.cap/mx*66)+'px"></i><span>'+CAP_MESES_[i]+'</span></div>').join('')+'</div><div class="cap-nota" style="margin:0">Azul = mês longo (acima de 160 h) · âmbar = mês curto (abaixo de 160 h) · linha = referência de 160 h · contorno = mês em exibição.</div></div>';
+}
 function ccSitMap_(t){
   const k=String(t||'').toLowerCase();
   if(k==='sobrecarga') return ['ro','▲'];
@@ -11042,7 +11095,7 @@ function ccDesenhar_(r){
   h+=ccCard_('exec','✔','Execução e tarefas',kX.valor==null?insuf:kX.valor+'%',ccTend_(kX,true),'<span>'+(T.concl||0)+'/'+((T.concl||0)+(T.and||0)+(T.bloq||0))+' concl.</span><span class="cc-cy">'+(T.and||0)+' andam.</span><span class="cc-ro">'+(T.bloq||0)+' bloq.</span>');
   const dif=P.dif||0;
   h+=ccCard_('hor','🕒','Horas e ritmo',fH(P.apo||0),'<small class="'+(dif>0?'cc-ro':'cc-em')+'">'+(dif>0?'+':dif<0?'−':'')+fH(Math.abs(dif))+'</small>','<span>Est: '+fH(P.est||0)+'</span><span class="cc-am">Exec: '+(P.execPct==null?'Dados insuficientes':P.execPct+'%'+(P.execPctAnt!=null?' (ant. '+P.execPctAnt+'%)':''))+'</span>');
-  h+=ccCard_('cap','🛡','Capacidade e alertas',(C.ocupPct==null?insuf:C.ocupPct+'% <span class="u" style="font-size:12px">comprom.</span>'),'<small class="cc-ro">'+(C.sobrecarga||0)+' sobrecarga</small>','<span>'+(C.baixaAlocacao||0)+' baixa (&lt;50%)</span><span class="cc-am">'+(C.semCapacidade||0)+' s/ cap.</span><span class="cc-ro">'+(R.total||0)+' alertas</span>');
+  h+=ccCard_('cap','🛡','Capacidade e alertas',(C.ocupPct==null?insuf:C.ocupPct+'% <span class="u" style="font-size:12px">comprom.</span>'),'<small class="cc-ro">'+(C.sobrecarga||0)+' sobrecarga</small>','<span>'+(C.baixaAlocacao||0)+' baixa (&lt;50%)</span><span class="cc-am">'+(C.semCapacidade||0)+' s/ cap.</span><span class="cc-ro">'+(R.total||0)+' alertas</span>'+((x=>x?'<span title="Capacidade do mês (8 h/dia): dias úteis × 8 h. Referência de 160 h = 20 dias úteis">'+x.du+' d.u. · '+x.cap+' h '+(x.dif<0?'▼':x.dif>0?'▲':'')+'</span>':'')(/^\d{4}-\d{2}$/.test(CC.dados.mes||'')?capCtxMes_(CC.dados.mes):null)));
   h+='</div><div class="cc-grid">';
   // coluna 1 — decisões
   h+='<div class="cc-card cc-col" style="min-height:0"><div class="cc-hd"><h2><span class="cc-ro">●</span> Decisões que exigem atenção</h2><div style="display:flex;gap:8px;align-items:center"><span class="cc-badge cc-b-ro">'+(pc['Crítico']||0)+' CRÍTICOS</span><button class="cc-lnk" type="button" data-radar="1">Ver todos →</button></div></div><div class="cc-list">'
@@ -11112,7 +11165,8 @@ function ccDetalheHtml_(r){
     const cnt={}; L.forEach(o=>{ const k=ccSitMap_(o.status)[0]; cnt[k]=(cnt[k]||0)+1; });
     const rot={ro:'Sobrecarga',em:'Adequada',am:'Baixa alocação',nt:'Sem capacidade'};
     const resumo='<div class="cc-sitres">'+['ro','em','am','nt'].filter(k=>cnt[k]).map(k=>'<button type="button" data-sitf="'+k+'" title="Filtrar por situação">'+ccSit_(rot[k]==='Sem capacidade'?'—':rot[k],rot[k]+' · '+cnt[k])+'</button>').join('')+'</div>';
-    return resumo+ccTab_([['Pessoa'],['Área'],['Modelo'],['Capacidade',1],['Apontadas',1],['Restante',1],['Comprometida',1],['% da capacidade',1],['Situação']],o=>{ const k=ccSitMap_(o.status)[0], bar=o.pct==null?'':'<span class="cc-mini" title="'+o.pct+'%"><i style="width:'+Math.min(100,o.pct/1.5)+'%;background:var(--c-'+(k==='nt'?'fa':k)+')"></i><u style="left:'+(100/1.5)+'%"></u></span>'; return '<tr class="clk sr-'+k+'" data-sit="'+k+'" data-pes="'+ccE(o.email)+'"><td>'+ccE(o.nome)+'</td><td>'+ccE(o.area||'—')+'</td><td>'+ccE(o.modelo||'—')+(o.origem==='integral-padrao'?' <small title="Contrato integral sem carga cadastrada: 160 h">(160 h padrão)</small>':'')+'</td><td class="n">'+(o.capacidade?fH(o.capacidade):'—')+'</td><td class="n">'+fH(o.apontadas)+'</td><td class="n">'+fH(o.restante)+'</td><td class="n">'+fH(o.comprometida)+'</td><td class="n"><span class="cc-pctb">'+bar+'<b>'+(o.pct==null?'—':o.pct+'%')+'</b></span></td><td>'+ccSit_(o.pct==null?'—':o.status,o.pct==null?'Sem capacidade':o.status)+'</td></tr>'; },L)+'<p class="cc-def">Sobrecarga acima de 100% · Adequada de 50% a 100% · Baixa alocação abaixo de 50% · Sem capacidade quando a carga não está cadastrada. A barra marca 100%.</p>';
+    const ymC=(CC.dados&&CC.dados.mes)||'', cx=/^\d{4}-\d{2}$/.test(ymC)?capCtxMes_(ymC):null, duBase=cx?(cx.parcial?cx.decor:cx.du):0;
+    return (cx?capBannerHtml_(ymC)+capTiraHtml_(ymC):'')+resumo+ccTab_([['Pessoa'],['Área'],['Modelo'],['Capacidade',1],['Apontadas',1],['Restante',1],['Comprometida',1],['% da capacidade',1],['Por dia útil',1],['Situação']],o=>{ const k=ccSitMap_(o.status)[0], bar=o.pct==null?'':'<span class="cc-pbar" title="'+o.pct+'%"><i style="width:'+Math.min(100,o.pct/1.5)+'%;background:var(--c-'+(k==='nt'?'fa':k)+')"></i><u style="left:'+(100/1.5)+'%"></u></span>'; return '<tr class="clk sr-'+k+'" data-sit="'+k+'" data-pes="'+ccE(o.email)+'"><td>'+ccE(o.nome)+'</td><td>'+ccE(o.area||'—')+'</td><td>'+ccE(o.modelo||'—')+(o.origem==='integral-padrao'?' <small title="Contrato integral sem carga cadastrada: 160 h">(160 h padrão)</small>':'')+'</td><td class="n">'+(o.capacidade?'<span class="cap-hint" title="'+(o.du?o.du+' dias úteis × '+o.dia+' h = '+fH(o.capacidade):'')+(cx&&cx.dif?' · '+(cx.dif<0?'mês curto, abaixo':'mês longo, acima')+' da referência de 160 h':'')+'">'+fH(o.capacidade)+'</span>':'—')+'</td><td class="n">'+fH(o.apontadas)+'</td><td class="n">'+fH(o.restante)+'</td><td class="n">'+fH(o.comprometida)+'</td><td class="n"><span class="cc-pctb">'+bar+'<b>'+(o.pct==null?'—':o.pct+'%')+'</b></span></td><td class="n">'+(duBase>0&&o.apontadas!=null?String(Math.round(o.apontadas/duBase*10)/10).replace('.',',')+' h':'—')+'</td><td>'+ccSit_(o.pct==null?'—':o.status,o.pct==null?'Sem capacidade':o.status)+'</td></tr>'; },L)+'<p class="cc-def">Sobrecarga acima de 100% · Adequada de 50% a 100% · Baixa alocação abaixo de 50% · Sem capacidade quando a carga não está cadastrada. A barra marca 100%. “Por dia útil” = horas apontadas ÷ dias úteis (decorridos, no mês em andamento): permite comparar meses de tamanhos diferentes.</p>';
   }
   if(r.tipo==='pessoaProjetos') return '<p class="cc-def">'+ccE(r.titulo)+' · apontadas e estimadas por projeto no mês.</p>'+ccTab_([['Projeto'],['Estimadas',1],['Apontadas',1]],p=>'<tr><td>'+ccE(p.projeto)+'</td><td class="n">'+fH(p.est)+'</td><td class="n">'+fH(p.apo)+'</td></tr>',L);
   return '';
@@ -12793,7 +12847,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v22.8', WIKI_DATA='08/12/2026';
+const WIKI_VER='v22.9', WIKI_DATA='11/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13017,7 +13071,7 @@ WP('cmd-kpis','1.4','Central de Comando: cartões e medidores','Fórmulas dos in
  WR('CMD-005','Capacidade e alocação (bloco 3)','ok','Central de Comando',
   'Por área: capacidade mensal × horas apontadas × horas comprometidas, com sobrecarga e baixa alocação. Na tela, as áreas ficam abaixo do gráfico de 6 meses; clique na área para abrir o modal com as pessoas e na pessoa para ver os projetos.',
   '<code>ccCapacidadeMensal_</code>, <code>ccCalcular_</code>.','Pessoas_Area (modelo, carga mensal/semanal, capacidade definida), HPEP, PALOC (horas restantes de tarefas abertas).',
-  `<ul><li><b>Capacidade mensal</b> = carga mensal cadastrada (ou semanal × 4). Contrato integral (CLT / PJ Full Time) sem carga cadastrada = <b>160 h</b>. A parcela comprometida segue a regra de <a data-w="ALOC-008">ALOC-008</a> (horas previstas em dias úteis até o fim do mês). Sem modelo e sem carga = “Capacidade não definida”, fora de todos os percentuais.</li><li><b>Comprometida</b> = apontadas no mês + horas restantes de tarefas abertas (só no mês corrente). <b>% = comprometida ÷ capacidade</b>. <b>Disponível</b> = capacidade − comprometida (mínimo 0).</li><li><b>Sobrecarga</b> &gt; 100% · <b>Baixa alocação</b> &lt; 50%.</li></ul>`,
+  `<ul><li><b>Leitura do mês</b>: o 100% muda conforme os dias úteis (ex.: nov/2026 = 19 dias × 8 h = 152 h; dez/2026 = 22 × 8 = 176 h). A Central de Comando e o Destaques mostram mês, dias úteis, selo de mês curto/longo em relação a 160 h, a tira dos 12 meses e a coluna <i>Por dia útil</i> para comparar meses diferentes.</li><li><b>Capacidade mensal</b> = carga mensal cadastrada (ou semanal × 4). Contrato integral (CLT / PJ Full Time) sem carga cadastrada = <b>160 h</b>. A parcela comprometida segue a regra de <a data-w="ALOC-008">ALOC-008</a> (horas previstas em dias úteis até o fim do mês). Sem modelo e sem carga = “Capacidade não definida”, fora de todos os percentuais.</li><li><b>Comprometida</b> = apontadas no mês + horas restantes de tarefas abertas (só no mês corrente). <b>% = comprometida ÷ capacidade</b>. <b>Disponível</b> = capacidade − comprometida (mínimo 0).</li><li><b>Sobrecarga</b> &gt; 100% · <b>Baixa alocação</b> &lt; 50%.</li></ul>`,
   'Só pessoas ativas e com Participa_Analises. Head e Gestor veem apenas a sua área/equipe; não há comparativo entre áreas.','Central de Comando.','Pessoa com 200 h apontadas e 160 h de capacidade → 125% (Sobrecarga).','As horas restantes em tarefas abertas são de qualquer data de término (não há recorte por mês); em meses passados só contam as apontadas.'),
  WR('CMD-006','Acesso e escopo da Central de Comando','ok','Central de Comando',
   'Administrador vê toda a carteira (Visão Executiva); a página cabe em uma tela, sem rolagem, e no celular os blocos empilham. Head e Gestor passaram a ver a página, com o recorte feito no servidor: eles mesmos, a equipe direta (Pessoas_Hierarquia / colunas Head e Gestor) e os projetos desses grupos. Os demais perfis não veem a página, e o servidor nega as ações.',
@@ -13325,6 +13379,9 @@ WP('aud-avisos','1.11','Avisos e confirmação de leitura','Cadastro, destinatá
   '<code>confirmarAviso_</code>, <code>avisosPendentesDoUsuario_</code>.','Avisos_Leituras.','—','—','Login, Controle de Visualizações.','—','—')],
 ''),
 WP('aud-notif','1.11','Notificações por e-mail do Status Report','Regras, destinatários, fila, envio e histórico do Gerenciador de Notificações (Administração).',[
+ WR('NOT-HS1','Aviso semanal de horas apontadas aos Heads','ok','Notificações',
+  'Aba “Horas da semana”: toda semana (padrão segunda, 8h) o sistema confere a semana anterior (segunda a sexta). Quem apontou menos que o limite (padrão 80%) da capacidade da semana (carga diária × dias úteis, feriados da pessoa descontados) entra num resumo enviado ao Head. Um e-mail por Head e por semana, com a tabela das pessoas abaixo do limite e, opcionalmente, o bloco de pessoas sem capacidade cadastrada. Se ninguém da área ficar abaixo, o Head não recebe nada. A configuração permite escolher todos os Heads ou só alguns. Apontadas = tarefa + reunião/general (mesma base do Acompanhamento de Horas). Só pessoas ativas que participam das análises. O Head é o cadastrado em Pessoas; sem ele, o Head da área.',
+  '<code>notifHsCalcular_</code>, <code>notifHsExecutar_</code>, <code>notifHorasSemanaAgendado</code> (gatilho de 1 em 1 hora).','Notif_HorasSemana (histórico e conteúdo congelado); configuração em propriedades do script.','Idempotente: uma linha por semana × Head; reenvio usa o mesmo conteúdo. Falhas até 3 tentativas; Head sem e-mail vira falha visível e pode ser reenviado depois de corrigir o cadastro. Respeita a cota diária do Google.','Só Administrador.','Gerenciador de Notificações › Horas da semana (Prévia, Enviar teste para mim, Salvar, Reenviar).','Ativar a rotina e conferir a prévia.','—'),
  WR('NOT-001','Regras de notificação','ok','Notificações',
   'Cada regra (aba Notif_Regras) tem nome, descrição, condições sobre o Status Report (criticidade, nível de risco, status do projeto; campos de texto só “preenchido/vazio”), lógica E ou OU, momento de disparo (ao entrar na condição, ao entrar ou mudar campo monitorado, a cada gravação, a cada N dias), estado do report (somente Finalizado, ou Rascunho e Finalizado), se notifica de novo ao sair e voltar, assunto e modelo. Operadores dependem do tipo do campo e os valores são validados contra os existentes.',
   '<code>notifValidarRegra_</code>, <code>notifSalvarRegra_</code>, <code>NOTIF_CAMPOS</code>.','Notif_Regras.','Regra nasce inativa e em simulação.','Só Administrador.','Gerenciador de Notificações › Regras.','Criar regra e salvar.','—'),
@@ -13433,6 +13490,10 @@ WP('rev-hist','1.15','Histórico de revisão da documentação','Registro das re
 WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. A página Novidades mostra só os 6 mais recentes; os demais ficam aqui, do mais novo para o mais antigo.',[],'<div id="wk-nov"></div>')
 );
 const WIKI_HISTORICO=[
+ {d:'11/12/2026',p:'Notificações · Aviso semanal de horas apontadas aos Heads',desc:'Nova aba “Horas da semana” no Gerenciador de Notificações. Toda semana o sistema avalia a semana anterior e envia ao Head um resumo das pessoas da área que apontaram menos que X% da capacidade (carga diária × dias úteis, feriados descontados). O Administrador liga/desliga a rotina, define o limite, o dia e a hora, escolhe todos os Heads ou só alguns, vê a prévia, envia um teste para si e acompanha o histórico com reenvio. Pessoas sem capacidade cadastrada aparecem como pendência no e-mail.',m:'Heads acompanham semanalmente quem está com poucas horas apontadas.',o:'Nova funcionalidade v22.8',ver:'v22.9',v:'Cálculo e envio validados com dados reais (simulação): idempotência, filtro por Head, retomada de falhas.'},
+ {d:'11/12/2026',p:'Central de Comando · Fundo limpo e correção dos modais',desc:'Removida a grade de linhas cruzadas animada do fundo da Central de Comando (temas claro e escuro). Corrigido o bug em que o bloco de resumo dos modais (Horas, Capacidade e alertas, Execução e tarefas, Horas e ritmo, Portfólio e Radar) aparecia espremido: a barrinha de % da coluna Situação usava o mesmo nome de estilo dos quadros de resumo e foi renomeada.',m:'Modais legíveis e tela mais limpa.',o:'Correção v22.8',ver:'v22.9',v:'Conferido no navegador: quadros de resumo completos e barra da Situação preservada.'},
+ {d:'08/12/2026',p:'Edição do Portfólio · Lista de pessoas estável',desc:'Corrigido o bug em que a lista de nomes dos campos de pessoa (Gerente, Líder, requisitos de equipe etc.) às vezes não aparecia. Causa: ao passar de um campo para outro, o fechamento atrasado do campo anterior escondia a lista do novo. Agora a lista abre sempre completa ao clicar, seleciona no mousedown, acompanha o campo ao rolar a tela, abre para cima quando falta espaço e tem opção Limpar.',m:'Lista de nomes confiável em todos os campos de pessoa.',o:'Correção v22.8',ver:'v22.9',v:'Testado no navegador: foco entre campos, filtro, clique fora e seleção.'},
+ {d:'08/12/2026',p:'Central de Comando e Destaques · Contexto da capacidade mensal',desc:'A capacidade mensal (jornada × dias úteis, com feriados) varia de mês para mês e agora isso aparece na tela: cabeçalho com mês, dias úteis e capacidade, selo de mês curto/longo em relação a 160 h, tira com a capacidade dos 12 meses, dica com o cálculo em cada pessoa e coluna Horas por dia útil (comparação justa entre meses). No Destaques por Pessoas, períodos de vários meses mostram a capacidade de cada mês e o total. No mês em andamento mostram-se os dias úteis decorridos. A regra de cálculo não mudou (comprometida = apontadas + previstas restantes ÷ capacidade do mês). Carga e Risco, Minha Equipe, Desempenho e Análise de Horas já usam janela de dias úteis ou semanas e não precisaram de ajuste.',m:'Evitar leitura errada do 100% em meses com mais ou menos dias úteis.',o:'Ajuste v22.8',ver:'v22.9',v:'Validado em planilha pessoa × mês (jun–nov/2026) e conferência de calendário, feriados nacionais e municipal.'},
  {d:'08/12/2026',p:'Central de Comando · Situação com indicadores coloridos',desc:'Nas listas da Central de Comando, a coluna Situação passou a usar selos coloridos com ícone e texto: Sobrecarga (vermelho), Adequada (verde), Baixa alocação (âmbar) e Sem capacidade (cinza), com barra de % (marca em 100%), faixa colorida na linha e resumo clicável por situação. O mesmo padrão vale para a Situação do Radar de alertas (Aberto, Em tratativa, Resolvido, Descartado) e para o ritmo na lista de projetos. Só muda a apresentação; regras e limites continuam os mesmos.',m:'Pedido da Gestão de Projetos, após mockup aprovado.',o:'Ajuste v22.8',ver:'v22.8',v:'Testado em navegador, claro e escuro.'},
  {d:'08/12/2026',p:'Destaques · Nova página com visão por Projetos e por Pessoas',desc:'A página Destaques foi reconstruída em duas abas (Projetos e Pessoas) com um período único: mês atual, mês passado, últimos 3 ou 6 meses, ano atual ou mês específico, com comparação com o período anterior equivalente. Projetos: pontos que exigem decisão, KPIs (ativos, entregas, em risco, atrasados, esforço acumulado), entregas e tarefas concluídas por mês, atraso × bloqueio × risco separados, destaques positivos com justificativa, esforço estimado × apontado com cobertura e projetos que podem exigir reforço. Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências (vencidas, Blocked, sem responsável), dependência de pessoas-chave e contribuição por área, sem ranking de desempenho individual. Cada indicador abre o detalhe em painel lateral. Os rankings Top 5 antigos (saúde, gerentes, aderência, zumbi etc.) deixaram de ser exibidos e o cálculo passa a ser feito no servidor (nova ação destaques).',m:'Decisão da Gestão de Projetos, após mockup aprovado.',o:'Nova página v22.8',ver:'v22.8',v:'Cálculo testado no servidor com os dados reais da planilha (5 períodos); tela testada em navegador, claro e escuro. Horas por pessoa seguem o rateio individual do Zoho; capacidade individual; só o Administrador acessa.'},
  {d:'07/12/2026',p:'Horas · Situação da Análise de Horas respeita o dia em aberto',desc:'A referência e a situação (abaixo / dentro / acima) passam a considerar só os dias já fechados, até ontem: o dia corrente não é cobrado. Períodos sem nenhum dia fechado (segunda-feira, dia 1º) mostram “Em andamento”. As horas de hoje aparecem em Apontadas, mas não entram no percentual. Novos períodos “Esta semana” e “Semana anterior”. O mesmo critério vale para o cartão “Apontado × jornada de referência” do Desempenho por Pessoa, nos KPIs, na ordenação e na exportação Excel.',m:'Decisão da Gestão de Projetos.',o:'Ajuste v22.7',ver:'v22.7',v:'Testado: segunda-feira (em andamento), quinta com 6h no dia aberto, mês atual, semana anterior e período passado inalterado; sem alteração no servidor.'},
@@ -15796,7 +15857,7 @@ function avRenderControle_(){
 // v17.7 — GERENCIADOR DE NOTIFICAÇÕES POR E-MAIL (Status Report) — Administração, só Administrador.
 // Tudo vem do backend (notif*): regras, vínculos, fila/histórico. Nada é calculado ou inventado aqui.
 // ============================================================
-let NT={painel:null,hist:null,reports:null,editId:null,conds:[],sim:null,carregando:false};
+let NT={hs:null,hsCarregando:false,painel:null,hist:null,reports:null,editId:null,conds:[],sim:null,carregando:false};
 const NT_OP_LBL={igual:'é igual a',diferente:'é diferente de',um_dos:'é um dos valores',preenchido:'está preenchido',vazio:'está vazio'};
 const NT_DISPARO_LBL={entrada:'Ao entrar na condição',alteracao:'Ao entrar ou quando um campo monitorado mudar',gravacao:'A cada gravação enquanto atender',intervalo:'Repetir a cada N dias enquanto permanecer'};
 const NT_ESTADO_LBL={Enviada:'Enviada (aceita pelo serviço)',Pendente:'Pendente','Em processamento':'Em processamento',Falha:'Falha',Cancelada:'Cancelada',Simulada:'Simulada (não enviada)'};
@@ -15824,20 +15885,22 @@ function initNotificacoes(){
   if(!tabs.dataset.bound){
     tabs.dataset.bound='1';
     tabs.addEventListener('click',e=>{ const b=e.target.closest('[data-nt-tab]'); if(b) ntAba_(b.dataset.ntTab); });
-    ['nt-t-geral','nt-t-regras','nt-t-dest','nt-t-hist','nt-t-sim'].forEach(id=>document.getElementById(id).addEventListener('click',ntClick_));
-    ['nt-t-regras','nt-t-dest','nt-t-hist','nt-t-sim'].forEach(id=>{ const el=document.getElementById(id); el.addEventListener('change',ntChange_); el.addEventListener('input',debounce(ntInput_,200)); });
+    ['nt-t-geral','nt-t-regras','nt-t-dest','nt-t-hist','nt-t-sim','nt-t-hs'].forEach(id=>document.getElementById(id).addEventListener('click',ntClick_));
+    ['nt-t-regras','nt-t-dest','nt-t-hist','nt-t-sim','nt-t-hs'].forEach(id=>{ const el=document.getElementById(id); el.addEventListener('change',ntChange_); el.addEventListener('input',debounce(ntInput_,200)); });
   }
   ntCarregar_();
 }
 function ntAba_(t){
   document.querySelectorAll('[data-nt-tab]').forEach(b=>b.classList.toggle('on',b.dataset.ntTab===t));
-  ['geral','regras','dest','hist','sim'].forEach(x=>{ document.getElementById('nt-t-'+x).style.display=x===t?'':'none'; });
+  ['geral','regras','dest','hist','sim','hs'].forEach(x=>{ document.getElementById('nt-t-'+x).style.display=x===t?'':'none'; });
+  if(t==='hs'&&!NT.hs){ ntCarregarHs_(); return; }
   if(t==='hist'&&!NT.hist) ntCarregarHist_();
   if(t==='sim'&&!NT.reports) ntCarregarReports_();
   ntRenderAba_(t);
 }
 function ntAbaAtual_(){ const b=document.querySelector('[data-nt-tab].on'); return b?b.dataset.ntTab:'geral'; }
 function ntRenderAba_(t){
+  if(t==='hs'){ ntRenderHs_(); return; }
   if(!NT.painel) return;
   if(t==='geral') ntRenderGeral_(); else if(t==='regras') ntRenderRegras_(); else if(t==='dest') ntRenderDest_(); else if(t==='hist') ntRenderHist_(); else if(t==='sim') ntRenderSim_();
 }
@@ -16081,6 +16144,7 @@ async function ntSimular_(teste){
 async function ntClick_(e){
   const b=e.target.closest('[data-nt-a]'); if(!b) return;
   const a=b.dataset.ntA, id=b.dataset.id;
+  if(a.indexOf('hs-')===0){ await ntHsAcao_(a,b); return; }
   switch(a){
     case 'recarregar': NT.hist=null; NT.reports=null; await ntRecarregarPainel_(); break;
     case 'processar': b.disabled=true; try{ const r=await ntCall_('notifProcessar',{},0); ntFb_(r&&r.ok?'Fila processada: '+r.processadas+' item(ns), '+r.enviadas+' enviado(s), '+r.falhas+' falha(s).'+(r.aviso?' '+r.aviso:''):((r&&r.message)||'Falha ao processar.'),!!(r&&r.ok)); NT.hist=null; await ntRecarregarPainel_(); }catch(er){ ntFb_('Falha ao contatar o servidor.',false); } b.disabled=false; break;
@@ -16113,12 +16177,104 @@ async function ntClick_(e){
     case 'teste': await ntSimular_(true); break;
   }
 }
+
+// ---------- v22.8 — Horas da semana: aviso aos Heads (pessoas abaixo de X% da capacidade na semana anterior) ----------
+const NT_HS_DIAS=['Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira'];
+async function ntCarregarHs_(){
+  if(NT.hsCarregando) return; NT.hsCarregando=true;
+  document.getElementById('nt-t-hs').innerHTML=loadingInlineHtml('Carregando…');
+  try{ const r=await ntCall_('notifHsPainel',{},1);
+    if(!r||!r.ok){ document.getElementById('nt-t-hs').innerHTML='<div class="empty-state" style="padding:30px"><p>'+feEsc_((r&&r.message)||'Não foi possível carregar.')+'</p><button type="button" class="filter-clear" data-nt-a="hs-recarregar">Tentar novamente</button></div>'; }
+    else NT.hs=r;
+  }catch(e){ document.getElementById('nt-t-hs').innerHTML='<div class="empty-state" style="padding:30px"><p>Falha ao contatar o servidor.</p><button type="button" class="filter-clear" data-nt-a="hs-recarregar">Tentar novamente</button></div>'; }
+  NT.hsCarregando=false; if(NT.hs) ntRenderHs_();
+}
+function ntHsEstadoCls_(e){ return e==='Enviado'?'Enviada':e; }
+function ntRenderHs_(){
+  const box=document.getElementById('nt-t-hs'), P=NT.hs; if(!P) return;
+  const c=P.cfg, sem=P.semanaAvaliada||{};
+  const br=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):'';
+  let h='';
+  if(c.ativo&&P.gatilho===false) h+='<div class="nt-banner warn"><b>Rotina ligada, mas sem gatilho automático.</b> Salve novamente a configuração e autorize o gerenciamento de gatilhos ao republicar o Apps Script; sem o gatilho nada é enviado sozinho.</div>';
+  else if(c.ativo) h+='<div class="nt-banner ok"><b>Rotina ativa.</b> Todo(a) '+NT_HS_DIAS[c.dia-1].toLowerCase()+' às '+String(c.hora).padStart(2,'0')+':00 o sistema confere a semana anterior e avisa os Heads.</div>';
+  else h+='<div class="nt-banner warn"><b>Rotina desligada.</b> Nenhum e-mail é enviado enquanto ela estiver desligada.</div>';
+  h+='<div class="fe-form"><h4>HORAS APONTADAS NA SEMANA · AVISO AOS HEADS</h4><p class="nt-sub" style="margin-top:0">Quem apontar menos que o limite da capacidade da semana (carga diária × dias úteis, feriados descontados) entra num resumo enviado ao Head da área. Um e-mail por Head. Se ninguém da área ficar abaixo, o Head não recebe nada.</p>'+
+    '<div class="av-g3"><div><label>Rotina</label><label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:0"><input type="checkbox" id="nt-hs-ativo" style="width:auto"'+(c.ativo?' checked':'')+'> Ativa</label></div>'+
+    '<div><label>Limite mínimo (% da capacidade)</label><input type="number" id="nt-hs-limite" min="1" max="100" step="1" value="'+feEsc_(c.limite)+'"></div>'+
+    '<div><label>Pessoas sem capacidade cadastrada</label><label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:0"><input type="checkbox" id="nt-hs-semcap" style="width:auto"'+(c.incluirSemCap?' checked':'')+'> Listar como pendência no e-mail</label></div></div>'+
+    '<div class="av-g3"><div><label>Dia do envio</label><select id="nt-hs-dia">'+NT_HS_DIAS.map((d,i)=>'<option value="'+(i+1)+'"'+(c.dia===i+1?' selected':'')+'>'+d+'</option>').join('')+'</select></div>'+
+    '<div><label>Hora do envio</label><select id="nt-hs-hora">'+Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(c.hora===i?' selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select></div>'+
+    '<div><label>Semana avaliada no próximo envio</label><div style="padding:9px 0;font-weight:700">'+feEsc_(br(sem.ini))+' a '+feEsc_(br(sem.fim))+'</div></div></div>'+ntHsHeadsHtml_(c)+
+    '<div class="nt-bar" style="margin-top:12px;justify-content:flex-end"><button type="button" class="fe-btn-sec" data-nt-a="hs-previa">Ver prévia da semana</button><button type="button" class="fe-btn-sec" data-nt-a="hs-teste">Enviar teste para mim</button><button type="button" class="fe-btn" data-nt-a="hs-salvar">Salvar</button></div>'+
+    '<p class="nt-sub">Só entram pessoas ativas que participam das análises. “Apontadas” soma tarefa e reunião/general, a mesma base do Acompanhamento de Horas da Equipe. O Head é o cadastrado em Pessoas; sem ele, vale o Head da área. Cota diária de e-mails restante: '+(P.cota===null||P.cota===undefined?'—':P.cota)+'.</p></div>';
+  h+='<h4 style="margin:18px 0 6px">Histórico de envios</h4><div class="table-wrap"><table><thead><tr><th>Semana</th><th>Head</th><th>Área</th><th style="text-align:right">Abaixo do limite</th><th style="text-align:right">Sem capacidade</th><th>Estado</th><th>Enviado em</th><th></th></tr></thead><tbody>';
+  if(!P.historico.length) h+='<tr><td colspan="8" style="text-align:center;color:var(--text-faint);font-weight:700;padding:24px">Nenhum envio registrado ainda.</td></tr>';
+  P.historico.forEach(r=>{
+    h+='<tr><td>'+feEsc_(br(r.semana_ini).slice(0,5)+' a '+br(r.semana_fim).slice(0,5))+'</td><td><strong>'+feEsc_(r.head)+'</strong><br><small class="nt-sub">'+feEsc_(r.head_email||'sem e-mail')+'</small></td><td>'+feEsc_(r.area)+'</td><td style="text-align:right">'+r.n_abaixo+' <small class="nt-sub">(limite '+r.limite+'%)</small></td><td style="text-align:right">'+r.n_sem_cap+'</td>'+
+      '<td><span class="nt-st '+feEsc_(ntHsEstadoCls_(r.estado))+'">'+feEsc_(r.estado)+'</span>'+(r.erro?'<br><small class="nt-sub">'+feEsc_(r.erro)+'</small>':'')+'</td><td>'+feEsc_(r.enviado_em?ntDt_(r.enviado_em):'—')+'</td>'+
+      '<td>'+(r.estado!=='Enviado'?'<button type="button" class="fe-mini" data-nt-a="hs-reenviar" data-id="'+feEsc_(r.chave)+'">Reenviar</button>':'')+'</td></tr>';
+  });
+  h+='</tbody></table></div><p class="nt-sub">“Enviado” significa aceito pelo serviço de e-mail do Google. Falhas são tentadas até 3 vezes; Head sem e-mail cadastrado aparece como falha até você corrigir o cadastro e clicar em Reenviar.</p>';
+  box.innerHTML=h;
+}
+function ntHsHeadsDisp_(c){
+  const m=new Map(); ((D&&D.p)||[]).forEach(p=>{ const h=String(p.head||'').trim(); if(h&&h!=='—'&&pessoaEstaAtiva(p)) m.set(peNormalizarHeader(h),h); });
+  (c.heads||[]).forEach(h=>{ const k=peNormalizarHeader(h); if(!m.has(k)) m.set(k,h); });
+  return [...m.values()].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+}
+function ntHsHeadsHtml_(c){
+  const sel=c.headsModo==='sel', set=new Set((c.heads||[]).map(peNormalizarHeader)), lista=ntHsHeadsDisp_(c);
+  return '<div style="margin-top:12px"><label>Quem recebe o aviso</label><div class="nt-bar" style="margin:4px 0"><label style="display:flex;gap:6px;align-items:center;font-weight:600;margin:0"><input type="radio" name="nt-hs-modo" value="todos" style="width:auto"'+(sel?'':' checked')+'> Todos os Heads</label>'+
+    '<label style="display:flex;gap:6px;align-items:center;font-weight:600;margin:0"><input type="radio" name="nt-hs-modo" value="sel" style="width:auto"'+(sel?' checked':'')+'> Somente os Heads selecionados</label></div>'+
+    '<div id="nt-hs-heads" class="av-chips" style="margin:6px 0;'+(sel?'':'display:none')+'">'+(lista.length?lista.map(h=>'<span class="av-chip'+(set.has(peNormalizarHeader(h))?' on':'')+'" data-nt-a="hs-head" data-v="'+feEsc_(h)+'">'+feEsc_(h)+'</span>').join(''):'<span class="nt-sub">Nenhum Head cadastrado em Pessoas.</span>')+'</div>'+
+    '<p class="nt-sub" style="margin:0">'+(sel?'Só os Heads marcados recebem o aviso; as pessoas dos demais Heads não são avisadas a ninguém.':'Cada Head com pessoas abaixo do limite recebe o aviso da sua área.')+'</p></div>';
+}
+function ntHsLer_(){
+  const g=id=>document.getElementById(id);
+  const modo=(document.querySelector('input[name="nt-hs-modo"]:checked')||{}).value==='sel'?'sel':'todos';
+  return {ativo:g('nt-hs-ativo').checked,limite:+g('nt-hs-limite').value,dia:+g('nt-hs-dia').value,hora:+g('nt-hs-hora').value,incluirSemCap:g('nt-hs-semcap').checked,headsModo:modo,heads:[...document.querySelectorAll('#nt-hs-heads .av-chip.on')].map(x=>x.dataset.v)};
+}
+async function ntHsAcao_(a,b){
+  const bt=b; if(bt) bt.disabled=true;
+  try{
+    if(a==='hs-head'){ b.classList.toggle('on'); return; }
+    if(a==='hs-recarregar'){ NT.hs=null; await ntCarregarHs_(); }
+    else if(a==='hs-salvar'){
+      const v=ntHsLer_(); if(!(v.limite>=1&&v.limite<=100)){ ntFb_('Informe um limite entre 1 e 100%.',false); return; }
+      if(v.headsModo==='sel'&&!v.heads.length){ ntFb_('Selecione ao menos um Head ou escolha “Todos os Heads”.',false); return; }
+      if(v.ativo&&!confirm('Ativar o aviso semanal? A partir do próximo '+NT_HS_DIAS[v.dia-1].toLowerCase()+' às '+String(v.hora).padStart(2,'0')+':00, os Heads com pessoas abaixo de '+v.limite+'% receberão e-mail.')) return;
+      const r=await ntCall_('notifHsSalvar',{payload:v},0);
+      if(r&&r.ok){ NT.hs=r; ntFb_('Salvo com sucesso!'+(r.aviso?' '+r.aviso:''),!r.aviso); ntRenderHs_(); } else ntFb_((r&&r.message)||'Não foi possível salvar.',false);
+    }
+    else if(a==='hs-teste'){ const r=await ntCall_('notifHsTeste',{},0); ntFb_(r&&r.ok?'Teste enviado para '+r.para+(r.exemplo?' (com dados de exemplo: ninguém abaixo do limite na semana).':'.'):((r&&r.message)||'Não foi possível enviar o teste.'),!!(r&&r.ok)); }
+    else if(a==='hs-previa'){
+      feModal_('Prévia da semana'); document.getElementById('fe-m-b').innerHTML=loadingInlineHtml('Calculando…');
+      document.getElementById('fe-m-f').innerHTML='<button type="button" class="fe-btn-sec" id="nt-m-no">Fechar</button>'; document.getElementById('nt-m-no').onclick=feFecharModal_;
+      const r=await ntCall_('notifHsPrevia',{},0), body=document.getElementById('fe-m-b'); if(!body) return;
+      if(!r||!r.ok){ body.innerHTML='<p>'+feEsc_((r&&r.message)||'Não foi possível calcular.')+'</p>'; return; }
+      const br=iso=>iso.slice(8,10)+'/'+iso.slice(5,7), fh=v=>String(Math.round(v*10)/10).replace('.',',')+' h';
+      const tot=r.heads.reduce((x,y)=>x+y.abaixo.length,0);
+      let h='<p class="nt-sub" style="margin-top:0">Semana de '+br(r.semana.ini)+' a '+br(r.semana.fim)+' · limite '+r.limite+'% · '+tot+' pessoa(s) abaixo, em '+r.heads.length+' Head(s). Nada foi enviado.</p>';
+      if(r.semHead&&r.semHead.length) h+='<div class="nt-banner warn"><b>'+r.semHead.length+' pessoa(s) sem Head cadastrado</b> não entram em nenhum aviso: '+r.semHead.map(feEsc_).join(', ')+'.</div>';
+      if(!r.heads.length) h+='<p>Ninguém ficou abaixo do limite na semana.</p>';
+      r.heads.forEach(x=>{
+        h+='<h4 style="margin:14px 0 4px">'+feEsc_(x.head)+' <small class="nt-sub">'+feEsc_(x.email||'⚠ sem e-mail cadastrado')+' · '+feEsc_(x.areas.join(', '))+'</small></h4><div class="table-wrap"><table><thead><tr><th>Pessoa</th><th style="text-align:right">Capacidade</th><th style="text-align:right">Apontadas</th><th style="text-align:right">% da capacidade</th></tr></thead><tbody>'+
+          x.abaixo.map(p=>'<tr><td>'+feEsc_(p.nome)+'</td><td style="text-align:right">'+fh(p.cap)+'</td><td style="text-align:right">'+fh(p.apo)+'</td><td style="text-align:right"><b style="color:'+(p.pct<50?'#e11d48':'#d97706')+'">'+p.pct+'%</b></td></tr>').join('')+'</tbody></table></div>'+
+          (x.semCap.length?'<p class="nt-sub">Sem capacidade cadastrada: '+x.semCap.map(feEsc_).join(', ')+'.</p>':'');
+      });
+      body.innerHTML=h;
+    }
+    else if(a==='hs-reenviar'){ if(!confirm('Tentar enviar este aviso novamente?')) return; const r=await ntCall_('notifHsReenviar',{id:b.dataset.id},0); if(r&&r.ok){ NT.hs=r; ntFb_(r.resultado==='Enviado'?'Aviso enviado.':'Não foi enviado: veja o motivo no histórico.',r.resultado==='Enviado'); ntRenderHs_(); } else ntFb_((r&&r.message)||'Não foi possível reenviar.',false); }
+  }catch(e){ ntFb_('Falha ao contatar o servidor.',false); }
+  finally{ if(bt) bt.disabled=false; }
+}
 function ntSyncForm_(){ // guarda o que está digitado antes de redesenhar o formulário
   const g=id=>document.getElementById(id); if(!g('nt-f-nome')) return;
   NT.formBase=Object.assign(NT.formBase,{nome:g('nt-f-nome').value,descricao:g('nt-f-desc').value,logica:g('nt-f-logica').value,disparo:g('nt-f-disparo').value,estado_alvo:g('nt-f-estado').value,repetir_ao_voltar:g('nt-f-voltar').value,intervalo_dias:g('nt-f-int').value,assunto:g('nt-f-assunto').value});
 }
 function ntChange_(e){
   const t=e.target;
+  if(t.name==='nt-hs-modo'){ const bx=document.getElementById('nt-hs-heads'); if(bx) bx.style.display=t.value==='sel'?'':'none'; return; }
   if(t.dataset&&t.dataset.ntF){
     const row=t.closest('.nt-cond'), c=NT.conds[+row.dataset.i]; ntSyncForm_();
     if(t.dataset.ntF==='campo'){ c.campo=t.value; const tp=NT.painel.campos[c.campo].tipo; c.op=tp==='lista'?'um_dos':'preenchido'; c.valores=[]; }
