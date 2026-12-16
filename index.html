@@ -3624,17 +3624,18 @@ function novidadesUltimaAtualizacao_(){
   return mx?mx.slice(8,10)+'/'+mx.slice(5,7)+'/'+mx.slice(0,4):NOVIDADES_ATUALIZADO_EM;
 }
 const NOVIDADES=[
+  {icone:'👥', bg:'#eff6ff', cor:'#2563eb', titulo:'Minha Equipe com situação da capacidade', descricao:'Os cards agora mostram Acima, Dentro ou Abaixo da Média, com horas apontadas do mês ÷ capacidade até ontem, em vez de “Dados insuficientes” e confiança.', paginas:['equipe'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🔐', bg:'#eff6ff', cor:'#2563eb', titulo:'Permissões: todas as páginas liberáveis', descricao:'Em Permissões agora aparecem todas as telas, inclusive as administrativas (Pessoas e Perfis, Feriados, Avisos, Notificações, Permissões e Wiki). Quem receber a página passa a usar também as ações dela.', paginas:['permissoes'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'📊', bg:'#eff6ff', cor:'#2563eb', titulo:'Nova regra de situação da capacidade', descricao:'Na Central de Comando e no Destaques, o % passa a ser horas apontadas ÷ capacidade proporcional (dias úteis decorridos até ontem), sem usar as horas previstas das tarefas. Faixas: Acima da Média (> 100%), Dentro da Média (40% a 100%) e Abaixo da Média (< 40%). O modal de pessoas ganhou a coluna “Capacidade até ontem”.', paginas:['topexec','futuristic'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🛠️', bg:'#f0fdf4', cor:'#16a34a', titulo:'Versão 22.9: ajustes e correções', descricao:'Central de Comando com fundo liso (sem as linhas cruzadas) e modais de resumo corrigidos (Horas, Capacidade, Execução, Portfólio e Radar voltam a mostrar os quadros completos). Edição do Portfólio com a lista de pessoas estável em todos os campos de nome. Capacidade do mês com contexto de dias úteis na Central de Comando e no Destaques. Novo aviso semanal de horas apontadas aos Heads em Notificações.', paginas:['cliente','area','setorial','analisehoras','topexec','equipehoras','portfolioedit','notificacoes','futuristic'], data:'2026-12-11', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'⏱️', bg:'#e0f2fe', cor:'#0284c7', titulo:'Aviso semanal de horas apontadas aos Heads', descricao:'Nova aba “Horas da semana” no Gerenciador de Notificações: toda semana, os Heads escolhidos recebem por e-mail a lista das pessoas da área que apontaram menos que o limite definido (padrão 80% da capacidade da semana). Você configura o limite, o dia e a hora, escolhe quais Heads recebem, vê a prévia, envia um teste e acompanha o histórico de envios.', paginas:['notificacoes'], data:'2026-12-11', tag:'Nova funcionalidade', tagCor:'nova'},
   {icone:'📅', bg:'#fffbeb', cor:'#b45309', titulo:'Capacidade do mês mais clara na Central de Comando e no Destaques', descricao:'A capacidade de cada pessoa varia conforme os dias úteis do mês (jornada × dias úteis, feriados descontados). Agora a Central de Comando e o Destaques por Pessoas mostram o contexto: mês, dias úteis, capacidade, selo de mês curto ou longo em relação a 160 h, a tira com a capacidade dos 12 meses, a dica com o cálculo em cada pessoa e a coluna Horas por dia útil, que permite comparar meses de tamanhos diferentes. No mês em andamento aparecem os dias úteis decorridos. As regras de cálculo não mudaram.', paginas:['futuristic'], data:'2026-12-08', tag:'Melhoria', tagCor:'melhoria'},
-  {icone:'🏆', bg:'#eff6ff', cor:'#2563eb', titulo:'Destaques reconstruído: visão por Projetos e por Pessoas', descricao:'A página Destaques agora tem duas abas e um filtro de período único (mês atual, mês passado, 3 e 6 meses, ano ou mês específico). Em Projetos: pontos que exigem decisão, entregas e tarefas concluídas por mês, atraso, bloqueio e risco separados, destaques positivos com justificativa, esforço estimado × apontado com selo de cobertura e projetos que podem precisar de reforço. Em Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências e dependência de pessoas-chave — sem ranking de desempenho individual. Onde não há base suficiente aparece Dados insuficientes. Os antigos Top 5 foram substituídos. Exclusiva do Administrador.', paginas:['topexec'], data:'2026-12-08', tag:'Novo', tagCor:'nova'},
 ];
 // v20.1: a página Novidades exibe só os 6 cards mais recentes (os 6 primeiros acima, tomados ANTES do filtro por perfil).
 // Os anteriores ficam aqui e são exibidos na Wiki (1.15 · Novidades anteriores). Ao lançar uma novidade nova, inclua-a no topo de
 // NOVIDADES e mova o 7º card (o mais antigo) para o topo de NOVIDADES_ARQUIVO.
 const NOVIDADES_ARQUIVO=[
+  {icone:'🏆', bg:'#eff6ff', cor:'#2563eb', titulo:'Destaques reconstruído: visão por Projetos e por Pessoas', descricao:'A página Destaques agora tem duas abas e um filtro de período único (mês atual, mês passado, 3 e 6 meses, ano ou mês específico). Em Projetos: pontos que exigem decisão, entregas e tarefas concluídas por mês, atraso, bloqueio e risco separados, destaques positivos com justificativa, esforço estimado × apontado com selo de cobertura e projetos que podem precisar de reforço. Em Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências e dependência de pessoas-chave — sem ranking de desempenho individual. Onde não há base suficiente aparece Dados insuficientes. Os antigos Top 5 foram substituídos. Exclusiva do Administrador.', paginas:['topexec'], data:'2026-12-08', tag:'Novo', tagCor:'nova'},
   {icone:'🗂️', bg:'#eff6ff', cor:'#2563eb', titulo:'Portfólio agora é a única tabela de projetos', descricao:'A aba Projetos e a sincronização com o Portfólio foram descontinuadas. O Portfólio recebe os dados do Zoho direto, com ID Projeto, Status / Estágio e E-mail GP, e o ID passa a ligar tarefas e horas ao projeto. Na Edição do Portfólio, os campos que vêm do Zoho aparecem travados (⟳) e a aba Sincronização Zoho deixou de existir.', paginas:['portfolioedit'], data:'2026-12-02', tag:'Novidade'},
   {icone:'🗓️', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade em dias úteis, com confiança dos dados', descricao:'A ociosidade agora distribui as horas previstas de cada tarefa apenas em dias úteis (descontando feriados) entre o início e o término, e a capacidade também usa dias úteis. Cada pessoa mostra a Confiança do cálculo; com poucos dados aparece “Dados insuficientes”. Tarefas vencidas, sem data e Backlog ficam sinalizadas à parte. Pessoas inativas saem de todas as estatísticas. Vale para Carga e Risco, Minha Equipe, Decisão de Alocação e Central de Comando.', paginas:['inteligencia','equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🔤', bg:'#eff6ff', cor:'#2563eb', titulo:'Menu em ordem alfabética', descricao:'As páginas de cada categoria do menu lateral agora aparecem em ordem alfabética, e a lista de páginas em Permissões segue a mesma ordem. Fica mais fácil encontrar o que você procura.', paginas:[], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
@@ -11411,15 +11412,17 @@ function renderGerente(){
 //   Disponível      = nenhuma das duas condições acima
 // Ordem de prioridade de exibição: Carga Elevada → Disponível → Baixa Utilização
 const EQ={pill:'TODOS',kpi:null};
-// v20.8 — janela da Ociosidade a partir do período selecionado: Hoje = hoje, Esta semana = 7 dias, Este mês e Todos = 30 dias a partir de hoje; De–Até = as datas informadas (recortadas em hoje).
-function eqDias_(de,ate){
-  const act=document.querySelector('#equipe-periodo-seg .seg-btn.active'), v=act?act.dataset.val:'todos';
-  if(v==='hoje') return ocJanelaPeriodo_(1); if(v==='semana') return ocJanelaPeriodo_(7); if(v==='mes') return ocJanelaPeriodo_(30);
-  if(!de&&!ate) return ocJanelaPeriodo_(30);
-  return ocJanelaCustom_(de,ate);
+// v23.0 — Situação da capacidade na Minha Equipe: horas apontadas do mês (até ontem) ÷ capacidade até ontem (mesma regra da Central de Comando).
+const EQ_SIT={ac:{rot:'Acima da Média',cor:'#e11d48',ic:'▲'},de:{rot:'Dentro da Média',cor:'#16a34a',ic:'✔'},ab:{rot:'Abaixo da Média',cor:'#d97706',ic:'▼'},nc:{rot:'Sem capacidade',cor:'#64748b',ic:'?'},sd:{rot:'Sem dados ainda',cor:'#64748b',ic:'…'}};
+function eqSituacao_(p){
+  const ek=(p.email||'').toLowerCase(), hoje=hojeISO_(), ini=hoje.slice(0,7)+'-01', ontem=ocAddDias_(hoje,-1), cap=capPessoa_(p);
+  if(!cap.def||!(cap.mes>0)) return {k:'nc',pct:null,apo:0,capP:null};
+  const dia=cap.dia>0?cap.dia:cap.mes/20, capP=ontem<ini?0:dia*ocDiasUteis_(ini,ontem,ocFerSet_(p));
+  if(!(capP>0)) return {k:'sd',pct:null,apo:0,capP:0};
+  const apo=Object.entries(PM[ek]||{}).filter(([d])=>d!=='sem-data'&&d>=ini&&d<=ontem).reduce((s,[,v])=>s+((v&&v[0])||0),0), pct=Math.round(apo/capP*100);
+  return {k:pct>100?'ac':(pct<40?'ab':'de'),pct,apo,capP};
 }
-const EQ_OC_COR=['#2563eb','#16a34a','#ca8a04','#dc2626'];
-function eqOcKey_(o){ return o.nc?'nc':String(o.c); }
+function eqOcKey_(o){ return o.k==='sd'?'nc':o.k; }
 function iniciais(nome){
   const partes=nome.trim().split(/\s+/);
   return ((partes[0]?.[0]||'')+(partes[partes.length-1]?.[0]||'')).toUpperCase();
@@ -11547,10 +11550,9 @@ function renderEquipe(){
   });
 
   // v20.7 — Ociosidade no lugar do status: capacidade individual × horas alocadas, na janela do período selecionado.
-  const Neq=eqDias_(de,ate);
-  rows.forEach(r=>{ r.oc=iaOciosidade_(r.p,Neq); });
+  rows.forEach(r=>{ r.oc=eqSituacao_(r.p); });
   rows.sort((a,b)=>{
-    const x=a.oc.nc?-1:a.oc.pc, y=b.oc.nc?-1:b.oc.pc;
+    const x=a.oc.pct===null?-1:a.oc.pct, y=b.oc.pct===null?-1:b.oc.pct;
     if(x!==y) return y-x;
     return a.p.a.localeCompare(b.p.a,'pt-BR');
   });
@@ -11559,7 +11561,7 @@ function renderEquipe(){
   const q=(document.getElementById('f-equipe-busca').value||'').trim().toLowerCase();
   let base=soComProblema?rows.filter(r=>r.isOcioso||(r.hExecutadoSemana>r.capSem)||(r.ociosidadeSemanaPct!==null&&r.ociosidadeSemanaPct>=50)):rows;
   if(q) base=base.filter(r=>(r.p.a+' '+(r.p.cargo||'')+' '+(r.p.area||'')).toLowerCase().includes(q));
-  const contOc={TODOS:base.length,'0':0,'1':0,'2':0,'3':0,nc:0}; base.forEach(r=>{ contOc[eqOcKey_(r.oc)]++; });
+  const contOc={TODOS:base.length,ac:0,de:0,ab:0,nc:0}; base.forEach(r=>{ contOc[eqOcKey_(r.oc)]++; });
   let rowsFiltradas=base;
   if(EQ.kpi==='elevada') rowsFiltradas=rowsFiltradas.filter(r=>r.hExecutadoSemana>r.capSem);
   else if(EQ.kpi==='baixa') rowsFiltradas=rowsFiltradas.filter(r=>r.isOcioso);
@@ -11575,7 +11577,7 @@ function renderEquipe(){
     kpi('claude','🤖','Usam Claude Code',usamClaude,'de '+time.length+' liderados','Clique para filtrar quem usa Claude Code.');
   document.getElementById('kpi-equipe').className='eq-kpis';
   const pill=(k,rot)=>'<button type="button" class="eq-pill'+(EQ.pill===k?' on':'')+'" data-eqp="'+k+'">'+rot+' ('+contOc[k]+')</button>';
-  document.getElementById('equipe-pills').innerHTML='<span style="font-size:11px;color:var(--text-faint);font-weight:700;margin-right:2px" title="Ociosidade = (capacidade do período − horas alocadas) ÷ capacidade do período, na janela de '+ocJanTxt_(Neq)+' (dias úteis, feriados descontados).">OCIOSIDADE ('+ocJanTxt_(Neq)+'):</span>'+pill('TODOS','Todos')+pill('0','Ocupação alta')+pill('1','Baixa ociosidade')+pill('2','Ociosidade moderada')+pill('3','Ociosidade elevada')+pill('nc','Não calculado');
+  document.getElementById('equipe-pills').innerHTML='<span style="font-size:11px;color:var(--text-faint);font-weight:700;margin-right:2px" title="Horas apontadas no mês (até ontem) ÷ capacidade até ontem (carga diária × dias úteis decorridos, feriados descontados). Acima da Média: mais de 100%. Dentro da Média: de 40% a 100%. Abaixo da Média: menos de 40%.">SITUAÇÃO ('+ML[hojeISO_().slice(5,7)]+'/'+hojeISO_().slice(0,4)+', até ontem):</span>'+pill('TODOS','Todos')+pill('ac','Acima da Média')+pill('de','Dentro da Média')+pill('ab','Abaixo da Média')+pill('nc','Sem capacidade');
   document.getElementById('equipe-count').innerHTML='<span>Exibindo <strong>'+rowsFiltradas.length+'</strong> de <strong>'+time.length+'</strong> colaboradores</span><span>Clique em qualquer card para abrir o Desempenho da pessoa</span>';
 
   if(rowsFiltradas.length===0){
@@ -11583,17 +11585,16 @@ function renderEquipe(){
     return;
   }
 
-  let h=ocQualidadeHtml_(ocQualidade_(rowsFiltradas.map(r=>({p:r.p,o:r.oc}))),'eq')+'<div class="eq-grid">';
+  let h='<div class="eq-grid">';
   rowsFiltradas.forEach(r=>{
-    const p=r.p, o=r.oc, ck=eqOcKey_(o), cor=o.nc?'#64748b':EQ_OC_COR[o.c];
+    const p=r.p, o=r.oc, S=EQ_SIT[o.k], cor=S.cor;
     const maxH=Math.max(r.hEst,r.horas,1), ratio=r.horas===0?0:Math.min(100,Math.round(r.horas/maxH*100));
     const barCor=r.hExecutadoSemana>r.capSem?'var(--st-bloqueado)':(r.horas>r.hEst&&r.hEst>0?'#0ea5e9':'#10b981');
-    const badge=o.nc?'<span class="ia-oc-tg ia-ocn" title="'+iaOcTip_(o)+'">'+(o.nc==='Dados insuficientes'?'Dados insuficientes':'Não calculado')+'</span>'
-      :'<span class="ia-oc-tg ia-oc'+o.c+'" title="'+iaOcTip_(o)+'"><b>'+Math.round(o.pc)+'%</b> · '+IA_OC_ROT[o.c]+'</span>';
+    const badge='<span class="ia-oc-tg" style="background:'+cor+'22;color:'+cor+'" title="Horas apontadas no mês (até ontem) ÷ capacidade até ontem">'+S.ic+' '+S.rot+(o.pct!==null?' · <b>'+o.pct+'%</b>':'')+'</span>';
     const nota=r.ociosidadeSemanaPct!==null?fH(r.hExecutadoSemana)+' de '+fH(r.hPrevistoSemana)+' previstas ('+r.ociosidadeSemanaPct+'% abaixo do previsto)':'Sem vencimentos na semana';
-    h+=`<article class="eq-card" data-nome="${p.a.replace(/"/g,'&quot;')}" style="${o.nc?'':'border-color:'+cor+'55'}">
+    h+=`<article class="eq-card" data-nome="${p.a.replace(/"/g,'&quot;')}" style="${o.pct===null?'':'border-color:'+cor+'55'}">
       <div class="eq-top"><div class="eq-who"><div class="eq-av" style="background:${cor}">${iniciais(p.a)}</div><div style="min-width:0"><div class="eq-nm">${p.a}${r.usaClaude?'<span title="Usa Claude Code">AI</span>':''}</div><div class="eq-rl">${p.cargo||'Cargo não informado'}</div></div></div></div>
-      <div class="eq-oc">${badge}<span>${o.nc?(o.nc==='Dados insuficientes'?'confiança '+o.conf+'%':o.nc):fHM_(o.disp)+' livres de '+fHM_(o.capP)+(o.conf!==null?' · confiança '+o.conf+'%':'')}</span></div>
+      <div class="eq-oc">${badge}<span>${o.k==='nc'?'Carga horária não cadastrada':(o.k==='sd'?'Mês sem dia útil decorrido':fHM_(o.apo)+' de '+fHM_(o.capP)+' até ontem')}</span></div>
       <div class="eq-ar"><span>${p.area||'—'}</span>${r.venceSemana>0?'<b>'+r.venceSemana+' vence(m) sem.</b>':''}</div>
       <div class="eq-strip"><div><small>Projetos</small><b>${r.projetos}</b></div><div><small>Tarefas</small><b>${r.tarefas}</b></div><div><small>Vence/Sem.</small><b style="${r.venceSemana>0?'color:var(--st-bloqueado)':''}">${r.venceSemana}</b></div></div>
       <div><div class="eq-hr"><div><small>Estimado${periodoAtivo?' (período)':''}</small><b>${fH(r.hEst)}</b></div><div class="r"><small>Executado</small><b style="color:var(--primary)">${fH(r.horas)}</b></div></div><div class="eq-bar"><i style="width:${ratio}%;background:${barCor}"></i></div></div>
@@ -13146,9 +13147,9 @@ WP('pess-equipe','1.5','Disponibilidade e equipe','Quem aparece como sem alocaç
  WR('PESS-010','Sem alocação e alocado sem apontamento','ok','Pessoas',
   '<b>Sem alocação</b>: pessoa analisável sem apontamento/tarefas (Zoho) e sem projeto ativo no Portifolio. <b>Alocada sem apontamento</b>: sem Zoho mas presente em projeto Em Andamento/Sustentação do Portifolio.',
   '<code>buildDashboardData_</code> (<code>semAlocacao</code>, <code>alocSemApontamento</code>).','Portifolio, Tarefas, Tarefas_Horas_Apontadas.','—','Pessoas com Participa_Analises = Não ficam fora.','Central de Comando (Ocupação).','—','Depende da equipe estar preenchida no Portifolio.'),
- WR('PESS-011','Ociosidade e indicadores em Minha Equipe','ok','Pessoas',
-  'Cada card mostra a <b>Ociosidade</b> da pessoa no período selecionado (mesma regra de <a data-w="ALOC-008">ALOC-008</a>: capacidade em dias úteis × horas previstas em dias úteis), com as faixas Ocupação alta, Baixa, Moderada e Elevada, ou “Não calculado”. Janela: a partir de hoje, 1, 7 ou 30 dias corridos (dias úteis dentro dela), ou De–Até; o intervalo aparece no título da coluna. Com poucos dados, “Dados insuficientes”. Os cards ficam em ordem de maior ociosidade e dá para filtrar pelas faixas, pela busca (pessoa, cargo, área) e pelos KPIs clicáveis. <b>Carga Elevada</b> (KPI) = mais horas executadas na semana que a capacidade semanal cadastrada; <b>Baixa Utilização</b> (KPI) = está em SEM_ALOC ou ALOC_SEM_APONT. O antigo selo de status (Disponível/Carga Elevada/Baixa Utilização) e o percentil de horas foram removidos do card. Clicar no card abre o Desempenho por Pessoa já com a pessoa selecionada (também na primeira visita, quando a página ainda está carregando).',
-  '<code>renderEquipe</code>, <code>eqDias_</code>, <code>iaOciosidade_</code>.','Pessoas_Area, PALOC, PROJ_TASKS, PHAP/PM, SEM_ALOC.','—','A janela de alocação é futura (tarefas abertas), mesmo em períodos que terminam hoje.','Minha Equipe.','Capacidade 160 h e 120 h alocadas em 30 dias: 25% (Baixa ociosidade).','—'),
+ WR('PESS-011','Situação da capacidade e indicadores em Minha Equipe','ok','Pessoas',
+  'Cada card mostra a <b>Situação da capacidade</b> da pessoa no mês atual: horas apontadas até ontem ÷ capacidade até ontem (carga diária × dias úteis decorridos, feriados da pessoa descontados). <b>Acima da Média</b> &gt; 100%, <b>Dentro da Média</b> de 40% a 100%, <b>Abaixo da Média</b> &lt; 40%; sem carga cadastrada = “Sem capacidade” e, no primeiro dia útil do mês, “Sem dados ainda”. É a mesma regra da Central de Comando e não usa horas previstas nem indicador de confiança. Os cards ficam do maior para o menor percentual e dá para filtrar pela situação, pela busca (pessoa, cargo, área) e pelos KPIs clicáveis. <b>Carga Elevada</b> (KPI) = mais horas executadas na semana que a capacidade semanal cadastrada; <b>Baixa Utilização</b> (KPI) = está em SEM_ALOC ou ALOC_SEM_APONT. A ociosidade por horas previstas continua em Carga e Risco de Alocação. Clicar no card abre o Desempenho por Pessoa já com a pessoa selecionada (também na primeira visita, quando a página ainda está carregando).',
+  '<code>renderEquipe</code>, <code>eqSituacao_</code>.','Pessoas_Area, PALOC, PROJ_TASKS, PHAP/PM, SEM_ALOC.','—','O indicador usa sempre o mês atual até ontem, independente do filtro de período dos cards.','Minha Equipe.','100 h apontadas e 90 h de capacidade até ontem: 111% (Acima da Média).','—'),
  WR('PESS-012','Pessoas sem cadastro completo','pa','Pessoas',
   'Tarefas de pessoas sem linha em Pessoas_Area entram nos cálculos por e-mail, mas não têm área, nível ou gestor; nas telas aparecem como “Nome não cadastrado” quando não casam com a Assinatura.',
   '<code>resolverPessoaAlocacao_</code>, <code>NOME_NAO_CADASTRADO</code>.','Pessoas_Area, Tarefas.','—','—','Telas de análise.','—','Quantidade real de casos não foi medida.')],
@@ -13501,6 +13502,7 @@ WP('rev-nov','1.15','Novidades anteriores','Cards antigos da página Novidades. 
 const WIKI_HISTORICO=[
  {d:'16/12/2026',p:'Central de Comando e Destaques · Dias úteis do mês corrigidos',desc:'O cabeçalho e a tira de capacidade mensal calculavam os dias úteis no navegador sem os feriados cadastrados (essas páginas não carregam a lista de feriados), por isso dezembro aparecia com 23 dias úteis e 184 h em vez de 22 dias e 176 h (Natal). Agora os dias úteis, inclusive os decorridos do mês em andamento, vêm do servidor, a partir do cadastro de Feriados (calendário nacional). A dica da coluna Capacidade continua mostrando os dias úteis de cada pessoa, que podem ser menores quando há feriado local.',m:'Mesma contagem de dias úteis em todas as telas.',o:'Correção v22.9',ver:'v22.9',v:'Servidor: dez/2026 = 22 dias úteis (176 h) e 11 decorridos até 15/12; nov/2026 = 19 dias (152 h).'},
  {d:'11/12/2026',p:'Notificações · Aviso semanal de horas apontadas aos Heads',desc:'Nova aba “Horas da semana” no Gerenciador de Notificações. Toda semana o sistema avalia a semana anterior e envia ao Head um resumo das pessoas da área que apontaram menos que X% da capacidade (carga diária × dias úteis, feriados descontados). O Administrador liga/desliga a rotina, define o limite, o dia e a hora, escolhe todos os Heads ou só alguns, vê a prévia, envia um teste para si e acompanha o histórico com reenvio. Pessoas sem capacidade cadastrada aparecem como pendência no e-mail.',m:'Heads acompanham semanalmente quem está com poucas horas apontadas.',o:'Nova funcionalidade v22.8',ver:'v22.9',v:'Cálculo e envio validados com dados reais (simulação): idempotência, filtro por Head, retomada de falhas.'},
+ {d:'16/12/2026',p:'Minha Equipe · Situação da capacidade no lugar da ociosidade',desc:'Os cards deixaram de mostrar “Dados insuficientes” e a confiança. O selo agora é Acima, Dentro ou Abaixo da Média, calculado com horas apontadas do mês (até ontem) ÷ capacidade até ontem, com os filtros da mesma forma. A faixa Qualidade dos dados também saiu desta tela. A ociosidade por horas previstas segue em Carga e Risco.',m:'A maioria das pessoas aparecia sem dados porque faltam horas previstas e datas nas tarefas.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no navegador simulado: selos, filtros e ausência de confiança.'},
  {d:'16/12/2026',p:'Notificações · Salvar da aba Horas da semana no padrão das demais',desc:'Ao salvar a configuração do aviso semanal, o sistema agora sempre pede confirmação e mostra o modal padrão “Salvo com sucesso!”, igual às demais abas do Gerenciador de Notificações.',m:'Padronização das telas.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no código: mesmo fluxo de confirmação e modal das regras.'},
  {d:'16/12/2026',p:'Permissões · Todas as páginas liberáveis por usuário',desc:'A tela de Permissões agora lista todas as páginas do sistema, inclusive as administrativas (Pessoas e Perfis, Permissões, Feriados, Gestão de Avisos, Notificações e Wiki), em um bloco “Administração” com aviso. No servidor, as ações dessas páginas e as de Horas Apontadas, Análise e Comparativo de Horas, Log de Alterações, excluir Status Report e criar/excluir projeto deixaram de exigir o perfil Administrador e passaram a exigir a página liberada, sempre dentro do escopo de dados da pessoa. Modo Manutenção continua só para as contas autorizadas.',m:'Perfis precisam acessar telas que só o Administrador tinha.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no servidor simulado: pessoa sem exceção é negada; com exceção, acessa.'},
  {d:'16/12/2026',p:'Central de Comando e Destaques · Nova regra de situação da capacidade',desc:'O % de capacidade passa a ser horas apontadas ÷ capacidade proporcional (carga diária × dias úteis decorridos do início do mês até ontem, feriados descontados; mês fechado = mês inteiro). As horas previstas das tarefas saíram do cálculo. Faixas: Acima da Média > 100%, Dentro da Média 40% a 100%, Abaixo da Média < 40%; sem carga cadastrada = Sem capacidade; no 1º dia útil = Sem dados ainda. Modal de pessoas: removidas as colunas Restante e Comprometida e incluída Capacidade até ontem. Carga e Risco não mudou.',m:'Sem horas previstas nas tarefas, a regra usa capacidade × apontadas.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no servidor simulado: fechados Nov 1/46/53 e limites 40%/100% inclusivos.'},
