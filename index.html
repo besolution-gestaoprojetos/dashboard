@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbwFzsA392AyP22mDfpEIO1HyFcRDYjroT8-yyhs7bjvu9WeKNqKZeobeZ90DNWINXxdEw/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbxtd2yXo1X3axqED9msFD-SWvVq_GCzjDlZ8cgj939nCqPIZyHvEEM5GGh0TF1_pNrDjA/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1084,6 +1084,48 @@ body .dt-wrap input.dt-native{position:absolute!important;left:0;bottom:0;width:
 /* v22.8 — Destaques (Projetos / Pessoas) */
 #page-topexec{--ds-ok:#15803D;--ds-okb:#DCFCE7;--ds-w:#B45309;--ds-wb:#FEF3C7;--ds-e:#B91C1C;--ds-eb:#FEE2E2;--ds-in:#0369A1;--ds-inb:#E0F2FE;--ds-v:#5B21B6;--ds-vb:#EDE9FE;--ds-b:var(--accent)}
 html[data-theme="dark"] #page-topexec{--ds-ok:#4ADE80;--ds-okb:#12301F;--ds-w:#FBBF24;--ds-wb:#3a2c0b;--ds-e:#F87171;--ds-eb:#3b1517;--ds-in:#7DD3FC;--ds-inb:#12304a;--ds-v:#C4B5FD;--ds-vb:#2a2150}
+/* v23.8 — Análise de Capacidade */
+#page-gestaoia{--gi-c0:#2563eb;--gi-c1:#0891b2;--gi-c2:#16a34a;--gi-c3:#ca8a04;--gi-c4:#dc2626;--gi-ok:#15803d;--gi-w:#a16207}
+html[data-theme="dark"] #page-gestaoia{--gi-c0:#60a5fa;--gi-c1:#22d3ee;--gi-c2:#4ade80;--gi-c3:#facc15;--gi-c4:#f87171;--gi-ok:#86efac;--gi-w:#fde047}
+.gi-bar{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.gi-bar label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:700;margin-bottom:4px}
+.gi-bar select,.gi-bar input{border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;min-width:170px}
+.gi-bar select:focus,.gi-bar input:focus{outline:2px solid var(--primary);outline-offset:1px}
+.gi-score{flex-basis:100%;border-top:1px solid var(--border);padding-top:10px}
+.gi-chips{display:flex;gap:6px;flex-wrap:wrap}
+.gi-chip{border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);border-radius:99px;padding:5px 11px;font:600 12px Inter,sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.gi-chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.gi-chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}html[data-theme="dark"] .gi-chip.on{color:#0A1220}
+.gi-info{font-size:12px;color:var(--text-muted);margin:0 2px 12px}.gi-info b{color:var(--text)}
+.gi-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:12px}
+.gi-k{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:11px 13px;border-top:3px solid var(--border-strong)}
+.gi-k .l{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:700}.gi-k .v{font-size:25px;font-weight:800;margin-top:2px;color:var(--text)}.gi-k .s{font-size:11px;color:var(--text-muted)}
+.gi-k.c0{border-top-color:var(--gi-c0)}.gi-k.c1{border-top-color:var(--gi-c1)}.gi-k.c2{border-top-color:var(--gi-c2)}.gi-k.c3{border-top-color:var(--gi-c3)}.gi-k.c4{border-top-color:var(--gi-c4)}
+.gi-cd{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}.gi-cd h3{margin:0 0 2px;font-size:14px;color:var(--text)}.gi-cd .s{color:var(--text-muted);font-size:12px;margin-bottom:10px}
+.gi-chart{display:flex;align-items:flex-end;gap:10px;height:230px;padding:6px 4px 0;border-bottom:1px solid var(--border);overflow-x:auto}
+.gi-col{flex:1;min-width:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit}
+.gi-col .b{width:70%;max-width:44px;border-radius:6px 6px 0 0;min-height:3px;transition:.15s}.gi-col:hover .b,.gi-col:focus-visible .b{filter:brightness(1.12)}.gi-col.sel .b{outline:2px solid var(--text);outline-offset:1px}
+.gi-col .n{font-size:11px;font-weight:800;margin-bottom:3px}.gi-col .nm{font-size:10.5px;color:var(--text-muted);margin-top:5px;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:16px}
+.gi-leg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--text-muted)}.gi-leg span{display:inline-flex;gap:5px;align-items:center}.gi-leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.gi-tw{overflow-x:auto}.gi-t{width:100%;border-collapse:collapse;min-width:860px}
+.gi-t th{font:700 10.5px Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:8px 6px;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}.gi-t th.n,.gi-t td.n{text-align:right}
+.gi-t td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--text)}.gi-t tr.r{cursor:pointer}.gi-t tr.r:hover{background:var(--surface-hover)}
+.gi-sc{display:flex;align-items:center;gap:8px;min-width:150px}.gi-trk{flex:1;min-width:60px;height:8px;border-radius:99px;background:var(--border);position:relative}.gi-trk i{display:block;height:100%;border-radius:99px}
+.gi-trk u{position:absolute;top:-3px;width:2px;height:14px;background:var(--text-faint);border-radius:2px}.gi-pc{font-weight:800;min-width:64px;text-align:right}
+.gi-tg{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}
+.gi-tg.t0{background:rgba(37,99,235,.14);color:#1d4ed8}.gi-tg.t1{background:rgba(8,145,178,.14);color:#0e7490}.gi-tg.t2{background:rgba(22,163,74,.14);color:#15803d}.gi-tg.t3{background:rgba(202,138,4,.18);color:#a16207}.gi-tg.t4{background:rgba(220,38,38,.14);color:#b91c1c}
+html[data-theme="dark"] .gi-tg.t0{color:#93c5fd}html[data-theme="dark"] .gi-tg.t1{color:#67e8f9}html[data-theme="dark"] .gi-tg.t2{color:#86efac}html[data-theme="dark"] .gi-tg.t3{color:#fde047}html[data-theme="dark"] .gi-tg.t4{color:#fca5a5}
+.gi-tg.sem{background:var(--surface-alt);color:var(--text-muted);border:1px dashed var(--border-strong)}
+.gi-cob{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}.gi-cob.ok{background:rgba(22,163,74,.14);color:var(--gi-ok)}.gi-cob.lo{background:rgba(202,138,4,.18);color:var(--gi-w)}.gi-cob.nd{background:var(--surface-alt);color:var(--text-muted)}
+.gi-ib{margin-top:10px;font-size:12px;color:var(--text-muted);background:var(--surface-alt);border:1px dashed var(--border-strong);border-radius:10px;padding:9px 11px;line-height:1.6}.gi-ib b{color:var(--text)}
+.gi-vazio{padding:28px;text-align:center;color:var(--text-muted)}
+#gi-drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--border);box-shadow:-8px 0 30px rgba(0,0,0,.18);padding:18px;transform:translateX(105%);transition:.2s;overflow:auto;z-index:10010;visibility:hidden}
+#gi-drawer.on{transform:none;visibility:visible}#gi-drawer h2{margin:0 0 2px;font-size:17px;color:var(--text);padding-right:80px}#gi-drawer .x{position:absolute;right:14px;top:12px;border:1px solid var(--border-strong);background:var(--surface-alt);color:var(--text);border-radius:8px;padding:4px 10px;cursor:pointer;font:600 12px Inter,sans-serif}
+.gi-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.gi-mini div{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:8px 10px}.gi-mini b{display:block;font-size:17px;color:var(--text)}.gi-mini span{font-size:10.5px;color:var(--text-muted);text-transform:uppercase}
+#gi-drawer table{width:100%;border-collapse:collapse}#gi-drawer th{font-size:10.5px;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:6px;border-bottom:1px solid var(--border)}#gi-drawer th.n,#gi-drawer td.n{text-align:right}#gi-drawer td{padding:7px 6px;border-bottom:1px solid var(--border);color:var(--text)}
+.gi-wk{display:flex;gap:6px;align-items:flex-end;height:96px;border-bottom:1px solid var(--border);position:relative;padding-top:18px}.gi-wk div.w{flex:1;border-radius:5px 5px 0 0;position:relative;min-width:18px}.gi-wk div.w span{position:absolute;top:-15px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:var(--text)}
+.gi-wl{display:flex;gap:6px;font-size:10px;color:var(--text-muted)}.gi-wl div{flex:1;text-align:center;min-width:18px}.gi-l100{position:absolute;left:0;right:0;border-top:1px dashed var(--text-faint)}
+@media(max-width:700px){.gi-chart{height:190px}.gi-bar select,.gi-bar input{min-width:140px}}
 #ds-tabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .ds-tab{padding:7px 14px;border-radius:8px;font:600 12px Inter,sans-serif;color:var(--text-muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center;border:0;background:none}
 .ds-tab.a{background:var(--primary);color:#fff}html[data-theme="dark"] .ds-tab.a{color:#0A1220}
@@ -2565,6 +2607,7 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
       <div class="nav-cat" data-cat="pessoas">
         <button class="nav-cat-trigger" type="button" title="Pessoas e Capacidade"><span class="nav-cat-ic" aria-hidden="true">☺</span><span class="nav-cat-lbl">Pessoas e Capacidade</span><svg class="nav-cat-caret" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="nav-cat-panel">
+          <button class="nav-tab" data-page="gestaoia">Análise de Capacidade</button>
           <button class="nav-tab" data-page="inteligencia">Carga e Risco de Alocação</button>
           <button class="nav-tab" data-page="pessoa">Desempenho por Pessoa</button>
           <button class="nav-tab" data-page="equipe">Minha Equipe</button>
@@ -3087,6 +3130,22 @@ html[data-theme="dark"] .ux-bd.ok{color:#4ade80}html[data-theme="dark"] .ux-bd.i
       <aside id="ds-drawer" aria-hidden="true"><header><h4 id="ds-dt"></h4><button type="button" id="ds-x" aria-label="Fechar"><i class="ti ti-x"></i></button></header><div id="ds-db"></div></aside>
     </section>
 
+    <!-- PAGE GESTÃO EQUIPE DE IA (v23.8) -->
+    <section class="page" id="page-gestaoia">
+      <div class="page-header"><div><h1>Análise de Capacidade</h1><p>Quanto da capacidade de cada pessoa já está comprometida com tarefas ainda não concluídas, em projetos e em meses atuais e futuros. Use para decidir alocação e redistribuição de projetos.</p></div></div>
+      <div class="gi-bar">
+        <div><label for="gi-head">Head</label><select id="gi-head"><option value="">Todos</option></select></div>
+        <div><label for="gi-per">Período</label><select id="gi-per"></select></div>
+        <div id="gi-cust" style="display:none;gap:8px"><div><label for="gi-ini">De</label><input type="date" id="gi-ini"></div><div><label for="gi-fim">Até</label><input type="date" id="gi-fim"></div></div>
+        <div><label for="gi-q">Pessoa</label><input type="search" id="gi-q" placeholder="Pesquisar pessoa"></div>
+        <div class="gi-score"><label>Score (faixa de ocupação)</label><div class="gi-chips" id="gi-fs"></div></div>
+      </div>
+      <div class="gi-info" id="gi-info"></div>
+      <div class="gi-kpis" id="gi-kpis"></div>
+      <div id="gi-corpo"></div>
+      <aside id="gi-drawer" aria-hidden="true" role="dialog" aria-label="Detalhe da pessoa"><button type="button" class="x" id="gi-x">Fechar</button><div id="gi-db"></div></aside>
+    </section>
+
     <!-- PAGE PENDÊNCIAS DE DATAS -->
     <section class="page" id="page-pend">
       <div class="page-header"><div><h1>Pendências de Tarefas</h1><p>Tarefas sem data de início e/ou vencimento preenchida, por Gerente de Projeto.</p></div></div>
@@ -3426,7 +3485,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
 // Natal: de 01/12 a 06/01 a tela de login mostra a árvore animada (volta ao visual normal depois, sem precisar publicar).
 (function(){ try{ const d=new Date(), m=d.getMonth()+1, dia=d.getDate(); if(m===12||(m===1&&dia<=6)){ const v=document.getElementById('login-overlay'); if(v) v.classList.add('natal'); } }catch(e){} })();
-const APP_VERSION='v23.6';
+const APP_VERSION='v24.0';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -3666,17 +3725,18 @@ function novidadesUltimaAtualizacao_(){
   return mx?mx.slice(8,10)+'/'+mx.slice(5,7)+'/'+mx.slice(0,4):NOVIDADES_ATUALIZADO_EM;
 }
 const NOVIDADES=[
+  {icone:'🧭', bg:'#ecfeff', cor:'#0891b2', titulo:'Nova página: Análise de Capacidade', descricao:'Em Pessoas e Capacidade, a nova página mostra quanto da capacidade de cada pessoa já está comprometida com tarefas ainda não concluídas, no mês atual, nos meses futuros ou em um período personalizado. Score = horas restantes (previsto − apontado) distribuídas pelos dias úteis ÷ capacidade do período, em 5 faixas (Baixa ocupação, Capacidade disponível, Boa ocupação, Capacidade integral e Sobrecarga), com filtros por Head, período, faixa e pessoa, gráfico Distribuição de Projetos por Pessoa, relatório e detalhe de cada pessoa. Tarefas sem horas ou sem data não entram na conta e aparecem em “Fora da conta”, no detalhe da pessoa. Head e Gestor veem só a própria equipe.', paginas:['gestaoia'], data:'2026-12-22', tag:'Novo', tagCor:'nova'},
   {icone:'📨', bg:'#e0f2fe', cor:'#0284c7', titulo:'Aviso semanal de horas: envio manual e pessoas extras', descricao:'Em Notificações › Horas da semana agora há o botão “Enviar agora…”: você escolhe os Heads e envia na hora. Também dá para incluir pessoas extras, que recebem um resumo geral com todos os Heads (na lista fixa e/ou só naquele envio). A tela mostra a última verificação automática e o resultado de cada envio.', paginas:['notificacoes'], data:'2026-12-22', tag:'Novo', tagCor:'nova'},
   {icone:'👥', bg:'#eff6ff', cor:'#2563eb', titulo:'Minha Equipe com situação da capacidade', descricao:'Os cards agora mostram Acima, Dentro ou Abaixo da Média, com horas apontadas do mês ÷ capacidade até ontem, em vez de “Dados insuficientes” e confiança.', paginas:['equipe'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🔐', bg:'#eff6ff', cor:'#2563eb', titulo:'Permissões: todas as páginas liberáveis', descricao:'Em Permissões agora aparecem todas as telas, inclusive as administrativas (Pessoas e Perfis, Feriados, Avisos, Notificações, Permissões e Wiki). Quem receber a página passa a usar também as ações dela.', paginas:['permissoes'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'📊', bg:'#eff6ff', cor:'#2563eb', titulo:'Nova regra de situação da capacidade', descricao:'Na Central de Comando e no Destaques, o % passa a ser horas apontadas ÷ capacidade proporcional (dias úteis decorridos até ontem), sem usar as horas previstas das tarefas. Faixas: Acima da Média (> 100%), Dentro da Média (40% a 100%) e Abaixo da Média (< 40%). O modal de pessoas ganhou a coluna “Capacidade até ontem”.', paginas:['topexec','futuristic'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🛠️', bg:'#f0fdf4', cor:'#16a34a', titulo:'Versão 22.9: ajustes e correções', descricao:'Central de Comando com fundo liso (sem as linhas cruzadas) e modais de resumo corrigidos (Horas, Capacidade, Execução, Portfólio e Radar voltam a mostrar os quadros completos). Edição do Portfólio com a lista de pessoas estável em todos os campos de nome. Capacidade do mês com contexto de dias úteis na Central de Comando e no Destaques. Novo aviso semanal de horas apontadas aos Heads em Notificações.', paginas:['cliente','area','setorial','analisehoras','topexec','equipehoras','portfolioedit','notificacoes','futuristic'], data:'2026-12-11', tag:'Melhoria', tagCor:'melhoria'},
-  {icone:'⏱️', bg:'#e0f2fe', cor:'#0284c7', titulo:'Aviso semanal de horas apontadas aos Heads', descricao:'Nova aba “Horas da semana” no Gerenciador de Notificações: toda semana, os Heads escolhidos recebem por e-mail a lista das pessoas da área que apontaram menos que o limite definido (padrão 80% da capacidade da semana). Você configura o limite, o dia e a hora, escolhe quais Heads recebem, vê a prévia, envia um teste e acompanha o histórico de envios.', paginas:['notificacoes'], data:'2026-12-11', tag:'Nova funcionalidade', tagCor:'nova'},
 ];
 // v20.1: a página Novidades exibe só os 6 cards mais recentes (os 6 primeiros acima, tomados ANTES do filtro por perfil).
 // Os anteriores ficam aqui e são exibidos na Wiki (1.15 · Novidades anteriores). Ao lançar uma novidade nova, inclua-a no topo de
 // NOVIDADES e mova o 7º card (o mais antigo) para o topo de NOVIDADES_ARQUIVO.
 const NOVIDADES_ARQUIVO=[
+  {icone:'⏱️', bg:'#e0f2fe', cor:'#0284c7', titulo:'Aviso semanal de horas apontadas aos Heads', descricao:'Nova aba “Horas da semana” no Gerenciador de Notificações: toda semana, os Heads escolhidos recebem por e-mail a lista das pessoas da área que apontaram menos que o limite definido (padrão 80% da capacidade da semana). Você configura o limite, o dia e a hora, escolhe quais Heads recebem, vê a prévia, envia um teste e acompanha o histórico de envios.', paginas:['notificacoes'], data:'2026-12-11', tag:'Nova funcionalidade', tagCor:'nova'},
   {icone:'📅', bg:'#fffbeb', cor:'#b45309', titulo:'Capacidade do mês mais clara na Central de Comando e no Destaques', descricao:'A capacidade de cada pessoa varia conforme os dias úteis do mês (jornada × dias úteis, feriados descontados). Agora a Central de Comando e o Destaques por Pessoas mostram o contexto: mês, dias úteis, capacidade, selo de mês curto ou longo em relação a 160 h, a tira com a capacidade dos 12 meses, a dica com o cálculo em cada pessoa e a coluna Horas por dia útil, que permite comparar meses de tamanhos diferentes. No mês em andamento aparecem os dias úteis decorridos. As regras de cálculo não mudaram.', paginas:['futuristic'], data:'2026-12-08', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🏆', bg:'#eff6ff', cor:'#2563eb', titulo:'Destaques reconstruído: visão por Projetos e por Pessoas', descricao:'A página Destaques agora tem duas abas e um filtro de período único (mês atual, mês passado, 3 e 6 meses, ano ou mês específico). Em Projetos: pontos que exigem decisão, entregas e tarefas concluídas por mês, atraso, bloqueio e risco separados, destaques positivos com justificativa, esforço estimado × apontado com selo de cobertura e projetos que podem precisar de reforço. Em Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências e dependência de pessoas-chave — sem ranking de desempenho individual. Onde não há base suficiente aparece Dados insuficientes. Os antigos Top 5 foram substituídos. Exclusiva do Administrador.', paginas:['topexec'], data:'2026-12-08', tag:'Novo', tagCor:'nova'},
   {icone:'🗂️', bg:'#eff6ff', cor:'#2563eb', titulo:'Portfólio agora é a única tabela de projetos', descricao:'A aba Projetos e a sincronização com o Portfólio foram descontinuadas. O Portfólio recebe os dados do Zoho direto, com ID Projeto, Status / Estágio e E-mail GP, e o ID passa a ligar tarefas e horas ao projeto. Na Edição do Portfólio, os campos que vêm do Zoho aparecem travados (⟳) e a aba Sincronização Zoho deixou de existir.', paginas:['portfolioedit'], data:'2026-12-02', tag:'Novidade'},
@@ -5116,14 +5176,14 @@ function initTheme(){const t=localStorage.getItem('theme')||(matchMedia('(prefer
 // selecionada em "Visualizar como" (ver VIEW_AS_STATE mais abaixo).
 // ============================================================
 const PERM_MENU = {
-  'Administrador':  ['cliente','calendario','inteligencia','portfolioedit','pessoa','lider','gerente','equipe','topexec','pend','futuristic','projdetail','statusreport','statusreportpainel','logalteracoes','andamento','relatorioprojetos','permissoes','pessoasadmin','feriados','manutencao','avisos','notificacoes','novidades','wiki'],
+  'Administrador':  ['cliente','calendario','inteligencia','portfolioedit','pessoa','lider','gerente','equipe','gestaoia','topexec','pend','futuristic','projdetail','statusreport','statusreportpainel','logalteracoes','andamento','relatorioprojetos','permissoes','pessoasadmin','feriados','manutencao','avisos','notificacoes','novidades','wiki'],
   // Head: vê a área inteira que lidera (Portfólio, Desempenho, Áreas, Liderança,
   // Gerência, Minha Equipe, Pendências, Disponibilidade) — sem as páginas
   // executivas (Destaques); a Central de Comando (v20.4) é liberada, com dados recortados no servidor.
-  'Head':           ['cliente','inteligencia','futuristic','pessoa','lider','gerente','equipe','pend','projdetail','statusreport'],
+  'Head':           ['cliente','inteligencia','futuristic','pessoa','lider','gerente','equipe','gestaoia','pend','projdetail','statusreport'],
   // Gestor: vê ele mesmo + liderados diretos (coluna Gestor de Pessoas_Area) e os
   // projetos deles — mesmo menu do Head (o recorte de dados vem do backend).
-  'Gestor':         ['cliente','inteligencia','futuristic','pessoa','lider','gerente','equipe','pend','projdetail','statusreport'],
+  'Gestor':         ['cliente','inteligencia','futuristic','pessoa','lider','gerente','equipe','gestaoia','pend','projdetail','statusreport'],
   // Tech Lead / PO / SM: veem o(s) projeto(s) onde atuam por completo, junto com a equipe.
   'Tech Lead':      ['cliente','pessoa','gerente','pend','projdetail','statusreport'],
   'PO':             ['cliente','pessoa','gerente','pend','projdetail','statusreport'],
@@ -5163,7 +5223,7 @@ if(PERM_MENU['Head']) PERM_MENU['Head'].push('comparativohoras');
 // drill-down, aberta ao clicar num card de projeto em Portfólio/Liderança/Gerência.
 // Por isso está liberada em todo perfil que tenha acesso a algum desses (o projeto
 // já era visível antes de clicar; o detalhe não expõe nada novo fora do escopo).
-const PAGE_LABELS = {cliente:'Portfólio Geral',calendario:'Calendário de Projetos',inteligencia:'Carga e Risco de Alocação',portfolioedit:'Edição do Portfólio',pessoa:'Desempenho por Pessoa',lider:'Projetos por Líder',gerente:'Meus Projetos',equipe:'Minha Equipe',topexec:'Destaques',pend:'Pendências de Tarefas',futuristic:'Central de Comando',projdetail:'Detalhamento do Projeto',statusreport:'Status Report',statusreportpainel:'Painel de Status Report',logalteracoes:'Log de Alterações',andamento:'Andamento dos Projetos',permissoes:'Permissões',pessoasadmin:'Pessoas e Perfis',feriados:'Feriados',avisos:'Gestão de Avisos',notificacoes:'Gerenciador de Notificações',horasapontadas:'Gestão de Horas Apontadas',analisehoras:'Análise de Horas',comparativohoras:'Comparativo de Horas',equipehoras:'Acompanhamento de Horas da Equipe',manutencao:'Modo Manutenção',relatorioprojetos:'Relatório de Projetos e Equipes',novidades:'Novidades',wiki:'Wiki / Documentação'};
+const PAGE_LABELS = {cliente:'Portfólio Geral',calendario:'Calendário de Projetos',inteligencia:'Carga e Risco de Alocação',portfolioedit:'Edição do Portfólio',pessoa:'Desempenho por Pessoa',lider:'Projetos por Líder',gerente:'Meus Projetos',equipe:'Minha Equipe',gestaoia:'Análise de Capacidade',topexec:'Destaques',pend:'Pendências de Tarefas',futuristic:'Central de Comando',projdetail:'Detalhamento do Projeto',statusreport:'Status Report',statusreportpainel:'Painel de Status Report',logalteracoes:'Log de Alterações',andamento:'Andamento dos Projetos',permissoes:'Permissões',pessoasadmin:'Pessoas e Perfis',feriados:'Feriados',avisos:'Gestão de Avisos',notificacoes:'Gerenciador de Notificações',horasapontadas:'Gestão de Horas Apontadas',analisehoras:'Análise de Horas',comparativohoras:'Comparativo de Horas',equipehoras:'Acompanhamento de Horas da Equipe',manutencao:'Modo Manutenção',relatorioprojetos:'Relatório de Projetos e Equipes',novidades:'Novidades',wiki:'Wiki / Documentação'};
 let EFFECTIVE_PERFIL='Sem Perfil Definido'; // atualizado após o login (perfil real, ou perfil do "Visualizar como" quando ativo)
 // EXCEÇÕES DE PERMISSÃO POR USUÁRIO (Opção B) — camada opcional sobre o
 // PERM_MENU do perfil. O perfil continua sendo a base padrão; isto só
@@ -5377,7 +5437,7 @@ function atualizarBreadcrumb_(name){
 // v22.6: cabeçalho padrão de TODAS as páginas (Variação 1E). Monta o bloco a partir do
 // título/descrição/ações que cada página já tinha — os elementos com id (botões, abas)
 // são MOVIDOS, não recriados, então seus handlers continuam valendo.
-const HD_ICONES={cliente:'briefcase',calendario:'calendar',portfolioedit:'edit',pessoasadmin:'users',relatorioprojetos:'report',manutencao:'tool',feriados:'calendar-event',avisos:'speakerphone',notificacoes:'mail',inteligencia:'gauge',pessoa:'user-circle',statusreport:'clipboard-check',statusreportpainel:'layout-dashboard',horasapontadas:'clock',analisehoras:'chart-bar',comparativohoras:'chart-line',wiki:'book',logalteracoes:'history',permissoes:'lock',andamento:'progress',topexec:'trophy',pend:'checklist',equipehoras:'clock-hour-4',lider:'user-star',gerente:'briefcase-2',equipe:'users-group',futuristic:'command',projdetail:'file-description'};
+const HD_ICONES={cliente:'briefcase',calendario:'calendar',portfolioedit:'edit',pessoasadmin:'users',relatorioprojetos:'report',manutencao:'tool',feriados:'calendar-event',avisos:'speakerphone',notificacoes:'mail',inteligencia:'gauge',pessoa:'user-circle',statusreport:'clipboard-check',statusreportpainel:'layout-dashboard',horasapontadas:'clock',analisehoras:'chart-bar',comparativohoras:'chart-line',wiki:'book',logalteracoes:'history',permissoes:'lock',andamento:'progress',topexec:'trophy',pend:'checklist',equipehoras:'clock-hour-4',lider:'user-star',gerente:'briefcase-2',equipe:'users-group',gestaoia:'scale',futuristic:'command',projdetail:'file-description'};
 function montarCabecalhos_(){
   document.querySelectorAll('#main-shell section.page').forEach(sec=>{
     if(sec.querySelector(':scope>.hd')) return;
@@ -11010,6 +11070,111 @@ function dsPessoas_(r){
 }
 function initTopExec(){ dsIniciar_(); dsCarregar_(); }
 
+// ============================================================
+// v23.8 — GESTÃO EQUIPE DE IA: o servidor calcula (ação gestaoIA); aqui só se desenha, filtra por Head/faixa/pessoa e ordena.
+// Score = horas restantes alocadas no período ÷ capacidade do período × 100 (sem teto). Faixas: <40, 40–<80, 80–<100, =100, >100.
+// ============================================================
+const GI={dados:null,fx:new Set([0,1,2,3,4]),sk:'s',dir:-1,sel:null,seq:0,ok:false,rows:[]};
+const GI_FX=[['Baixa ocupação','Abaixo de 40%'],['Capacidade disponível','40% a < 80%'],['Boa ocupação','80% a < 100%'],['Capacidade integral','Igual a 100%'],['Sobrecarga','Acima de 100%']];
+function giFaixa_(s){ if(s===null||s===undefined||isNaN(s)) return null; if(Math.abs(s-100)<1e-9) return 3; if(s<40) return 0; if(s<80) return 1; if(s<100) return 2; return 4; }
+function giN_(v,d){ return v===null||v===undefined||isNaN(v)?'—':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function giDm_(iso){ return iso?iso.slice(8,10)+'/'+iso.slice(5,7):''; }
+function giDmy_(iso){ return iso?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):''; }
+function giMesRot_(ym){ return ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+ym.slice(5,7)-1]+'/'+ym.slice(0,4); }
+function giIniciar_(){
+  if(GI.ok) return; GI.ok=true;
+  const hoje=new Date(), sel=document.getElementById('gi-per'); let h='';
+  for(let i=-1;i<=5;i++){ const d=new Date(hoje.getFullYear(),hoje.getMonth()+i,1), ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); h+='<option value="m:'+ym+'"'+(i===0?' selected':'')+'>'+(i===-1?'Mês passado · ':i===0?'Mês atual · ':'')+giMesRot_(ym)+'</option>'; }
+  sel.innerHTML=h+'<option value="x">Período personalizado…</option>';
+  document.getElementById('gi-fs').innerHTML='<button type="button" class="gi-chip on" data-a="1">Todas</button>'+GI_FX.map((f,i)=>'<button type="button" class="gi-chip on" data-i="'+i+'"><i style="background:var(--gi-c'+i+')"></i>'+f[0]+'</button>').join('');
+  const pg=document.getElementById('page-gestaoia');
+  sel.addEventListener('change',()=>{ const x=sel.value==='x'; document.getElementById('gi-cust').style.display=x?'flex':'none'; if(!x) giCarregar_(); else giCustom_(); });
+  ['gi-ini','gi-fim'].forEach(id=>document.getElementById(id).addEventListener('change',giCustom_));
+  document.getElementById('gi-head').addEventListener('change',()=>giDesenhar_());
+  document.getElementById('gi-q').addEventListener('input',()=>giDesenhar_());
+  document.getElementById('gi-fs').addEventListener('click',e=>{ const c=e.target.closest('.gi-chip'); if(!c) return; const ch=[...document.querySelectorAll('#gi-fs .gi-chip')];
+    if(c.dataset.a){ GI.fx=new Set([0,1,2,3,4]); } else { const i=+c.dataset.i; if(GI.fx.size===5) GI.fx=new Set([i]); else if(GI.fx.has(i)){ GI.fx.delete(i); if(!GI.fx.size) GI.fx=new Set([0,1,2,3,4]); } else GI.fx.add(i); }
+    ch.forEach(z=>z.classList.toggle('on',z.dataset.a?GI.fx.size===5:GI.fx.has(+z.dataset.i))); giDesenhar_(); });
+  pg.addEventListener('click',e=>{
+    const th=e.target.closest('th[data-k]'); if(th){ const k=th.dataset.k; if(GI.sk===k) GI.dir*=-1; else { GI.sk=k; GI.dir=k==='n'?1:-1; } giDesenhar_(); return; }
+    if(e.target.closest('.person-link')) return; // clique só no nome: a página de Desempenho da pessoa abre pelo tratador global
+    const r=e.target.closest('[data-e]'); if(r) giDetalhe_(r.dataset.e);
+  });
+  pg.addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const r=e.target.closest&&e.target.closest('tr[data-e]'); if(r){ e.preventDefault(); giDetalhe_(r.dataset.e); } });
+  document.getElementById('gi-x').addEventListener('click',giFechar_);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('gi-drawer').classList.contains('on')) giFechar_(); });
+}
+function giCustom_(){ const a=document.getElementById('gi-ini').value, b=document.getElementById('gi-fim').value; if(a&&b&&b>=a) giCarregar_(); }
+async function giCarregar_(){
+  const corpo=document.getElementById('gi-corpo'), seq=++GI.seq, v=document.getElementById('gi-per').value;
+  let q=''; if(v==='x'){ const a=document.getElementById('gi-ini').value, b=document.getElementById('gi-fim').value; if(!a||!b||b<a){ corpo.innerHTML='<div class="gi-cd"><div class="gi-vazio">Informe as datas inicial e final do período.</div></div>'; return; } q='&ini='+a+'&fim='+b; } else q='&mes='+encodeURIComponent(v.slice(2));
+  GI.sel=null; giFechar_(true);
+  document.getElementById('gi-kpis').innerHTML=''; document.getElementById('gi-info').innerHTML='';
+  corpo.innerHTML=loadingInlineHtml('Calculando a carga e a capacidade da equipe…');
+  try{
+    const r=await loadDataJSONPComRetry(feUrl_('gestaoIA',q),1);
+    if(seq!==GI.seq) return;
+    if(!r||r.ok===false){ corpo.innerHTML='<div class="gi-cd"><div class="gi-vazio">'+(r&&r.semPermissao?'Seu perfil não tem acesso a esta página.':giE_((r&&r.message)||'Não foi possível carregar.'))+'</div></div>'; return; }
+    GI.dados=r; const hs=document.getElementById('gi-head'), cur=hs.value;
+    hs.innerHTML='<option value="">Todos</option>'+(r.heads||[]).map(n=>'<option value="'+giE_(n)+'">'+giE_(n)+'</option>').join(''); hs.value=(r.heads||[]).indexOf(cur)!==-1?cur:'';
+    giDesenhar_();
+  }catch(err){ if(seq===GI.seq) corpo.innerHTML='<div class="gi-cd"><div class="gi-vazio">Erro ao carregar a Análise de Capacidade. Tente novamente.</div></div>'; }
+}
+function giE_(v){ return paEscHtml_(v); }
+function giRows_(){
+  const r=GI.dados; if(!r) return []; const head=document.getElementById('gi-head').value, q=(document.getElementById('gi-q').value||'').trim().toLowerCase(), passado=r.periodo.tipo==='passado';
+  const rows=r.pessoas.filter(x=>(!head||x.head===head)&&(!q||x.n.toLowerCase().indexOf(q)!==-1)&&(passado||(x.faixa===null?GI.fx.size===5:GI.fx.has(x.faixa))));
+  const k=GI.sk, d=GI.dir, val=x=>k==='n'?x.n.toLowerCase():k==='p'?x.np:k==='r'?x.rest:k==='a'?x.apo:k==='c'?(x.cap===null?-1:x.cap):k==='cov'?(x.cov===null?-1:x.cov):(x.score===null?-1:x.score);
+  rows.sort((a,b)=>{ const A=val(a), B=val(b); return (A>B?1:A<B?-1:a.n.localeCompare(b.n,'pt-BR'))*d; });
+  return rows;
+}
+function giDesenhar_(){
+  const r=GI.dados; if(!r) return; const P=r.periodo, passado=P.tipo==='passado', rows=GI.rows=giRows_(), corpo=document.getElementById('gi-corpo');
+  const nome=P.rotulo==='Período personalizado'?giDmy_(P.ini)+' a '+giDmy_(P.fim):giMesRot_(P.ini.slice(0,7))+(P.tipo==='atual'&&P.ini.slice(8)==='01'?' (mês atual)':'');
+  document.getElementById('gi-info').innerHTML='<b>'+giE_(nome)+'</b> · posição de '+giDmy_(r.hoje)+' · '+(passado?'<b>Período encerrado:</b> o Score não é calculado (não há histórico do que faltava naquele período); mostramos as horas apontadas e os projetos com apontamento.'
+    :(P.tipo==='atual'?'capacidade = dias úteis restantes ('+giDm_(P.ini2)+' a '+giDm_(P.fim)+' = <b>'+P.du+' dias</b>) e horas restantes distribuídas a partir de hoje':'capacidade = <b>'+P.du+' dias úteis</b> do período, feriados descontados')+' · tarefas concluídas, canceladas, Backlog e vencidas não entram na carga futura');
+  const cnt=[0,0,0,0,0]; let soma=0,ns=0,semCap=0; const pj=new Set();
+  rows.forEach(x=>{ if(x.faixa!==null){ cnt[x.faixa]++; soma+=x.score; ns++; } if(x.semCap) semCap++; x.projetos.forEach(z=>pj.add(z[0])); });
+  const med=ns?soma/ns:null;
+  document.getElementById('gi-kpis').innerHTML='<div class="gi-k"><div class="l">Pessoas analisadas</div><div class="v">'+rows.length+'</div><div class="s">'+(semCap&&!passado?semCap+' sem capacidade cadastrada':'no filtro atual')+'</div></div>'
+    +'<div class="gi-k"><div class="l">Média de Score</div><div class="v">'+(med===null||passado?'—':giN_(med,1)+'%')+'</div><div class="s">pessoas com Score no filtro</div></div>'
+    +GI_FX.map((f,i)=>'<div class="gi-k c'+i+'"><div class="l">'+f[0]+'</div><div class="v">'+(passado?'—':cnt[i])+'</div><div class="s">'+f[1]+'</div></div>').join('')
+    +'<div class="gi-k"><div class="l">Total de projetos</div><div class="v">'+pj.size+'</div><div class="s">distintos no período</div></div>';
+  if(!r.pessoas.length){ corpo.innerHTML='<div class="gi-cd"><div class="gi-vazio">Nenhuma pessoa disponível para o seu escopo.</div></div>'; return; }
+  const mx=Math.max(1,...rows.map(x=>x.np)), cor=x=>x.faixa===null?'#94a3b8':'var(--gi-c'+x.faixa+')';
+  const chart=rows.length?'<div class="gi-chart" role="list">'+rows.map(x=>'<button type="button" role="listitem" class="gi-col'+(GI.sel===x.e?' sel':'')+'" data-e="'+giE_(x.e)+'" title="'+giE_(x.n)+': '+x.np+' projeto(s)"><div class="n">'+x.np+'</div><div class="b" style="height:'+Math.max(3,Math.round(x.np/mx*150))+'px;background:'+cor(x)+'"></div><div class="nm">'+giE_(x.n.split(' ')[0])+'</div></button>').join('')+'</div>':'<div class="gi-vazio">Nenhuma pessoa nessa combinação de filtros.</div>';
+  const leg=GI_FX.map((f,i)=>'<span><i style="background:var(--gi-c'+i+')"></i>'+f[0]+'</span>').join('')+(passado?'<span><i style="background:#94a3b8"></i>Sem Score (período encerrado)</span>':'<span><i style="background:#94a3b8"></i>Sem capacidade cadastrada</span>');
+  const th=(k,t,c)=>'<th data-k="'+k+'"'+(c?' class="'+c+'"':'')+' title="Ordenar">'+t+(GI.sk===k?(GI.dir>0?' ▲':' ▼'):'')+'</th>';
+  const trs=rows.map(x=>{
+    const w=x.score===null?0:Math.min(100,x.score/1.5);
+    const fx=x.faixa!==null?'<span class="gi-tg t'+x.faixa+'">'+GI_FX[x.faixa][0]+'</span>':'<span class="gi-tg sem">'+(passado?'Sem Score':(x.semCap?'Sem capacidade':'Sem Score'))+'</span>';
+    return '<tr class="r" data-e="'+giE_(x.e)+'" tabindex="0"><td><b><span class="person-link" data-person="'+giE_(x.n)+'" title="Abrir o Desempenho de '+giE_(x.n)+'">'+giE_(x.n)+'</span></b><br><span style="color:var(--text-muted);font-size:11px">Head: '+giE_(x.head||'—')+'</span></td><td class="n">'+x.np+'</td><td class="n">'+(passado?'—':giN_(x.rest,1)+' h')+'</td><td class="n">'+giN_(x.apo,1)+' h</td>'
+     +'<td><div class="gi-sc"><div class="gi-trk"><i style="width:'+w+'%;background:'+cor(x)+'"></i><u style="left:'+(40/1.5)+'%"></u><u style="left:'+(80/1.5)+'%"></u><u style="left:'+(100/1.5)+'%"></u></div><span class="gi-pc">'+(x.score===null?'—':giN_(x.score,2)+'%')+'</span></div></td><td>'+fx+'</td><td class="n">'+(x.cap===null?'—':giN_(x.cap,0)+' h')+'</td></tr>'; }).join('')||'<tr><td colspan="7" class="gi-vazio" style="text-align:left">Nenhuma pessoa nessa combinação de filtros.</td></tr>';
+  corpo.innerHTML='<div class="gi-cd"><h3>Distribuição de Projetos por Pessoa</h3><div class="s">Cada barra é uma pessoa; a altura é a quantidade de projetos '+(passado?'com horas apontadas':'com horas restantes')+' no período; a cor é a faixa do Score. Clique na barra para ver o detalhe.</div>'+chart+'<div class="gi-leg">'+leg+'</div></div>'
+   +'<div class="gi-cd"><h3>Relatório por pessoa <span style="color:var(--text-muted);font-weight:500">('+rows.length+' pessoas)</span></h3><div class="s">Clique no cabeçalho para ordenar e na linha para ver os projetos da pessoa.</div><div class="gi-tw"><table class="gi-t"><thead><tr>'
+   +th('n','Pessoa da equipe')+th('p','Qtd. de projetos','n')+th('r','Horas previstas (restantes)','n')+th('a','Horas apontadas','n')+th('s','Score')+'<th>Faixa</th>'+th('c','Capacidade do período','n')+'</tr></thead><tbody>'+trs+'</tbody></table></div>'
+   +'<div class="gi-ib"><b>Como ler.</b> Score = horas restantes alocadas no período ÷ capacidade do período × 100, sem limite em 100% e sem arredondar antes de classificar (as marcas na barra são 40%, 80% e 100%). <b>Horas previstas</b> = só o que falta (previsto da tarefa − apontado acumulado), distribuído pelos dias úteis até a data de término. Tarefas sem horas ou sem data não entram na conta (aparecem em “Fora da conta”, no detalhe da pessoa). Pessoa sem carga horária cadastrada fica sem Score.</div></div>';
+  if(GI.sel) giDetalhe_(GI.sel,true);
+}
+function giFora_(f){
+  const p=[]; if(f.ve.n) p.push(f.ve.n+' tarefa(s) vencida(s) e aberta(s)'+(f.ve.h>0?' ('+giN_(f.ve.h,1)+' h ainda sem apontar)':'')); if(f.sd.n) p.push(f.sd.n+' tarefa(s) sem data'+(f.sd.h>0?' ('+giN_(f.sd.h,1)+' h)':'')); if(f.sh) p.push(f.sh+' tarefa(s) sem horas estimadas'); if(f.sdias) p.push(f.sdias+' tarefa(s) sem dia útil no intervalo'); if(f.bk) p.push(f.bk+' em Backlog');
+  return p.length?p.join(' · ')+'. Não entram no Score nem são tratadas como zero.':'Nada fora da conta.';
+}
+function giDetalhe_(e,keep){
+  const r=GI.dados, x=r&&r.pessoas.find(z=>z.e===e); if(!x){ giFechar_(); return; } GI.sel=e; const passado=r.periodo.tipo==='passado';
+  const sem=x.semanas.map(s=>{ const f=giFaixa_(s.pct); return '<div class="w" style="height:'+Math.max(2,Math.min(78,s.pct*0.78))+'px;background:var(--gi-c'+f+')"><span>'+Math.round(s.pct)+'%</span></div>'; }).join('');
+  const lista=x.projetos.length?x.projetos.map(z=>'<tr><td>'+giE_(z[0])+'</td><td class="n">'+giN_(z[1],1)+' h</td></tr>').join(''):'<tr><td colspan="2" style="color:var(--text-muted)">'+(passado?'Sem horas apontadas neste período.':'Sem horas restantes distribuídas neste período.')+'</td></tr>';
+  document.getElementById('gi-db').innerHTML='<h2>'+giE_(x.n)+'</h2><div style="color:var(--text-muted)">Head: '+giE_(x.head||'—')+(x.area?' · '+giE_(x.area):'')+'</div>'
+   +'<div class="gi-mini"><div><b>'+(x.score===null?'—':giN_(x.score,2)+'%')+'</b><span>Score</span></div><div><b>'+(x.cap===null?'—':giN_(x.cap,0)+' h')+'</b><span>Capacidade</span></div><div><b>'+(passado?giN_(x.apo,1)+' h':giN_(x.rest,1)+' h')+'</b><span>'+(passado?'Apontadas':'Restantes')+'</span></div></div>'
+   +(x.faixa!==null?'<span class="gi-tg t'+x.faixa+'">'+GI_FX[x.faixa][0]+'</span> ':'')
+   +'<h4 style="margin:16px 0 6px">'+(passado?'Projetos com horas apontadas':'Projetos e horas restantes')+'</h4><table><thead><tr><th>Projeto</th><th class="n">'+(passado?'Apontadas':'Restantes')+'</th></tr></thead><tbody>'+lista+'</tbody></table>'
+   +(sem?'<h4 style="margin:16px 0 6px">Ocupação por semana (complementar)</h4><div class="gi-wk"><div class="gi-l100" style="bottom:'+(100/100*78)+'px"></div>'+sem+'</div><div class="gi-wl">'+x.semanas.map(s=>'<div>'+giDm_(s.ini)+'</div>').join('')+'</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px">A linha tracejada marca 100% da capacidade da semana. Mostra picos que o Score do período esconde.</div>':'')
+   +'<div class="gi-ib" style="margin-top:14px"><b>Fora da conta (higiene de dados):</b> '+giE_(giFora_(x.fora))+'</div>';
+  const d=document.getElementById('gi-drawer'); d.classList.add('on'); d.setAttribute('aria-hidden','false'); if(!keep){ document.querySelectorAll('#gi-corpo .gi-col').forEach(c=>c.classList.toggle('sel',c.dataset.e===e)); }
+}
+function giFechar_(mudo){ GI.sel=null; const d=document.getElementById('gi-drawer'); if(d){ d.classList.remove('on'); d.setAttribute('aria-hidden','true'); } if(!mudo) document.querySelectorAll('#gi-corpo .gi-col.sel').forEach(c=>c.classList.remove('sel')); }
+function initGestaoIA(){ giIniciar_(); giCarregar_(); }
+
 // === PAINEL EXECUTIVO FUTURISTA ===
 let FUT_ALL_TASKS=null;
 function getFutAllTasks(){
@@ -12912,7 +13077,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v23.6', WIKI_DATA='16/12/2026';
+const WIKI_VER='v24.0', WIKI_DATA='22/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13151,7 +13316,13 @@ WP('cmd-destaques','1.4','Destaques (Projetos e Pessoas)','Como cada indicador d
  WR('CMD-011','Destaques por Pessoas','ok','Destaques',
   `<ul><li>Sem ranking de desempenho individual: a visão mostra contribuição, ocupação e distribuição.</li><li><b>Ocupação</b> = horas apontadas ÷ capacidade proporcional individual no período (mês corrente só até ontem; sem horas previstas das tarefas) (dias úteis, feriados e entrada/distrato respeitados; nunca 160 h fixas). Sem capacidade definida fica fora do percentual.</li><li><b>Acima da Média</b> &gt; 100%. <b>Disponíveis</b> = ocupação &lt; 75% e alocação conhecida (estimativa ou horas previstas).</li><li><b>Com tarefas concluídas</b> e <b>contribuição por área</b>: tarefa com 2+ responsáveis conta uma vez para cada pessoa; a tarefa em si é contada uma vez nos totais.</li><li><b>Pendências</b>: vencidas abertas (sem Blocked, Backlog e Reuniões), Blocked e sem responsável — este último é um grupo à parte.</li><li><b>Dependência</b> = parcela das horas de tarefas do projeto feita por uma só pessoa (alto ≥ 60%, médio ≥ 45%).</li><li><b>Selo de confiança</b> (alta ≥ 70%, média ≥ 40%, baixa) = % das tarefas dos projetos ativos com estimativa positiva.</li></ul>`,
   '<code>destaquesCalcular_</code>, <code>ccCapacidadeMensal_</code>.','Pessoas_Area, HPEP (rateio individual do Zoho), PROJ_TASKS, PCARGA.','—','Fora: Inativo e Participa_Analises = Não. Horas de tarefa com vários responsáveis não são duplicadas.','Destaques.','—','Com poucas estimativas a ocupação subestima a carga futura; o selo de confiança sinaliza isso.'),
- WR('CMD-012','Acesso ao Destaques','ok','Destaques','Página exclusiva do Administrador: a ação <code>destaques</code> checa a permissão da página no servidor; os demais perfis recebem “sem permissão”. “Visualizar como” é somente leitura.','<code>exigirPagina_</code>, <code>PAGINAS_POR_PERFIL</code>.','—','—','—','Destaques.','—','—')],
+ WR('CMD-012','Acesso ao Destaques','ok','Destaques','Página exclusiva do Administrador: a ação <code>destaques</code> checa a permissão da página no servidor; os demais perfis recebem “sem permissão”. “Visualizar como” é somente leitura.','<code>exigirPagina_</code>, <code>PAGINAS_POR_PERFIL</code>.','—','—','—','Destaques.','—','—'),
+ WR('GIA-001','Análise de Capacidade: Score e faixas','ok','Análise de Capacidade',
+  `<ul><li><b>Score</b> = horas restantes alocadas no período ÷ capacidade do período × 100. Sem teto em 100% e sem arredondar antes de classificar (a igualdade com 100% usa tolerância de 1e-9).</li><li><b>Faixas:</b> menor que 40 = Baixa ocupação; 40 a menor que 80 = Capacidade disponível; 80 a menor que 100 = Boa ocupação; igual a 100 = Capacidade integral; maior que 100 = Sobrecarga.</li><li><b>Restante da tarefa</b> = máximo entre 0 e (horas previstas da pessoa − horas apontadas acumuladas da pessoa na tarefa), distribuído só em dias úteis (feriados da pessoa) entre hoje (ou o início, se futuro) e o término; só a parcela dentro do período conta. Com vários responsáveis vale o rateio individual do Zoho (Work hours per owner).</li><li><b>Capacidade</b> = carga diária × dias úteis do período a partir de hoje (mês atual = dias úteis restantes; mês futuro = mês inteiro). Sem carga cadastrada = sem Score (nunca zero).</li><li><b>Período encerrado:</b> sem Score (não existe histórico do que faltava); aparecem horas apontadas e projetos com apontamento.</li><li><b>Fora da conta:</b> tarefas vencidas e abertas, sem data, sem horas, sem dia útil no intervalo e Backlog ficam listadas no detalhe da pessoa, sem entrar no Score.</li><li>A média de Score considera todas as pessoas com Score no filtro atual. Não há coluna de cobertura de dados na tela, para não confundir os Heads.</li></ul>`,
+  '<code>gestaoIACalcular_</code>, <code>gestaoIAFaixa_</code>, <code>ocDiasUteis_</code>, <code>ocRateioResponsaveis_</code>.','Pessoas_Area, Feriados, Tarefas_Horas_Estimadas, Tarefas_Horas_Apontadas (via PCARGA e HPEP).','—','Fora: Inativo e Participa_Analises = Não; concluídas, canceladas e Backlog.','Análise de Capacidade.','Conferir os exemplos da proposta: 32 h em 160 h = 20%; 160 h = 100% (Capacidade integral); 176 h = 110%.','Depende de estimativa e datas no Zoho: com baixa cobertura o Score subestima a carga.'),
+ WR('GIA-002','Análise de Capacidade: filtros, tela e acesso','ok','Análise de Capacidade',
+  `<ul><li>Filtros: Head, Período (mês passado, mês atual, meses futuros ou personalizado), faixa de Score (as 5 faixas, combináveis) e busca por pessoa. Head, faixa e busca filtram na tela; o período consulta o servidor.</li><li>Gráfico <b>Distribuição de Projetos por Pessoa</b> (altura = projetos com horas restantes; cor = faixa), relatório ordenável e detalhe com projetos, ocupação por semana e itens fora da conta. Clicar só no nome da pessoa abre o Desempenho dela.</li><li><b>Acesso:</b> página <code>gestaoia</code> liberada a Administrador, Head e Gestor; Head e Gestor só veem as pessoas do próprio escopo (recorte feito no servidor por <code>computeScope_</code>). Pode ser liberada ou retirada por pessoa em Permissões.</li></ul>`,
+  '<code>gestaoIACalcular_</code>, <code>exigirPagina_</code>, <code>computeScope_</code>, <code>PAGINAS_POR_PERFIL</code>.','—','—','Nenhuma tabela criada; leitura apenas.','Análise de Capacidade.','Entrar como Head e conferir que só aparece a equipe dele; “Visualizar como” é somente leitura.','As linhas de PCARGA (vencidas, sem data e com data) passaram a trazer o apontado acumulado no último item; o restante do sistema ignora esse item.')],
 ''),
 
 WP('cmd-outros','1.4','Páginas executivas ainda não detalhadas','Andamento dos Projetos e demais telas, com a lacuna declarada.',[
@@ -13445,7 +13616,7 @@ WP('aud-avisos','1.11','Avisos e confirmação de leitura','Cadastro, destinatá
 ''),
 WP('aud-notif','1.11','Notificações por e-mail do Status Report','Regras, destinatários, fila, envio e histórico do Gerenciador de Notificações (Administração).',[
  WR('NOT-HS1','Aviso semanal de horas apontadas aos Heads','ok','Notificações',
-  'Aba “Horas da semana”: toda semana (padrão segunda, 8h) o sistema confere a semana anterior (segunda a sexta). Quem apontou menos que o limite (padrão 80%) da capacidade da semana (carga diária × dias úteis, feriados da pessoa descontados) entra num resumo enviado ao Head. Um e-mail por Head e por semana, com a tabela das pessoas abaixo do limite e, opcionalmente, o bloco de pessoas sem capacidade cadastrada. Se ninguém da área ficar abaixo, o Head não recebe nada. A configuração permite escolher todos os Heads ou só alguns. Desde a v23.6: botão “Enviar agora…” (envio manual: escolhe os Heads marcados, mostra a situação de cada um na semana e pede confirmação) e pessoas extras (lista fixa na configuração e/ou extras só do envio manual) que recebem 1 resumo geral por semana com todos os Heads. A tela mostra a última verificação automática e o último envio/erro. Apontadas = tarefa + reunião/general (mesma base do Acompanhamento de Horas). Só pessoas ativas que participam das análises. O Head é o cadastrado em Pessoas; sem ele, o Head da área.',
+  'Aba “Horas da semana”: toda semana (padrão segunda, 8h) o sistema confere a semana anterior (segunda a sexta). Quem apontou menos que o limite (padrão 80%) da capacidade da semana (carga diária × dias úteis, feriados da pessoa descontados) entra num resumo enviado ao Head. Um e-mail por Head e por semana, com a tabela das pessoas abaixo do limite e, opcionalmente, o bloco de pessoas sem capacidade cadastrada. Se ninguém da área ficar abaixo, o Head não recebe nada. A configuração permite escolher todos os Heads ou só alguns. Desde a v23.7, cada pessoa abaixo do limite mostra também o % das horas apontadas em Tarefas e em Reuniões, cursos e agenda (projetos Cursos e Treinamentos e Agenda - Apontamento de Horas, mais horas do tipo Meeting/General; o restante é Tarefa), no e-mail, no resumo geral e na prévia. Desde a v23.6: botão “Enviar agora…” (envio manual: escolhe os Heads marcados, mostra a situação de cada um na semana e pede confirmação) e pessoas extras (lista fixa na configuração e/ou extras só do envio manual) que recebem 1 resumo geral por semana com todos os Heads. A tela mostra a última verificação automática e o último envio/erro. Apontadas = tarefa + reunião/general (mesma base do Acompanhamento de Horas). Só pessoas ativas que participam das análises. O Head é o cadastrado em Pessoas; sem ele, o Head da área.',
   '<code>notifHsCalcular_</code>, <code>notifHsExecutar_</code>, <code>notifHsEnviarManual_</code>, <code>notifHorasSemanaAgendado</code> (gatilho de 1 em 1 hora), <code>notifHsInstalarGatilho</code> e <code>notifHsDiagnostico</code> (rodar no editor do Apps Script).','Notif_HorasSemana (histórico e conteúdo congelado); configuração em propriedades do script.','Idempotente: uma linha por semana × Head (e por semana × pessoa extra, no resumo geral); o envio manual usa a mesma linha, então a rotina não repete o aviso. Reenvio usa o mesmo conteúdo. Cada execução do gatilho grava um registro (última verificação). Head sem e-mail volta para a fila sozinho quando o cadastro é corrigido. Falhas até 3 tentativas; Head sem e-mail vira falha visível e pode ser reenviado depois de corrigir o cadastro. Respeita a cota diária do Google.','Só Administrador.','Gerenciador de Notificações › Horas da semana (Prévia, Enviar teste para mim, Enviar agora…, Salvar, Reenviar).','Ativar a rotina e conferir a prévia.','—'),
  WR('NOT-001','Regras de notificação','ok','Notificações',
   'Cada regra (aba Notif_Regras) tem nome, descrição, condições sobre o Status Report (criticidade, nível de risco, status do projeto; campos de texto só “preenchido/vazio”), lógica E ou OU, momento de disparo (ao entrar na condição, ao entrar ou mudar campo monitorado, a cada gravação, a cada N dias), estado do report (somente Finalizado, ou Rascunho e Finalizado), se notifica de novo ao sair e voltar, assunto e modelo. Operadores dependem do tipo do campo e os valores são validados contra os existentes.',
@@ -13559,6 +13730,10 @@ const WIKI_HISTORICO=[
  {d:'11/12/2026',p:'Notificações · Aviso semanal de horas apontadas aos Heads',desc:'Nova aba “Horas da semana” no Gerenciador de Notificações. Toda semana o sistema avalia a semana anterior e envia ao Head um resumo das pessoas da área que apontaram menos que X% da capacidade (carga diária × dias úteis, feriados descontados). O Administrador liga/desliga a rotina, define o limite, o dia e a hora, escolhe todos os Heads ou só alguns, vê a prévia, envia um teste para si e acompanha o histórico com reenvio. Pessoas sem capacidade cadastrada aparecem como pendência no e-mail.',m:'Heads acompanham semanalmente quem está com poucas horas apontadas.',o:'Nova funcionalidade v22.8',ver:'v22.9',v:'Cálculo e envio validados com dados reais (simulação): idempotência, filtro por Head, retomada de falhas.'},
  {d:'16/12/2026',p:'Login · Tema de Natal temporário',desc:'A tela de login ganhou a árvore de Natal animada no canto inferior direito e, saindo da estrela, um balão animado, com texto centralizado e letra manuscrita, com “Boas Festas!” (vermelho) e “Que 2027 seja um ano de prosperidade, sucesso e novas conquistas” (dourado). O tema liga sozinho de 01/12 a 06/01 pela data do navegador e depois a tela volta ao visual normal, sem nova publicação. Respeita a opção de reduzir movimento do sistema.',m:'Ação sazonal de fim de ano.',o:'Ajuste v23.5',ver:'v23.5',v:'Conferido no navegador: desktop e celular.'},
  {d:'16/12/2026',p:'Minha Equipe · Situação da capacidade no lugar da ociosidade',desc:'Os cards deixaram de mostrar “Dados insuficientes” e a confiança. O selo agora é Acima, Dentro ou Abaixo da Média, calculado com horas apontadas ÷ capacidade proporcional do período (mês atual até ontem; mês fechado = mês inteiro), mostrando também a capacidade do mês e a capacidade até ontem, com a barra de 100% e 40% e o “por dia útil”. A faixa Qualidade dos dados também saiu desta tela. A ociosidade por horas previstas segue em Carga e Risco.',m:'A maioria das pessoas aparecia sem dados porque faltam horas previstas e datas nas tarefas.',o:'Ajuste v23.1',ver:'v23.1',v:'Conferido no navegador simulado: selos, filtros e ausência de confiança.'},
+ {d:'22/12/2026',p:'Análise de Capacidade · Nome da pessoa abre o Desempenho',desc:'No relatório por pessoa, clicar apenas no nome abre a página Desempenho por Pessoa já com aquela pessoa selecionada. Clicar no restante da linha (ou na barra do gráfico) continua abrindo o detalhe ao lado.',m:'Ir direto do indicador de capacidade para o desempenho individual.',o:'Ajuste v24.0',ver:'v24.0',v:'Clique no nome conferido na tela com dados fictícios; o detalhe da linha não abre junto.'},
+ {d:'22/12/2026',p:'Análise de Capacidade · Página renomeada e coluna Cobertura de dados removida',desc:'A página Gestão Equipe de IA passou a se chamar Análise de Capacidade (menu Pessoas e Capacidade, em ordem alfabética, Permissões, Wiki e Novidades). A coluna Cobertura de dados saiu do relatório, junto do selo de cobertura no detalhe da pessoa, porque podia confundir os Heads. A média de Score passa a considerar todas as pessoas com Score no filtro. O cálculo do Score e as regras de “Fora da conta” não mudaram.',m:'Evitar leitura errada pelos Heads das áreas.',o:'Ajuste v23.9',ver:'v23.9',v:'Tela renderizada com dados fictícios; cálculo conferido no Node.'},
+ {d:'22/12/2026',p:'Análise de Capacidade · Nova página de carga futura × capacidade por pessoa',desc:'Nova página em Pessoas e Capacidade (ação gestaoIA, cálculo e escopo no servidor). Score = horas restantes alocadas no período ÷ capacidade do período × 100, sem teto em 100%, em 5 faixas (<40 Baixa ocupação, 40 a <80 Capacidade disponível, 80 a <100 Boa ocupação, =100 Capacidade integral, >100 Sobrecarga). Restante da tarefa = previsto da pessoa − apontado acumulado da pessoa na tarefa, distribuído só em dias úteis (feriados da pessoa) de hoje ao término; mês atual compara com a capacidade dos dias úteis restantes; mês futuro usa o mês inteiro; período encerrado mostra só horas apontadas e projetos, sem Score. Filtros Head, Período (mês atual e futuros, passado e personalizado), faixa e pessoa; gráfico Distribuição de Projetos por Pessoa; relatório com as 6 colunas pedidas mais faixa; detalhe com projetos, ocupação por semana e itens fora da conta. A coluna de cobertura de dados foi retirada da tela. Administrador, Head e Gestor (estes só com a própria equipe, filtrado no servidor). As linhas de carga por pessoa (PCARGA) ganharam o apontado acumulado no fim de cada linha.',m:'Dar ao Head e ao Gestor uma visão de quanto da capacidade já está comprometida para decidir alocação e redistribuição, sem confundir falta de estimativa com ociosidade.',o:'Ajuste v23.8',ver:'v23.8',v:'Cálculo conferido com cenários (exemplos de Score, limites das faixas, tarefa que atravessa meses, mês atual, apontado maior que o previsto, escopo e filtro por Head) e tela renderizada com dados fictícios; falta validar com dados reais.'},
+ {d:'22/12/2026',p:'Notificações · Aviso semanal com % de tarefas e de reuniões, cursos e agenda',desc:'O e-mail do Head, o resumo geral e a prévia agora mostram, para cada pessoa abaixo do limite, o percentual das horas apontadas em Tarefas e em Reuniões, cursos e agenda (com as horas). A segunda categoria reúne os projetos Cursos e Treinamentos e Agenda - Apontamento de Horas e as horas do tipo Meeting/General; o que é item/tarefa fica em Tarefas.',m:'Dar ao Head o contexto de onde as horas da pessoa foram apontadas.',o:'Ajuste v23.7',ver:'v23.7',v:'Conferido com dados fictícios (e-mail, resumo e prévia); envios antigos mostram “—”.'},
  {d:'22/12/2026',p:'Notificações · Horas da semana: envio manual, pessoas extras e diagnóstico da rotina',desc:'Novo botão “Enviar agora…” para escolher os Heads e enviar na hora; pessoas extras (lista fixa e/ou pontuais) recebem um resumo geral com todos os Heads; a tela mostra a última verificação automática e o resultado de cada envio. Avisos de enviado e de erro usam o modal padrão. Nos bastidores: registro de cada execução do gatilho, Head casado também pelo nome completo, Head sem e-mail volta à fila após a correção, e as funções notifHsInstalarGatilho e notifHsDiagnostico para rodar no editor.',m:'O envio automático não estava disparando e não havia como enviar à mão nem incluir mais pessoas.',o:'Ajuste v23.6',ver:'v23.6',v:'Conferido no navegador (tela real com dados fictícios) e na sintaxe do código; o envio real de e-mail e o gatilho dependem de testar no Apps Script publicado.'},
  {d:'16/12/2026',p:'Notificações · Salvar da aba Horas da semana no padrão das demais',desc:'Ao salvar a configuração do aviso semanal, o sistema agora sempre pede confirmação e mostra o modal padrão “Salvo com sucesso!”, igual às demais abas do Gerenciador de Notificações.',m:'Padronização das telas.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no código: mesmo fluxo de confirmação e modal das regras.'},
  {d:'16/12/2026',p:'Permissões · Todas as páginas liberáveis por usuário',desc:'A tela de Permissões agora lista todas as páginas do sistema, inclusive as administrativas (Pessoas e Perfis, Permissões, Feriados, Gestão de Avisos, Notificações e Wiki), em um bloco “Administração” com aviso. No servidor, as ações dessas páginas e as de Horas Apontadas, Análise e Comparativo de Horas, Log de Alterações, excluir Status Report e criar/excluir projeto deixaram de exigir o perfil Administrador e passaram a exigir a página liberada, sempre dentro do escopo de dados da pessoa. Modo Manutenção continua só para as contas autorizadas.',m:'Perfis precisam acessar telas que só o Administrador tinha.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no servidor simulado: pessoa sem exceção é negada; com exceção, acessa.'},
@@ -13723,7 +13898,7 @@ function initWiki(){
 
 const PAGE_INIT_MAP={
   cliente:comCamposNecessarios_('cliente',initCliente), inteligencia:comCamposNecessarios_('inteligencia',initInteligenciaAlocacao), portfolioedit:initPortfolioEdit, pessoa:comCamposNecessarios_('pessoa',initPessoa), pend:comCamposNecessarios_('pend',initPend),
-  topexec:initTopExec, futuristic:comCamposNecessarios_('futuristic',renderFuturistic),
+  topexec:initTopExec, gestaoia:initGestaoIA, futuristic:comCamposNecessarios_('futuristic',renderFuturistic),
   calendario:initCalendarioProjetos,
   lider:initLider, gerente:initGerente, equipe:comCamposNecessarios_('equipe',initEquipe),
   statusreport:initStatusReport,
@@ -16412,9 +16587,10 @@ async function ntHsAcao_(a,b){
       let h='<p class="nt-sub" style="margin-top:0">Semana de '+br(r.semana.ini)+' a '+br(r.semana.fim)+' · limite '+r.limite+'% · '+tot+' pessoa(s) abaixo, em '+r.heads.length+' Head(s). Nada foi enviado.</p>';
       if(r.semHead&&r.semHead.length) h+='<div class="nt-banner warn"><b>'+r.semHead.length+' pessoa(s) sem Head cadastrado</b> não entram em nenhum aviso: '+r.semHead.map(feEsc_).join(', ')+'.</div>';
       if(!r.heads.length) h+='<p>Ninguém ficou abaixo do limite na semana.</p>';
+      if(r.heads.length) h+='<p class="nt-sub">Tarefas e “Reuniões, cursos e agenda” são o % das horas apontadas na semana. “Reuniões, cursos e agenda” reúne os apontamentos do tipo Meeting/General e os dos projetos Cursos e Treinamentos e Agenda - Apontamento de Horas; o restante é Tarefa.</p>';
       r.heads.forEach(x=>{
-        h+='<h4 style="margin:14px 0 4px">'+feEsc_(x.head)+' <small class="nt-sub">'+feEsc_(x.email||'⚠ sem e-mail cadastrado')+' · '+feEsc_(x.areas.join(', '))+'</small></h4><div class="table-wrap"><table><thead><tr><th>Pessoa</th><th style="text-align:right">Capacidade</th><th style="text-align:right">Apontadas</th><th style="text-align:right">% da capacidade</th></tr></thead><tbody>'+
-          x.abaixo.map(p=>'<tr><td>'+feEsc_(p.nome)+'</td><td style="text-align:right">'+fh(p.cap)+'</td><td style="text-align:right">'+fh(p.apo)+'</td><td style="text-align:right"><b style="color:'+(p.pct<50?'#e11d48':'#d97706')+'">'+p.pct+'%</b></td></tr>').join('')+'</tbody></table></div>'+
+        h+='<h4 style="margin:14px 0 4px">'+feEsc_(x.head)+' <small class="nt-sub">'+feEsc_(x.email||'⚠ sem e-mail cadastrado')+' · '+feEsc_(x.areas.join(', '))+'</small></h4><div class="table-wrap"><table><thead><tr><th>Pessoa</th><th style="text-align:right">Capacidade</th><th style="text-align:right">Apontadas</th><th style="text-align:right">% da capacidade</th><th style="text-align:right">Tarefas</th><th style="text-align:right">Reuniões, cursos e agenda</th></tr></thead><tbody>'+
+          x.abaixo.map(p=>'<tr><td>'+feEsc_(p.nome)+'</td><td style="text-align:right">'+fh(p.cap)+'</td><td style="text-align:right">'+fh(p.apo)+'</td><td style="text-align:right"><b style="color:'+(p.pct<50?'#e11d48':'#d97706')+'">'+p.pct+'%</b></td>'+(p.pT==null?'<td style="text-align:right" colspan="2"><span class="nt-sub">—</span></td>':'<td style="text-align:right">'+p.pT+'% <small class="nt-sub">('+fh(p.hT)+')</small></td><td style="text-align:right">'+p.pR+'% <small class="nt-sub">('+fh(p.hR)+')</small></td>')+'</tr>').join('')+'</tbody></table></div>'+
           (x.semCap.length?'<p class="nt-sub">Sem capacidade cadastrada: '+x.semCap.map(feEsc_).join(', ')+'.</p>':'');
       });
       body.innerHTML=h;
