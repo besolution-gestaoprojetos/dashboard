@@ -8,7 +8,7 @@
 // → Nova versão → Implantar. Copie a URL "/exec" gerada e cole abaixo, no
 // lugar da URL atual (mantenha as aspas).
 // ============================================================
-var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbxzXLoAwiNz4r12U2YekFi11L7_Wit9HhKiTVWuPKDMYiAqF9cj_UXX068qupKYjOHN/exec';
+var DASHBOARD_API_URL='https://script.google.com/macros/s/AKfycbwFzsA392AyP22mDfpEIO1HyFcRDYjroT8-yyhs7bjvu9WeKNqKZeobeZ90DNWINXxdEw/exec';
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -3426,7 +3426,7 @@ async function loadDataJSONPComRetry(url, tentativas=1){
 // DASHBOARD_VERSION no AppsScript_Code.gs (mesma regra lá).
 // Natal: de 01/12 a 06/01 a tela de login mostra a árvore animada (volta ao visual normal depois, sem precisar publicar).
 (function(){ try{ const d=new Date(), m=d.getMonth()+1, dia=d.getDate(); if(m===12||(m===1&&dia<=6)){ const v=document.getElementById('login-overlay'); if(v) v.classList.add('natal'); } }catch(e){} })();
-const APP_VERSION='v23.5';
+const APP_VERSION='v23.6';
 // Nome oficial da plataforma, definido pelo usuário em 2026-09-24.
 const PLATFORM_NAME='Central de Projetos Be Solution';
 function updateFooter(dataDateStr,backendVersion){
@@ -3666,17 +3666,18 @@ function novidadesUltimaAtualizacao_(){
   return mx?mx.slice(8,10)+'/'+mx.slice(5,7)+'/'+mx.slice(0,4):NOVIDADES_ATUALIZADO_EM;
 }
 const NOVIDADES=[
+  {icone:'📨', bg:'#e0f2fe', cor:'#0284c7', titulo:'Aviso semanal de horas: envio manual e pessoas extras', descricao:'Em Notificações › Horas da semana agora há o botão “Enviar agora…”: você escolhe os Heads e envia na hora. Também dá para incluir pessoas extras, que recebem um resumo geral com todos os Heads (na lista fixa e/ou só naquele envio). A tela mostra a última verificação automática e o resultado de cada envio.', paginas:['notificacoes'], data:'2026-12-22', tag:'Novo', tagCor:'nova'},
   {icone:'👥', bg:'#eff6ff', cor:'#2563eb', titulo:'Minha Equipe com situação da capacidade', descricao:'Os cards agora mostram Acima, Dentro ou Abaixo da Média, com horas apontadas do mês ÷ capacidade até ontem, em vez de “Dados insuficientes” e confiança.', paginas:['equipe'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🔐', bg:'#eff6ff', cor:'#2563eb', titulo:'Permissões: todas as páginas liberáveis', descricao:'Em Permissões agora aparecem todas as telas, inclusive as administrativas (Pessoas e Perfis, Feriados, Avisos, Notificações, Permissões e Wiki). Quem receber a página passa a usar também as ações dela.', paginas:['permissoes'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'📊', bg:'#eff6ff', cor:'#2563eb', titulo:'Nova regra de situação da capacidade', descricao:'Na Central de Comando e no Destaques, o % passa a ser horas apontadas ÷ capacidade proporcional (dias úteis decorridos até ontem), sem usar as horas previstas das tarefas. Faixas: Acima da Média (> 100%), Dentro da Média (40% a 100%) e Abaixo da Média (< 40%). O modal de pessoas ganhou a coluna “Capacidade até ontem”.', paginas:['topexec','futuristic'], data:'2026-12-16', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🛠️', bg:'#f0fdf4', cor:'#16a34a', titulo:'Versão 22.9: ajustes e correções', descricao:'Central de Comando com fundo liso (sem as linhas cruzadas) e modais de resumo corrigidos (Horas, Capacidade, Execução, Portfólio e Radar voltam a mostrar os quadros completos). Edição do Portfólio com a lista de pessoas estável em todos os campos de nome. Capacidade do mês com contexto de dias úteis na Central de Comando e no Destaques. Novo aviso semanal de horas apontadas aos Heads em Notificações.', paginas:['cliente','area','setorial','analisehoras','topexec','equipehoras','portfolioedit','notificacoes','futuristic'], data:'2026-12-11', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'⏱️', bg:'#e0f2fe', cor:'#0284c7', titulo:'Aviso semanal de horas apontadas aos Heads', descricao:'Nova aba “Horas da semana” no Gerenciador de Notificações: toda semana, os Heads escolhidos recebem por e-mail a lista das pessoas da área que apontaram menos que o limite definido (padrão 80% da capacidade da semana). Você configura o limite, o dia e a hora, escolhe quais Heads recebem, vê a prévia, envia um teste e acompanha o histórico de envios.', paginas:['notificacoes'], data:'2026-12-11', tag:'Nova funcionalidade', tagCor:'nova'},
-  {icone:'📅', bg:'#fffbeb', cor:'#b45309', titulo:'Capacidade do mês mais clara na Central de Comando e no Destaques', descricao:'A capacidade de cada pessoa varia conforme os dias úteis do mês (jornada × dias úteis, feriados descontados). Agora a Central de Comando e o Destaques por Pessoas mostram o contexto: mês, dias úteis, capacidade, selo de mês curto ou longo em relação a 160 h, a tira com a capacidade dos 12 meses, a dica com o cálculo em cada pessoa e a coluna Horas por dia útil, que permite comparar meses de tamanhos diferentes. No mês em andamento aparecem os dias úteis decorridos. As regras de cálculo não mudaram.', paginas:['futuristic'], data:'2026-12-08', tag:'Melhoria', tagCor:'melhoria'},
 ];
 // v20.1: a página Novidades exibe só os 6 cards mais recentes (os 6 primeiros acima, tomados ANTES do filtro por perfil).
 // Os anteriores ficam aqui e são exibidos na Wiki (1.15 · Novidades anteriores). Ao lançar uma novidade nova, inclua-a no topo de
 // NOVIDADES e mova o 7º card (o mais antigo) para o topo de NOVIDADES_ARQUIVO.
 const NOVIDADES_ARQUIVO=[
+  {icone:'📅', bg:'#fffbeb', cor:'#b45309', titulo:'Capacidade do mês mais clara na Central de Comando e no Destaques', descricao:'A capacidade de cada pessoa varia conforme os dias úteis do mês (jornada × dias úteis, feriados descontados). Agora a Central de Comando e o Destaques por Pessoas mostram o contexto: mês, dias úteis, capacidade, selo de mês curto ou longo em relação a 160 h, a tira com a capacidade dos 12 meses, a dica com o cálculo em cada pessoa e a coluna Horas por dia útil, que permite comparar meses de tamanhos diferentes. No mês em andamento aparecem os dias úteis decorridos. As regras de cálculo não mudaram.', paginas:['futuristic'], data:'2026-12-08', tag:'Melhoria', tagCor:'melhoria'},
   {icone:'🏆', bg:'#eff6ff', cor:'#2563eb', titulo:'Destaques reconstruído: visão por Projetos e por Pessoas', descricao:'A página Destaques agora tem duas abas e um filtro de período único (mês atual, mês passado, 3 e 6 meses, ano ou mês específico). Em Projetos: pontos que exigem decisão, entregas e tarefas concluídas por mês, atraso, bloqueio e risco separados, destaques positivos com justificativa, esforço estimado × apontado com selo de cobertura e projetos que podem precisar de reforço. Em Pessoas: ocupação por área, possível sobrecarga, disponíveis, pendências e dependência de pessoas-chave — sem ranking de desempenho individual. Onde não há base suficiente aparece Dados insuficientes. Os antigos Top 5 foram substituídos. Exclusiva do Administrador.', paginas:['topexec'], data:'2026-12-08', tag:'Novo', tagCor:'nova'},
   {icone:'🗂️', bg:'#eff6ff', cor:'#2563eb', titulo:'Portfólio agora é a única tabela de projetos', descricao:'A aba Projetos e a sincronização com o Portfólio foram descontinuadas. O Portfólio recebe os dados do Zoho direto, com ID Projeto, Status / Estágio e E-mail GP, e o ID passa a ligar tarefas e horas ao projeto. Na Edição do Portfólio, os campos que vêm do Zoho aparecem travados (⟳) e a aba Sincronização Zoho deixou de existir.', paginas:['portfolioedit'], data:'2026-12-02', tag:'Novidade'},
   {icone:'🗓️', bg:'#ecfdf5', cor:'#059669', titulo:'Ociosidade em dias úteis, com confiança dos dados', descricao:'A ociosidade agora distribui as horas previstas de cada tarefa apenas em dias úteis (descontando feriados) entre o início e o término, e a capacidade também usa dias úteis. Cada pessoa mostra a Confiança do cálculo; com poucos dados aparece “Dados insuficientes”. Tarefas vencidas, sem data e Backlog ficam sinalizadas à parte. Pessoas inativas saem de todas as estatísticas. Vale para Carga e Risco, Minha Equipe, Decisão de Alocação e Central de Comando.', paginas:['inteligencia','equipe'], data:'2026-11-19', tag:'Melhoria', tagCor:'melhoria'},
@@ -12911,7 +12912,7 @@ const WIKI_CATS=[
  ['1.5','Gestão de pessoas e equipes'],['1.6','Inteligência de Alocação e Carga e Risco'],['1.7','Projetos, tarefas e horas'],['1.8','Desempenho e capacidade'],
  ['1.9','Status Report'],['1.10','Cadastros auxiliares e fontes de dados'],['1.11','Notificações e auditoria'],['1.12','Relatórios, exportações e filtros'],
  ['1.13','Regras transversais e padrões técnicos'],['1.14','Glossário e perguntas frequentes'],['1.15','Histórico, divergências e revisão']];
-const WIKI_VER='v23.5', WIKI_DATA='16/12/2026';
+const WIKI_VER='v23.6', WIKI_DATA='16/12/2026';
 const WR=(id,n,st,mod,d,f,dados,c,ex,im,t,lim)=>({id,n,st,mod,d,f,dados,c,ex,im,t,lim});
 const WP=(id,cat,t,resumo,regras,corpo)=>({id,cat,t,resumo,regras:regras||[],corpo:corpo||'',upd:WIKI_DATA,ver:WIKI_VER});
 const WIKI_PAGINAS=[
@@ -13444,8 +13445,8 @@ WP('aud-avisos','1.11','Avisos e confirmação de leitura','Cadastro, destinatá
 ''),
 WP('aud-notif','1.11','Notificações por e-mail do Status Report','Regras, destinatários, fila, envio e histórico do Gerenciador de Notificações (Administração).',[
  WR('NOT-HS1','Aviso semanal de horas apontadas aos Heads','ok','Notificações',
-  'Aba “Horas da semana”: toda semana (padrão segunda, 8h) o sistema confere a semana anterior (segunda a sexta). Quem apontou menos que o limite (padrão 80%) da capacidade da semana (carga diária × dias úteis, feriados da pessoa descontados) entra num resumo enviado ao Head. Um e-mail por Head e por semana, com a tabela das pessoas abaixo do limite e, opcionalmente, o bloco de pessoas sem capacidade cadastrada. Se ninguém da área ficar abaixo, o Head não recebe nada. A configuração permite escolher todos os Heads ou só alguns. Apontadas = tarefa + reunião/general (mesma base do Acompanhamento de Horas). Só pessoas ativas que participam das análises. O Head é o cadastrado em Pessoas; sem ele, o Head da área.',
-  '<code>notifHsCalcular_</code>, <code>notifHsExecutar_</code>, <code>notifHorasSemanaAgendado</code> (gatilho de 1 em 1 hora).','Notif_HorasSemana (histórico e conteúdo congelado); configuração em propriedades do script.','Idempotente: uma linha por semana × Head; reenvio usa o mesmo conteúdo. Falhas até 3 tentativas; Head sem e-mail vira falha visível e pode ser reenviado depois de corrigir o cadastro. Respeita a cota diária do Google.','Só Administrador.','Gerenciador de Notificações › Horas da semana (Prévia, Enviar teste para mim, Salvar, Reenviar).','Ativar a rotina e conferir a prévia.','—'),
+  'Aba “Horas da semana”: toda semana (padrão segunda, 8h) o sistema confere a semana anterior (segunda a sexta). Quem apontou menos que o limite (padrão 80%) da capacidade da semana (carga diária × dias úteis, feriados da pessoa descontados) entra num resumo enviado ao Head. Um e-mail por Head e por semana, com a tabela das pessoas abaixo do limite e, opcionalmente, o bloco de pessoas sem capacidade cadastrada. Se ninguém da área ficar abaixo, o Head não recebe nada. A configuração permite escolher todos os Heads ou só alguns. Desde a v23.6: botão “Enviar agora…” (envio manual: escolhe os Heads marcados, mostra a situação de cada um na semana e pede confirmação) e pessoas extras (lista fixa na configuração e/ou extras só do envio manual) que recebem 1 resumo geral por semana com todos os Heads. A tela mostra a última verificação automática e o último envio/erro. Apontadas = tarefa + reunião/general (mesma base do Acompanhamento de Horas). Só pessoas ativas que participam das análises. O Head é o cadastrado em Pessoas; sem ele, o Head da área.',
+  '<code>notifHsCalcular_</code>, <code>notifHsExecutar_</code>, <code>notifHsEnviarManual_</code>, <code>notifHorasSemanaAgendado</code> (gatilho de 1 em 1 hora), <code>notifHsInstalarGatilho</code> e <code>notifHsDiagnostico</code> (rodar no editor do Apps Script).','Notif_HorasSemana (histórico e conteúdo congelado); configuração em propriedades do script.','Idempotente: uma linha por semana × Head (e por semana × pessoa extra, no resumo geral); o envio manual usa a mesma linha, então a rotina não repete o aviso. Reenvio usa o mesmo conteúdo. Cada execução do gatilho grava um registro (última verificação). Head sem e-mail volta para a fila sozinho quando o cadastro é corrigido. Falhas até 3 tentativas; Head sem e-mail vira falha visível e pode ser reenviado depois de corrigir o cadastro. Respeita a cota diária do Google.','Só Administrador.','Gerenciador de Notificações › Horas da semana (Prévia, Enviar teste para mim, Enviar agora…, Salvar, Reenviar).','Ativar a rotina e conferir a prévia.','—'),
  WR('NOT-001','Regras de notificação','ok','Notificações',
   'Cada regra (aba Notif_Regras) tem nome, descrição, condições sobre o Status Report (criticidade, nível de risco, status do projeto; campos de texto só “preenchido/vazio”), lógica E ou OU, momento de disparo (ao entrar na condição, ao entrar ou mudar campo monitorado, a cada gravação, a cada N dias), estado do report (somente Finalizado, ou Rascunho e Finalizado), se notifica de novo ao sair e voltar, assunto e modelo. Operadores dependem do tipo do campo e os valores são validados contra os existentes.',
   '<code>notifValidarRegra_</code>, <code>notifSalvarRegra_</code>, <code>NOTIF_CAMPOS</code>.','Notif_Regras.','Regra nasce inativa e em simulação.','Só Administrador.','Gerenciador de Notificações › Regras.','Criar regra e salvar.','—'),
@@ -13558,6 +13559,7 @@ const WIKI_HISTORICO=[
  {d:'11/12/2026',p:'Notificações · Aviso semanal de horas apontadas aos Heads',desc:'Nova aba “Horas da semana” no Gerenciador de Notificações. Toda semana o sistema avalia a semana anterior e envia ao Head um resumo das pessoas da área que apontaram menos que X% da capacidade (carga diária × dias úteis, feriados descontados). O Administrador liga/desliga a rotina, define o limite, o dia e a hora, escolhe todos os Heads ou só alguns, vê a prévia, envia um teste para si e acompanha o histórico com reenvio. Pessoas sem capacidade cadastrada aparecem como pendência no e-mail.',m:'Heads acompanham semanalmente quem está com poucas horas apontadas.',o:'Nova funcionalidade v22.8',ver:'v22.9',v:'Cálculo e envio validados com dados reais (simulação): idempotência, filtro por Head, retomada de falhas.'},
  {d:'16/12/2026',p:'Login · Tema de Natal temporário',desc:'A tela de login ganhou a árvore de Natal animada no canto inferior direito e, saindo da estrela, um balão animado, com texto centralizado e letra manuscrita, com “Boas Festas!” (vermelho) e “Que 2027 seja um ano de prosperidade, sucesso e novas conquistas” (dourado). O tema liga sozinho de 01/12 a 06/01 pela data do navegador e depois a tela volta ao visual normal, sem nova publicação. Respeita a opção de reduzir movimento do sistema.',m:'Ação sazonal de fim de ano.',o:'Ajuste v23.5',ver:'v23.5',v:'Conferido no navegador: desktop e celular.'},
  {d:'16/12/2026',p:'Minha Equipe · Situação da capacidade no lugar da ociosidade',desc:'Os cards deixaram de mostrar “Dados insuficientes” e a confiança. O selo agora é Acima, Dentro ou Abaixo da Média, calculado com horas apontadas ÷ capacidade proporcional do período (mês atual até ontem; mês fechado = mês inteiro), mostrando também a capacidade do mês e a capacidade até ontem, com a barra de 100% e 40% e o “por dia útil”. A faixa Qualidade dos dados também saiu desta tela. A ociosidade por horas previstas segue em Carga e Risco.',m:'A maioria das pessoas aparecia sem dados porque faltam horas previstas e datas nas tarefas.',o:'Ajuste v23.1',ver:'v23.1',v:'Conferido no navegador simulado: selos, filtros e ausência de confiança.'},
+ {d:'22/12/2026',p:'Notificações · Horas da semana: envio manual, pessoas extras e diagnóstico da rotina',desc:'Novo botão “Enviar agora…” para escolher os Heads e enviar na hora; pessoas extras (lista fixa e/ou pontuais) recebem um resumo geral com todos os Heads; a tela mostra a última verificação automática e o resultado de cada envio. Avisos de enviado e de erro usam o modal padrão. Nos bastidores: registro de cada execução do gatilho, Head casado também pelo nome completo, Head sem e-mail volta à fila após a correção, e as funções notifHsInstalarGatilho e notifHsDiagnostico para rodar no editor.',m:'O envio automático não estava disparando e não havia como enviar à mão nem incluir mais pessoas.',o:'Ajuste v23.6',ver:'v23.6',v:'Conferido no navegador (tela real com dados fictícios) e na sintaxe do código; o envio real de e-mail e o gatilho dependem de testar no Apps Script publicado.'},
  {d:'16/12/2026',p:'Notificações · Salvar da aba Horas da semana no padrão das demais',desc:'Ao salvar a configuração do aviso semanal, o sistema agora sempre pede confirmação e mostra o modal padrão “Salvo com sucesso!”, igual às demais abas do Gerenciador de Notificações.',m:'Padronização das telas.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no código: mesmo fluxo de confirmação e modal das regras.'},
  {d:'16/12/2026',p:'Permissões · Todas as páginas liberáveis por usuário',desc:'A tela de Permissões agora lista todas as páginas do sistema, inclusive as administrativas (Pessoas e Perfis, Permissões, Feriados, Gestão de Avisos, Notificações e Wiki), em um bloco “Administração” com aviso. No servidor, as ações dessas páginas e as de Horas Apontadas, Análise e Comparativo de Horas, Log de Alterações, excluir Status Report e criar/excluir projeto deixaram de exigir o perfil Administrador e passaram a exigir a página liberada, sempre dentro do escopo de dados da pessoa. Modo Manutenção continua só para as contas autorizadas.',m:'Perfis precisam acessar telas que só o Administrador tinha.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no servidor simulado: pessoa sem exceção é negada; com exceção, acessa.'},
  {d:'16/12/2026',p:'Central de Comando e Destaques · Nova regra de situação da capacidade',desc:'O % de capacidade passa a ser horas apontadas ÷ capacidade proporcional (carga diária × dias úteis decorridos do início do mês até ontem, feriados descontados; mês fechado = mês inteiro). As horas previstas das tarefas saíram do cálculo. Faixas: Acima da Média > 100%, Dentro da Média 40% a 100%, Abaixo da Média < 40%; sem carga cadastrada = Sem capacidade; no 1º dia útil = Sem dados ainda. Modal de pessoas: removidas as colunas Restante e Comprometida e incluída Capacidade até ontem. Carga e Risco não mudou.',m:'Sem horas previstas nas tarefas, a regra usa capacidade × apontadas.',o:'Ajuste v23.0',ver:'v23.0',v:'Conferido no servidor simulado: fechados Nov 1/46/53 e limites 40%/100% inclusivos.'},
@@ -16268,14 +16270,18 @@ function ntRenderHs_(){
   if(c.ativo&&P.gatilho===false) h+='<div class="nt-banner warn"><b>Rotina ligada, mas sem gatilho automático.</b> Salve novamente a configuração e autorize o gerenciamento de gatilhos ao republicar o Apps Script; sem o gatilho nada é enviado sozinho.</div>';
   else if(c.ativo) h+='<div class="nt-banner ok"><b>Rotina ativa.</b> Todo(a) '+NT_HS_DIAS[c.dia-1].toLowerCase()+' às '+String(c.hora).padStart(2,'0')+':00 o sistema confere a semana anterior e avisa os Heads.</div>';
   else h+='<div class="nt-banner warn"><b>Rotina desligada.</b> Nenhum e-mail é enviado enquanto ela estiver desligada.</div>';
+  NT.hsExtras=(c.extras||[]).map(x=>({nome:x.nome||'',email:x.email}));
+  const lg=P.log;
+  if(lg) h+='<div class="nt-banner '+(lg.ok?'ok':'warn')+'"><b>Última verificação automática:</b> '+feEsc_(ntDt_(lg.quando))+' — '+feEsc_(lg.msg)+((lg.trab&&lg.trab.quando!==lg.quando)?'<br><b>Último envio ou erro:</b> '+feEsc_(ntDt_(lg.trab.quando))+' — '+feEsc_(lg.trab.msg):'')+'</div>';
+  else if(c.ativo) h+='<div class="nt-banner warn"><b>Nenhuma verificação automática registrada ainda.</b> O gatilho confere de hora em hora. Se continuar vazio depois de 1 hora, o gatilho não está rodando: execute <code>notifHsInstalarGatilho</code> no editor do Apps Script.</div>';
   h+='<div class="fe-form"><h4>HORAS APONTADAS NA SEMANA · AVISO AOS HEADS</h4><p class="nt-sub" style="margin-top:0">Quem apontar menos que o limite da capacidade da semana (carga diária × dias úteis, feriados descontados) entra num resumo enviado ao Head da área. Um e-mail por Head. Se ninguém da área ficar abaixo, o Head não recebe nada.</p>'+
     '<div class="av-g3"><div><label>Rotina</label><label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:0"><input type="checkbox" id="nt-hs-ativo" style="width:auto"'+(c.ativo?' checked':'')+'> Ativa</label></div>'+
     '<div><label>Limite mínimo (% da capacidade)</label><input type="number" id="nt-hs-limite" min="1" max="100" step="1" value="'+feEsc_(c.limite)+'"></div>'+
     '<div><label>Pessoas sem capacidade cadastrada</label><label style="display:flex;gap:8px;align-items:center;font-weight:600;margin:0"><input type="checkbox" id="nt-hs-semcap" style="width:auto"'+(c.incluirSemCap?' checked':'')+'> Listar como pendência no e-mail</label></div></div>'+
     '<div class="av-g3"><div><label>Dia do envio</label><select id="nt-hs-dia">'+NT_HS_DIAS.map((d,i)=>'<option value="'+(i+1)+'"'+(c.dia===i+1?' selected':'')+'>'+d+'</option>').join('')+'</select></div>'+
     '<div><label>Hora do envio</label><select id="nt-hs-hora">'+Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(c.hora===i?' selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select></div>'+
-    '<div><label>Semana avaliada no próximo envio</label><div style="padding:9px 0;font-weight:700">'+feEsc_(br(sem.ini))+' a '+feEsc_(br(sem.fim))+'</div></div></div>'+ntHsHeadsHtml_(c)+
-    '<div class="nt-bar" style="margin-top:12px;justify-content:flex-end"><button type="button" class="fe-btn-sec" data-nt-a="hs-previa">Ver prévia da semana</button><button type="button" class="fe-btn-sec" data-nt-a="hs-teste">Enviar teste para mim</button><button type="button" class="fe-btn" data-nt-a="hs-salvar">Salvar</button></div>'+
+    '<div><label>Semana avaliada no próximo envio</label><div style="padding:9px 0;font-weight:700">'+feEsc_(br(sem.ini))+' a '+feEsc_(br(sem.fim))+'</div></div></div>'+ntHsHeadsHtml_(c)+ntHsExtrasBloco_()+
+    '<div class="nt-bar" style="margin-top:12px;justify-content:flex-end"><button type="button" class="fe-btn-sec" data-nt-a="hs-previa">Ver prévia da semana</button><button type="button" class="fe-btn-sec" data-nt-a="hs-teste">Enviar teste para mim</button><button type="button" class="fe-btn-sec" data-nt-a="hs-manual">Enviar agora…</button><button type="button" class="fe-btn" data-nt-a="hs-salvar">Salvar</button></div>'+
     '<p class="nt-sub">Só entram pessoas ativas que participam das análises. “Apontadas” soma tarefa e reunião/general, a mesma base do Acompanhamento de Horas da Equipe. O Head é o cadastrado em Pessoas; sem ele, vale o Head da área. Cota diária de e-mails restante: '+(P.cota===null||P.cota===undefined?'—':P.cota)+'.</p></div>';
   h+='<h4 style="margin:18px 0 6px">Histórico de envios</h4><div class="table-wrap"><table><thead><tr><th>Semana</th><th>Head</th><th>Área</th><th style="text-align:right">Abaixo do limite</th><th style="text-align:right">Sem capacidade</th><th>Estado</th><th>Enviado em</th><th></th></tr></thead><tbody>';
   if(!P.historico.length) h+='<tr><td colspan="8" style="text-align:center;color:var(--text-faint);font-weight:700;padding:24px">Nenhum envio registrado ainda.</td></tr>';
@@ -16299,24 +16305,103 @@ function ntHsHeadsHtml_(c){
     '<div id="nt-hs-heads" class="av-chips" style="margin:6px 0;'+(sel?'':'display:none')+'">'+(lista.length?lista.map(h=>'<span class="av-chip'+(set.has(peNormalizarHeader(h))?' on':'')+'" data-nt-a="hs-head" data-v="'+feEsc_(h)+'">'+feEsc_(h)+'</span>').join(''):'<span class="nt-sub">Nenhum Head cadastrado em Pessoas.</span>')+'</div>'+
     '<p class="nt-sub" style="margin:0">'+(sel?'Só os Heads marcados recebem o aviso; as pessoas dos demais Heads não são avisadas a ninguém.':'Cada Head com pessoas abaixo do limite recebe o aviso da sua área.')+'</p></div>';
 }
+// ---------- v23.6 — pessoas extras e envio manual ----------
+const NT_HS_EMAIL_RE=/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/;
+function ntHsPessoasOpts_(){
+  const l=((D&&D.p)||[]).filter(p=>p.email&&pessoaEstaAtiva(p)).sort((a,b)=>String(a.a).localeCompare(String(b.a),'pt-BR'));
+  return '<option value="">Escolher pessoa cadastrada…</option>'+l.map(p=>'<option value="'+feEsc_(p.email)+'" data-n="'+feEsc_(p.a)+'">'+feEsc_(p.a)+' — '+feEsc_(p.email)+'</option>').join('');
+}
+function ntHsExtraChips_(lista,delAttr){
+  return lista.length?lista.map(x=>'<span class="av-chip on" style="cursor:default">'+feEsc_(x.nome||x.email)+(x.nome?' <small style="font-weight:500">'+feEsc_(x.email)+'</small>':'')+' <b '+delAttr+' data-v="'+feEsc_(x.email)+'" style="cursor:pointer;margin-left:4px" title="Remover">×</b></span>').join(''):'<span class="nt-sub">Nenhuma pessoa extra.</span>';
+}
+function ntHsExtraAddHtml_(pref,addAttr){
+  return '<div class="nt-bar" style="margin:6px 0;gap:6px;flex-wrap:wrap"><select id="'+pref+'-sel" style="max-width:300px">'+ntHsPessoasOpts_()+'</select><input type="email" id="'+pref+'-em" placeholder="ou digite um e-mail" style="min-width:230px"><button type="button" class="fe-btn-sec" '+addAttr+'>Adicionar</button></div>';
+}
+function ntHsExtraLer_(pref){
+  const sel=document.getElementById(pref+'-sel'), em=document.getElementById(pref+'-em'); if(!sel||!em) return null;
+  let email=(em.value||'').trim().toLowerCase(), nome='';
+  if(!email&&sel.value){ email=sel.value.toLowerCase(); nome=(sel.selectedOptions[0]&&sel.selectedOptions[0].dataset.n)||''; }
+  if(!email){ ntFb_('Escolha uma pessoa ou digite um e-mail.',false); return null; }
+  if(!NT_HS_EMAIL_RE.test(email)){ ntFb_('E-mail inválido.',false); return null; }
+  if(!nome){ const p=((D&&D.p)||[]).find(x=>String(x.email||'').toLowerCase()===email); if(p) nome=p.a; }
+  em.value=''; sel.value='';
+  return {nome,email};
+}
+function ntHsExtrasBloco_(){
+  return '<div style="margin-top:12px"><label>Pessoas extras (recebem o resumo geral com todos os Heads)</label><div id="nt-hs-extras" class="av-chips" style="margin:6px 0">'+ntHsExtraChips_(NT.hsExtras,'data-nt-a="hs-extra-del"')+'</div>'+ntHsExtraAddHtml_('nt-hs-x','data-nt-a="hs-extra-add"')+
+    '<p class="nt-sub" style="margin:0">Cada pessoa extra recebe 1 e-mail por semana, depois dos avisos dos Heads, só quando alguém ficou abaixo do limite. Vale no envio automático e no manual.</p></div>';
+}
+function ntHsExtrasRender_(){ const el=document.getElementById('nt-hs-extras'); if(el) el.innerHTML=ntHsExtraChips_(NT.hsExtras,'data-nt-a="hs-extra-del"'); }
+async function ntHsManual_(){
+  const P=NT.hs; if(!P) return;
+  feModal_('Enviar aviso agora');
+  const body=()=>document.getElementById('fe-m-b'), foot=()=>document.getElementById('fe-m-f');
+  const fechar=()=>{ const n=document.getElementById('nt-m-no'); if(n) n.onclick=feFecharModal_; };
+  body().innerHTML=loadingInlineHtml('Calculando a semana…'); foot().innerHTML='<button type="button" class="fe-btn-sec" id="nt-m-no">Fechar</button>'; fechar();
+  const r=await ntCall_('notifHsPrevia',{payload:{todos:true}},0); if(!body()) return;
+  if(!r||!r.ok){ body().innerHTML='<p>'+feEsc_((r&&r.message)||'Não foi possível calcular.')+'</p>'; return; }
+  const br=iso=>iso.slice(8,10)+'/'+iso.slice(5,7), hist={}; (P.historico||[]).forEach(x=>{ if(x.semana_ini===r.semana.ini) hist[peNormalizarHeader(x.head)]=x; });
+  const marc=new Set(r.heads.filter(h=>h.email&&!(hist[peNormalizarHeader(h.head)]&&hist[peNormalizarHeader(h.head)].estado==='Enviado')).map(h=>h.head));
+  let extras=(P.cfg.extras||[]).map(x=>({nome:x.nome||'',email:x.email}));
+  const total=()=>marc.size+(marc.size?extras.length:0);
+  const sit=h=>{ const x=hist[peNormalizarHeader(h.head)]; if(!h.email&&!x) return '<span style="color:#e11d48;font-weight:700">⚠ sem e-mail em Pessoas</span>'; if(!x) return '<span class="nt-sub">Ainda não enviado</span>'; if(x.estado==='Enviado') return '<span style="color:#16a34a;font-weight:700">✓ Enviado em '+feEsc_(ntDt_(x.enviado_em))+'</span>'; return '<span style="color:#d97706;font-weight:700">'+feEsc_(x.estado)+'</span>'+(x.erro?'<br><small class="nt-sub">'+feEsc_(x.erro)+'</small>':''); };
+  const draw=()=>{
+    const b=body(); if(!b) return;
+    const tot=r.heads.reduce((x,y)=>x+y.abaixo.length,0);
+    let h='<p class="nt-sub" style="margin-top:0">Semana de '+br(r.semana.ini)+' a '+br(r.semana.fim)+' · limite '+r.limite+'% · '+tot+' pessoa(s) abaixo, em '+r.heads.length+' Head(s). O envio é imediato, com os dados de agora. Heads sem ninguém abaixo do limite não aparecem.</p>';
+    if(!r.heads.length) h+='<p>Ninguém ficou abaixo do limite na semana: não há o que enviar.</p>';
+    else{
+      h+='<div class="table-wrap"><table><thead><tr><th style="width:34px"><input type="checkbox" id="nt-man-all" style="width:auto"'+(r.heads.every(x=>!x.email||marc.has(x.head))?' checked':'')+'></th><th>Head</th><th>Área</th><th style="text-align:right">Abaixo</th><th>Situação nesta semana</th></tr></thead><tbody>'+
+        r.heads.map((x,i)=>'<tr><td><input type="checkbox" data-man-i="'+i+'" style="width:auto"'+(marc.has(x.head)?' checked':'')+(x.email?'':' disabled')+'></td><td><strong>'+feEsc_(x.head)+'</strong><br><small class="nt-sub">'+feEsc_(x.email||'—')+'</small></td><td>'+feEsc_(x.areas.join(', '))+'</td><td style="text-align:right">'+x.abaixo.length+'</td><td>'+sit(x)+'</td></tr>').join('')+'</tbody></table></div>';
+      h+='<div style="margin-top:12px"><label>Pessoas extras (recebem o resumo geral com os Heads marcados)</label><div class="av-chips" style="margin:6px 0">'+ntHsExtraChips_(extras,'data-man-del')+'</div>'+ntHsExtraAddHtml_('nt-man-x','id="nt-man-add"')+'<p class="nt-sub" style="margin:0">As extras da configuração já vêm incluídas. Aqui você pode tirar ou somar pessoas só para este envio.</p></div>';
+      h+='<div class="nt-banner" style="margin-bottom:0"><b>'+total()+' e-mail(s)</b> serão enviados: '+marc.size+' para Head(s)'+(marc.size&&extras.length?' + '+extras.length+' resumo(s) geral(is)':'')+'.</div>';
+    }
+    b.innerHTML=h;
+    foot().innerHTML='<button type="button" class="fe-btn-sec" id="nt-m-no">Cancelar</button><button type="button" class="fe-btn" id="nt-m-go"'+(total()?'':' disabled')+'>Enviar agora</button>'; fechar();
+    const all=document.getElementById('nt-man-all'); if(all) all.onchange=()=>{ r.heads.forEach(x=>{ if(x.email){ all.checked?marc.add(x.head):marc.delete(x.head); } }); draw(); };
+    b.querySelectorAll('[data-man-i]').forEach(c=>c.onchange=()=>{ const hd=r.heads[+c.dataset.manI].head; c.checked?marc.add(hd):marc.delete(hd); draw(); });
+    b.querySelectorAll('[data-man-del]').forEach(c=>c.onclick=()=>{ extras=extras.filter(y=>y.email!==c.dataset.v); draw(); });
+    const add=document.getElementById('nt-man-add'); if(add) add.onclick=()=>{ const x=ntHsExtraLer_('nt-man-x'); if(!x) return; if(!extras.some(y=>y.email===x.email)) extras.push(x); draw(); };
+    const go=document.getElementById('nt-m-go'); if(go) go.onclick=enviar;
+  };
+  const enviar=async()=>{
+    const jaEnv=r.heads.filter(x=>marc.has(x.head)&&hist[peNormalizarHeader(x.head)]&&hist[peNormalizarHeader(x.head)].estado==='Enviado').length;
+    if(!confirm('Enviar '+total()+' e-mail(s) agora?'+(jaEnv?'\n\n'+jaEnv+' Head(s) já receberam o aviso desta semana e vão receber de novo.':''))) return;
+    const go=document.getElementById('nt-m-go'); if(go){ go.disabled=true; go.textContent='Enviando…'; }
+    let resp; try{ resp=await ntCall_('notifHsEnviarManual',{payload:{heads:[...marc],extras}},0); }catch(e){ resp=null; }
+    if(!body()) return;
+    if(!resp||!resp.ok){ mostrarErroModal_((resp&&resp.message)||'Não foi possível enviar.','Não foi possível enviar'); draw(); return; }
+    NT.hs=resp; ntRenderHs_();
+    feFecharModal_();
+    const falhas=resp.resultados.filter(x=>x.estado!=='Enviado'), det=[];
+    falhas.forEach(x=>det.push(x.head+' ('+(x.para||'sem e-mail')+'): '+(x.erro||x.estado)));
+    if(resp.semAbaixo&&resp.semAbaixo.length) det.push('Sem ninguém abaixo do limite, não enviados: '+resp.semAbaixo.join(', ')+'.');
+    if(!falhas.length) mostrarModalResultado_(false,'Enviado com sucesso!',resp.enviados+' e-mail(s) enviado(s).',det.join(' '));
+    else mostrarModalResultado_(true,'Envio concluído com falhas',resp.enviados+' de '+resp.resultados.length+' e-mail(s) enviado(s). Falhas: '+det.join(' · '),'');
+  };
+  draw();
+}
 function ntHsLer_(){
   const g=id=>document.getElementById(id);
   const modo=(document.querySelector('input[name="nt-hs-modo"]:checked')||{}).value==='sel'?'sel':'todos';
-  return {ativo:g('nt-hs-ativo').checked,limite:+g('nt-hs-limite').value,dia:+g('nt-hs-dia').value,hora:+g('nt-hs-hora').value,incluirSemCap:g('nt-hs-semcap').checked,headsModo:modo,heads:[...document.querySelectorAll('#nt-hs-heads .av-chip.on')].map(x=>x.dataset.v)};
+  return {ativo:g('nt-hs-ativo').checked,limite:+g('nt-hs-limite').value,dia:+g('nt-hs-dia').value,hora:+g('nt-hs-hora').value,incluirSemCap:g('nt-hs-semcap').checked,headsModo:modo,heads:[...document.querySelectorAll('#nt-hs-heads .av-chip.on')].map(x=>x.dataset.v),extras:NT.hsExtras||[]};
 }
 async function ntHsAcao_(a,b){
   const bt=b; if(bt) bt.disabled=true;
   try{
     if(a==='hs-head'){ b.classList.toggle('on'); return; }
+    if(a==='hs-extra-add'){ const x=ntHsExtraLer_('nt-hs-x'); if(!x) return; if(!NT.hsExtras.some(y=>y.email===x.email)) NT.hsExtras.push(x); ntHsExtrasRender_(); return; }
+    if(a==='hs-extra-del'){ NT.hsExtras=NT.hsExtras.filter(y=>y.email!==b.dataset.v); ntHsExtrasRender_(); return; }
+    if(a==='hs-manual'){ await ntHsManual_(); return; }
     if(a==='hs-recarregar'){ NT.hs=null; await ntCarregarHs_(); }
     else if(a==='hs-salvar'){
       const v=ntHsLer_(); if(!(v.limite>=1&&v.limite<=100)){ ntFb_('Informe um limite entre 1 e 100%.',false); return; }
       if(v.headsModo==='sel'&&!v.heads.length){ ntFb_('Selecione ao menos um Head ou escolha “Todos os Heads”.',false); return; }
       if(!confirm(v.ativo?'Salvar e ativar o aviso semanal? A partir do próximo '+NT_HS_DIAS[v.dia-1].toLowerCase()+' às '+String(v.hora).padStart(2,'0')+':00, os Heads com pessoas abaixo de '+v.limite+'% receberão e-mail.':'Salvar a configuração do aviso semanal de horas? A rotina fica desligada: nada será enviado.')) return;
       const r=await ntCall_('notifHsSalvar',{payload:v},0);
-      if(r&&r.ok){ NT.hs=r; mostrarSalvoOk_(r.aviso||''); ntRenderHs_(); } else ntFb_((r&&r.message)||'Não foi possível salvar.',false);
+      if(r&&r.ok){ NT.hs=r; mostrarSalvoOk_(r.aviso||''); ntRenderHs_(); } else mostrarErroModal_((r&&r.message)||'Não foi possível salvar.');
     }
-    else if(a==='hs-teste'){ const r=await ntCall_('notifHsTeste',{},0); ntFb_(r&&r.ok?'Teste enviado para '+r.para+(r.exemplo?' (com dados de exemplo: ninguém abaixo do limite na semana).':'.'):((r&&r.message)||'Não foi possível enviar o teste.'),!!(r&&r.ok)); }
+    else if(a==='hs-teste'){ const r=await ntCall_('notifHsTeste',{},0); if(r&&r.ok) mostrarModalResultado_(false,'Enviado com sucesso!','Teste enviado para '+r.para+'.',r.exemplo?'Com dados de exemplo: ninguém ficou abaixo do limite na semana.':''); else mostrarErroModal_((r&&r.message)||'Não foi possível enviar o teste.','Não foi possível enviar'); }
     else if(a==='hs-previa'){
       feModal_('Prévia da semana'); document.getElementById('fe-m-b').innerHTML=loadingInlineHtml('Calculando…');
       document.getElementById('fe-m-f').innerHTML='<button type="button" class="fe-btn-sec" id="nt-m-no">Fechar</button>'; document.getElementById('nt-m-no').onclick=feFecharModal_;
@@ -16334,7 +16419,7 @@ async function ntHsAcao_(a,b){
       });
       body.innerHTML=h;
     }
-    else if(a==='hs-reenviar'){ if(!confirm('Tentar enviar este aviso novamente?')) return; const r=await ntCall_('notifHsReenviar',{id:b.dataset.id},0); if(r&&r.ok){ NT.hs=r; ntFb_(r.resultado==='Enviado'?'Aviso enviado.':'Não foi enviado: veja o motivo no histórico.',r.resultado==='Enviado'); ntRenderHs_(); } else ntFb_((r&&r.message)||'Não foi possível reenviar.',false); }
+    else if(a==='hs-reenviar'){ if(!confirm('Tentar enviar este aviso novamente?')) return; const r=await ntCall_('notifHsReenviar',{id:b.dataset.id},0); if(r&&r.ok){ NT.hs=r; ntRenderHs_(); if(r.resultado==='Enviado') mostrarModalResultado_(false,'Enviado com sucesso!','O aviso foi enviado.',''); else mostrarErroModal_('Não foi enviado: veja o motivo no histórico.','Envio não concluído'); } else mostrarErroModal_((r&&r.message)||'Não foi possível reenviar.','Não foi possível reenviar'); }
   }catch(e){ ntFb_('Falha ao contatar o servidor.',false); }
   finally{ if(bt) bt.disabled=false; }
 }
